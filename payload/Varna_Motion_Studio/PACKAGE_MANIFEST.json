@@ -37723,8 +37723,8 @@
     },
     {
       "path": "host/composition29.jsx",
-      "bytes": 5167,
-      "sha256": "5503d718abc2a268dbbef99bc3ba196192599164c1bf36709f6c6582e0635a8f"
+      "bytes": 5160,
+      "sha256": "4cd963ce5e7bfef3606429350ea9a865d100b29cb248f3c8fe1ba6abc57d2bcb"
     },
     {
       "path": "host/editor51.jsx",
@@ -37733,8 +37733,8 @@
     },
     {
       "path": "host/ghaf_host.jsx",
-      "bytes": 424539,
-      "sha256": "dbee8f3a40886261619657827d1363db334969e3910d39e7a9eadc676817a05c"
+      "bytes": 426842,
+      "sha256": "b68ae52b77cfedebf5d13f92e048425677b3c01eeafcabb7041c8aa7411a0fb4"
     },
     {
       "path": "host/graphics52.jsx",
@@ -37948,8 +37948,8 @@
     },
     {
       "path": "js/cep-bridge.js",
-      "bytes": 9765,
-      "sha256": "4f30b7cac59e6865cbff3b054f4c19906f636c6cde43218cd65dd02bc6333caf"
+      "bytes": 9839,
+      "sha256": "9c3b270d426ece0239abe5ebd05d13bd3b8f7f1d87508a7709534ccf255318de"
     },
     {
       "path": "js/cep70.js",
@@ -38858,8 +38858,8 @@
     },
     {
       "path": "tests/rc29_composition.cjs",
-      "bytes": 3679,
-      "sha256": "22dced5fb7cef4cfa891b22c6b7985374b637bc95d09e36f09593c3b8089ce58"
+      "bytes": 3773,
+      "sha256": "9a441aa37a48440b5f6576bb8899c8279c8bfb1d78c476cf0c22bee180b58fb0"
     },
     {
       "path": "tests/rc29_music.cjs",
@@ -39122,9 +39122,14 @@
       "sha256": "8486c7c17c801de5020ebeba8c3b9ad62e7123ced97e86c88d9b9a4a576b612b"
     },
     {
+      "path": "tests/render_queue93_host.cjs",
+      "bytes": 8328,
+      "sha256": "f92711cc8a83b26e6da97a83b4330a4617a704f8199618d11f465b451021db39"
+    },
+    {
       "path": "tests/run-release.cjs",
-      "bytes": 2439,
-      "sha256": "186dd280f3b6a8a4cc64cecf32f0cb007c2a909639869b4984253a6bd0b9c430"
+      "bytes": 2465,
+      "sha256": "1e61d598ad65f4d830b8ac0b16013583e1b69b863526108153f12d5c6197effb"
     },
     {
       "path": "tests/sentence66_core.cjs",

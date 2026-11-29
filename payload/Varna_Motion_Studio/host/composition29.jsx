@@ -10,7 +10,7 @@ GHAFHost.renderCompositionAudio=function(encoded){
   folder=new Folder(String(p.folder||''));if(!p.folder||!folder.exists)throw Error('پوشهٔ موقت صدا آماده نیست.');
   // A tiny staging picture avoids rendering the video. Audio is evaluated by AE, including nested comps, audio effects, solo/mute and time mapping.
   stage=app.project.items.addComp('__VARNA_AUDIO_MIX_'+new Date().getTime(),4,4,1,c.duration,c.frameRate);var sourceLayer=stage.layers.add(c);sourceLayer.startTime=0;sourceLayer.inPoint=0;sourceLayer.outPoint=c.duration;sourceLayer.audioEnabled=true;sourceLayer.enabled=false;
-  for(i=1;i<=rq.numItems;i++){var q=rq.item(i);if(q.render){old.push(q);q.render=false;}}
+  old=GHAFHost._suspendQueue93(rq);
   item=rq.items.add(stage);item.timeSpanStart=start;item.timeSpanDuration=end-start;
   var templates=item.outputModule(1).templates||[],chosen='',priority=[/\bwave?\b|\.wav\b/i,/aiff/i,/audio.*only|only.*audio/i,/lossless|無損|بدون.*افت/i];
   for(var k=0;k<priority.length&&!chosen;k++)for(i=0;i<templates.length;i++)if(priority[k].test(String(templates[i]))){chosen=String(templates[i]);break;}
@@ -23,13 +23,13 @@ GHAFHost.renderCompositionAudio=function(encoded){
   var audioOnly=/wav|wave|aiff|audio.*only/i.test(format+' '+chosen),movie=/avi|quicktime|mov|mxf/i.test(format+' '+chosen);
   if(!audioOnly&&!movie)throw Error('قالب خروجی صدا در این نصب آماده نیست. در Render Queue یک Output Module با فرمت WAV یا AIFF و صدای روشن ذخیره کن؛ سپس دوباره اجرا کن.');
   var extension=/aiff/i.test(format+' '+chosen)?'.aif':/wav|wave/i.test(format+' '+chosen)?'.wav':/avi/i.test(format)?'.avi':'.mov';
-  om.file=new File(folder.fsName+'/composition_mix'+extension);item.render=true;rq.render();
-  if(item.status!==RQItemStatus.DONE)throw Error('رندر صدای کامپوزیشن کامل نشد یا لغو شد.');
+  om.file=new File(folder.fsName+'/composition_mix'+extension);GHAFHost._setQueueRender93(item,true);rq.render();
+  if(item.status!=RQItemStatus.DONE)throw Error('رندر صدای کامپوزیشن کامل نشد یا لغو شد.');
   var rendered=item.outputModule(1).file;if(!rendered||!rendered.exists||rendered.length<=44)throw Error('فایل صدای کامپوزیشن تولید نشد.');
   result={kind:'composition',comp:c.name,compId:c.id,compWidth:c.width,compHeight:c.height,compDuration:c.duration,frameRate:c.frameRate,layer:c.name,layerType:'composition',path:rendered.fsName,compIn:start,compOut:end,sourceStart:0,sourceDuration:end-start,stretch:100,range:p.range||'full',temporary:true,template:chosen||format};
  }catch(e){error=String(e);}finally{
   if(item)try{item.remove();}catch(cleanItem){}if(stage)try{stage.remove();}catch(cleanComp){}
-  for(i=0;i<old.length;i++)try{old[i].render=true;}catch(restoreQueue){}
+  var restore93=GHAFHost._restoreQueue93(rq,old);if(restore93)error=(error?error+' ':'')+restore93;
   if(c)try{c.openInViewer();}catch(viewer){}
  }
  return error?GHAFHost._err(error):GHAFHost._ok(result);

@@ -1,0 +1,7 @@
+{
+  "queueStateCases": 41,
+  "previousProductionHostReproducesExactUserError": true,
+  "nativeAfterEffectsExecuted": false,
+  "newQueueRegressionRegisteredInReleaseGate": true,
+  "cachedAdapterReloadVerified": true
+}

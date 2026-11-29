@@ -1385,16 +1385,56 @@ GHAFHost._fitText=function(layer,st){
  }
  return false;
 };
+/* AE forbids RenderQueueItem.render writes on completed/stopped/rendering items.
+   Isolate only editable queued work; never rewrite the user's queue history. */
+GHAFHost._renderQueueRevision93=1;
+GHAFHost._queueEditable93=function(item){
+ var status=item.status;
+ return status==RQItemStatus.QUEUED||status==RQItemStatus.UNQUEUED;
+};
+GHAFHost._setQueueRender93=function(item,enabled){
+ if(!GHAFHost._queueEditable93(item))throw Error('آیتم رندر آماده نیست؛ قالب و مسیر خروجی را بررسی کن و دوباره اجرا کن.');
+ if(item.render!==enabled)item.render=enabled;
+};
+GHAFHost._restoreQueue93=function(rq,old){
+ var issues=[],i,q;
+ if(rq.rendering)return old.length?'رندر دیگری شروع شده؛ پس از پایان آن وضعیت انتخاب آیتم‌های صف را بررسی کن.':'';
+ for(i=0;i<old.length;i++){
+  q=old[i];
+  try{
+   // External status changes and removed items must never be reset to QUEUED.
+   if(GHAFHost._queueEditable93(q.item))GHAFHost._setQueueRender93(q.item,q.render);
+  }catch(e){issues.push(String(e));}
+ }
+ return issues.length?'انتخاب بعضی آیتم‌های صف برنگشت؛ تیک رندرشان را بررسی کن. '+issues.join('; '):'';
+};
+GHAFHost._suspendQueue93=function(rq){
+ if(rq.rendering)throw Error('صف رندر در حال اجراست؛ پس از پایان آن دوباره اجرا کن.');
+ var candidates=[],old=[],i,q,warning;
+ // Validate the whole queue before changing any item, including paused renders.
+ for(i=1;i<=rq.numItems;i++){
+  q=rq.item(i);
+  if(q.status==RQItemStatus.RENDERING)throw Error('یک آیتم صف هنوز در حال رندر است؛ ابتدا رندر را تمام یا متوقف کن.');
+  if(GHAFHost._queueEditable93(q)&&q.render)candidates.push(q);
+ }
+ try{
+  for(i=0;i<candidates.length;i++){
+   q=candidates[i];old.push({item:q,render:true});GHAFHost._setQueueRender93(q,false);
+  }
+ }catch(e){warning=GHAFHost._restoreQueue93(rq,old);throw Error(String(e)+(warning?' '+warning:''));}
+ return old;
+};
 GHAFHost._queueFrame=function(comp,time,file){
- var rq=app.project.renderQueue;if(rq.rendering)throw Error('رندر دیگری در حال اجراست');var old=[],item=null;
- try{for(var i=1;i<=rq.numItems;i++){var it=rq.item(i);old.push({item:it,render:it.render});if(it.render)it.render=false;}
+ var rq=app.project.renderQueue;if(rq.rendering)throw Error('رندر دیگری در حال اجراست');var old=[],item=null,frameError93='';
+ try{old=GHAFHost._suspendQueue93(rq);var i;
   item=rq.items.add(comp);item.timeSpanStart=time;item.timeSpanDuration=comp.frameDuration;var om=item.outputModule(1),templates=om.templates,template='';
   for(i=0;i<templates.length;i++)if(/PNG/i.test(templates[i])){template=templates[i];break;}
   if(!template)throw Error('یک Output Module Template با نام GHAF PNG و فرمت PNG Sequence در Render Queue ذخیره کن؛ سپس دوباره امتحان کن');
-  om.applyTemplate(template);om=item.outputModule(1);om.file=file;item.render=true;rq.render();
+  om.applyTemplate(template);om=item.outputModule(1);om.file=file;GHAFHost._setQueueRender93(item,true);rq.render();
+  if(item.status!=RQItemStatus.DONE)throw Error('رندر پیش‌نمایش کامل نشد یا لغو شد؛ دوباره پیش‌نمایش بگیر.');
   var candidates=file.parent.getFiles('*.png');for(i=0;i<candidates.length;i++)if(candidates[i].name.indexOf(file.name.replace(/\.png$/i,''))===0)return candidates[i].fsName;
   throw Error('رندر PNG فایلی تولید نکرد');
- }finally{if(item)try{item.remove();}catch(e){}for(var j=0;j<old.length;j++)try{old[j].item.render=old[j].render;}catch(e2){}}
+ }catch(renderError93){frameError93=String(renderError93);throw renderError93;}finally{if(item)try{item.remove();}catch(e){}var restore93=GHAFHost._restoreQueue93(rq,old);if(restore93)throw Error((frameError93?frameError93+' ':'')+restore93);}
 };
 
 GHAFHost.renderSfxAnalysisFrames=function(encoded){
@@ -1956,7 +1996,7 @@ GHAFHost.renderCompositionAudio=function(encoded){
   folder=new Folder(String(p.folder||''));if(!p.folder||!folder.exists)throw Error('پوشهٔ موقت صدا آماده نیست.');
   // A tiny staging picture avoids rendering the video. Audio is evaluated by AE, including nested comps, audio effects, solo/mute and time mapping.
   stage=app.project.items.addComp('__VARNA_AUDIO_MIX_'+new Date().getTime(),4,4,1,c.duration,c.frameRate);var sourceLayer=stage.layers.add(c);sourceLayer.startTime=0;sourceLayer.inPoint=0;sourceLayer.outPoint=c.duration;sourceLayer.audioEnabled=true;sourceLayer.enabled=false;
-  for(i=1;i<=rq.numItems;i++){var q=rq.item(i);if(q.render){old.push(q);q.render=false;}}
+  old=GHAFHost._suspendQueue93(rq);
   item=rq.items.add(stage);item.timeSpanStart=start;item.timeSpanDuration=end-start;
   var templates=item.outputModule(1).templates||[],chosen='',priority=[/\bwave?\b|\.wav\b/i,/aiff/i,/audio.*only|only.*audio/i,/lossless|無損|بدون.*افت/i];
   for(var k=0;k<priority.length&&!chosen;k++)for(i=0;i<templates.length;i++)if(priority[k].test(String(templates[i]))){chosen=String(templates[i]);break;}
@@ -1969,13 +2009,13 @@ GHAFHost.renderCompositionAudio=function(encoded){
   var audioOnly=/wav|wave|aiff|audio.*only/i.test(format+' '+chosen),movie=/avi|quicktime|mov|mxf/i.test(format+' '+chosen);
   if(!audioOnly&&!movie)throw Error('قالب خروجی صدا در این نصب آماده نیست. در Render Queue یک Output Module با فرمت WAV یا AIFF و صدای روشن ذخیره کن؛ سپس دوباره اجرا کن.');
   var extension=/aiff/i.test(format+' '+chosen)?'.aif':/wav|wave/i.test(format+' '+chosen)?'.wav':/avi/i.test(format)?'.avi':'.mov';
-  om.file=new File(folder.fsName+'/composition_mix'+extension);item.render=true;rq.render();
-  if(item.status!==RQItemStatus.DONE)throw Error('رندر صدای کامپوزیشن کامل نشد یا لغو شد.');
+  om.file=new File(folder.fsName+'/composition_mix'+extension);GHAFHost._setQueueRender93(item,true);rq.render();
+  if(item.status!=RQItemStatus.DONE)throw Error('رندر صدای کامپوزیشن کامل نشد یا لغو شد.');
   var rendered=item.outputModule(1).file;if(!rendered||!rendered.exists||rendered.length<=44)throw Error('فایل صدای کامپوزیشن تولید نشد.');
   result={kind:'composition',comp:c.name,compId:c.id,compWidth:c.width,compHeight:c.height,compDuration:c.duration,frameRate:c.frameRate,layer:c.name,layerType:'composition',path:rendered.fsName,compIn:start,compOut:end,sourceStart:0,sourceDuration:end-start,stretch:100,range:p.range||'full',temporary:true,template:chosen||format};
  }catch(e){error=String(e);}finally{
   if(item)try{item.remove();}catch(cleanItem){}if(stage)try{stage.remove();}catch(cleanComp){}
-  for(i=0;i<old.length;i++)try{old[i].render=true;}catch(restoreQueue){}
+  var restore93=GHAFHost._restoreQueue93(rq,old);if(restore93)error=(error?error+' ':'')+restore93;
   if(c)try{c.openInViewer();}catch(viewer){}
  }
  return error?GHAFHost._err(error):GHAFHost._ok(result);

@@ -1,0 +1,1 @@
+PASS RC29 composition: actual comp reference, full native audio path, work-area offsets, disabled picture/enabled sound, OutputModule reacquisition, queue restoration and owned cleanup on render failure

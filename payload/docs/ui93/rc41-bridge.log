@@ -1,0 +1,1 @@
+PASS RC41 bridge: physically one native call across soft timeout and late replies, no parallel reconnect/retry, safe idle wait/expiry, exclusive output gates background reads/vendor scripts/polls, actions drain a pending playhead read

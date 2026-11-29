@@ -1,0 +1,17 @@
+/workspace/Varna-Motions-Studio/Varna_Motion_Studio/tests/render_queue93_host.cjs:14
+   if(current!==S.QUEUED&&current!==S.UNQUEUED)throw Error('After Effects error: Can not set attribute "render" when RenderQueueItem status is RENDERING, STOPPED, or DONE.');
+                                               ^
+
+Error: After Effects error: Can not set attribute "render" when RenderQueueItem status is RENDERING, STOPPED, or DONE.
+    at set render (/workspace/Varna-Motions-Studio/Varna_Motion_Studio/tests/render_queue93_host.cjs:14:54)
+    at GHAFHost._queueFrame (evalmachine.<anonymous>:1390:115)
+    at Object.run (/workspace/Varna-Motions-Studio/Varna_Motion_Studio/tests/render_queue93_host.cjs:36:168)
+    at Object.<anonymous> (/workspace/Varna-Motions-Studio/Varna_Motion_Studio/tests/render_queue93_host.cjs:42:151)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+
+Node.js v24.19.0
