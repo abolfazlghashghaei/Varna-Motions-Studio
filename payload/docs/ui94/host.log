@@ -1,0 +1,1 @@
+PASS CG94: 24 native-adapter cases; all 9 exact looks, stable SDK match IDs, 4-channel colors, menu offsets, brightness, relative keyframes, validation, owned helper adjacency/reuse/cleanup, foreign-effect preservation and undo boundaries. Native AE not executed.

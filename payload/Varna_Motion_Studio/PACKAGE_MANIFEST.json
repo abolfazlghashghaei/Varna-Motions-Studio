@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "CSXS/manifest.xml",
-      "bytes": 1442,
-      "sha256": "c0563a1d9677320842ebd8cec63084f84feced74e963deca5de841512b9557fb"
+      "bytes": 1495,
+      "sha256": "b558b6cee6b3c892e6c2df3f92d78708aab6e50406c099f559534d1a32ff5400"
     },
     {
       "path": "FINALIZE49_FA.md",
@@ -18,8 +18,8 @@
     },
     {
       "path": "INSTALL_WINDOWS.ps1",
-      "bytes": 35253,
-      "sha256": "21a13867cebe84402069b3991eed69d17080bd3375ebf03ca88740f6dfbb367b"
+      "bytes": 35927,
+      "sha256": "99178b3617cd16d25a472b7ef6f8f7fcbd5613caf03ee9b6d4ea3388ad91eca4"
     },
     {
       "path": "LAUNCH_EDITOR_WINDOWS.bat",
@@ -36757,6 +36757,56 @@
       "sha256": "4d28be6af434e2faeee27f647d690f1a10f99af4c21d27aecab06d7c3505e265"
     },
     {
+      "path": "assets/vendor/cgsudo08/GlassHost.h",
+      "bytes": 31364,
+      "sha256": "5ad412c2486346a60d9711e5ae3564eb4e4babfad8c2014bb884bf215fdbbad3"
+    },
+    {
+      "path": "assets/vendor/cgsudo08/LICENSE",
+      "bytes": 1063,
+      "sha256": "830d756a7cbe955a5fd41d98398f824842316ac3c1e00c8a108ad862e6d89697"
+    },
+    {
+      "path": "assets/vendor/cgsudo08/LiquidGlass.aex",
+      "bytes": 359424,
+      "sha256": "9eba43879e00c360c7ea2dffe38449fb34f3111f17873f881b2cf66787e45f34"
+    },
+    {
+      "path": "assets/vendor/cgsudo08/LiquidGlassBrightness.aex",
+      "bytes": 359424,
+      "sha256": "85fd7d5dd4d63279ce0ef46dfaf4526a1003c976846c8473052fa1ecd655ab88"
+    },
+    {
+      "path": "assets/vendor/cgsudo08/LiquidGlassNames.h",
+      "bytes": 641,
+      "sha256": "6df9ca6298dff6caea2da8aea8f4d4f0ca663a942e642b3e645315fb557ffeaf"
+    },
+    {
+      "path": "assets/vendor/cgsudo08/PROVENANCE94.json",
+      "bytes": 1924,
+      "sha256": "5a4535daeb24d96762ccf506be33af130fdc8dbbc8ab0d5b073ce32457fcc90a"
+    },
+    {
+      "path": "assets/vendor/cgsudo08/engine-browser.js",
+      "bytes": 3404,
+      "sha256": "4331d69ea5bf333ddc8d49950cb869748aa7607107e4c2bcdb561d8b1917689f"
+    },
+    {
+      "path": "assets/vendor/cgsudo08/glass_core.wasm",
+      "bytes": 96558,
+      "sha256": "9aa0fb870eb7377064b1386606da8eec4fd36b6f78886bcc4dc9978bd113fd75"
+    },
+    {
+      "path": "assets/vendor/cgsudo08/looks.js",
+      "bytes": 9056,
+      "sha256": "84cb0d270d699463c819908e56b1073c61f1e2d7578baa92e3e584cae3bdf0f4"
+    },
+    {
+      "path": "assets/vendor/cgsudo08/schema94.json",
+      "bytes": 17721,
+      "sha256": "ea5e1abf4c4fe30a4b3825ef847b7a3c536179d76c2d491f0cb23f7de60fea09"
+    },
+    {
       "path": "assets/vendor/conjure49/LICENSE",
       "bytes": 1065,
       "sha256": "83956ad692e8389573009eb5528e8e541317f870f0bc6432ea6b29ab18d8531b"
@@ -37205,6 +37255,11 @@
       "path": "css/ui/cep70.css",
       "bytes": 1585,
       "sha256": "9b808d5f1b7dece9a3d66b879c82a6905f217b083a005be51619a227823f50d3"
+    },
+    {
+      "path": "css/ui/cg-glass94.css",
+      "bytes": 2916,
+      "sha256": "f6de041fe1e84e52748d5d5b227b29073792ffee933c4be23d7fa7bf255db995"
     },
     {
       "path": "css/ui/compact91.css",
@@ -37722,6 +37777,11 @@
       "sha256": "952741234b222b132906c03500fa51080884c0fbec7d704b41a53d4be3df594c"
     },
     {
+      "path": "host/cg-glass94.jsx",
+      "bytes": 19709,
+      "sha256": "f8f6a0e2df0538b7309d2c29b1590833e6900d37d154c6ec3a8d2705c48dd98a"
+    },
+    {
       "path": "host/composition29.jsx",
       "bytes": 5160,
       "sha256": "4cd963ce5e7bfef3606429350ea9a865d100b29cb248f3c8fe1ba6abc57d2bcb"
@@ -37733,8 +37793,8 @@
     },
     {
       "path": "host/ghaf_host.jsx",
-      "bytes": 426842,
-      "sha256": "b68ae52b77cfedebf5d13f92e048425677b3c01eeafcabb7041c8aa7411a0fb4"
+      "bytes": 446618,
+      "sha256": "36d72889745d12aa46f88e9a49098d9e9cd8f04c67a85a658b4099414fc7f022"
     },
     {
       "path": "host/graphics52.jsx",
@@ -37823,8 +37883,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 198210,
-      "sha256": "8366ebf6b8864cbb33e7dc6a332bfcd525b89c910a172ae69f29651f4ab45666"
+      "bytes": 198375,
+      "sha256": "13a10d7b36f3b67424683043c82e972e745c08b8f6b81e9aceba75ee86a95076"
     },
     {
       "path": "integrations/INSTALL_CROSS_HOST_WINDOWS.ps1",
@@ -37898,8 +37958,8 @@
     },
     {
       "path": "js/app.js",
-      "bytes": 294768,
-      "sha256": "77d74425f11327c7d6790a08b0800a448d240978f34d1e83e2b4b223f7986ae8"
+      "bytes": 295055,
+      "sha256": "c39a256387d99139d7ee38ee21cd408ea2d18c02ae8fabd613fa4d431a7dfe3a"
     },
     {
       "path": "js/appearance-state.js",
@@ -37948,13 +38008,28 @@
     },
     {
       "path": "js/cep-bridge.js",
-      "bytes": 9839,
-      "sha256": "9c3b270d426ece0239abe5ebd05d13bd3b8f7f1d87508a7709534ccf255318de"
+      "bytes": 9905,
+      "sha256": "e835fd00d8fedc254143632c2a182e3094006fbf26159b1ab0d23f84b5bce5cb"
     },
     {
       "path": "js/cep70.js",
       "bytes": 2548,
       "sha256": "8f8da7aa2391bd5fcb323a1b68fbbffc5d963d485c168287060e4e48a777ad90"
+    },
+    {
+      "path": "js/cg-glass94-core.js",
+      "bytes": 9398,
+      "sha256": "b5654bf62bb8354ac86fd6634cd8c008343c66b17565dd54418d190b77722773"
+    },
+    {
+      "path": "js/cg-glass94-worker.js",
+      "bytes": 819,
+      "sha256": "3d57e7383229759908e69ef7fc26957d1696d0f1aa5335f1353f3e9771703d9f"
+    },
+    {
+      "path": "js/cg-glass94.js",
+      "bytes": 20587,
+      "sha256": "eabb9c72a3efb1ec6ec27b8d1c3f42a69af4ea6ddda25abe3232106fe93bfa84"
     },
     {
       "path": "js/commands54.js",
@@ -38505,6 +38580,26 @@
       "path": "tests/cep70_browser.cjs",
       "bytes": 7518,
       "sha256": "c47bc4b548b81bf97dcb31e321382f84064f840b934e3e5fca61f66914984ea4"
+    },
+    {
+      "path": "tests/cg94_browser.cjs",
+      "bytes": 7689,
+      "sha256": "e49c75cc6336cb8b82b1018f8ad4aa6d8cbdef071e5485050947e6bcf62ae264"
+    },
+    {
+      "path": "tests/cg94_host.cjs",
+      "bytes": 7506,
+      "sha256": "d053d0596a77e07b6d4a2c3768aa44855d3a917c4470b31a6b38260f9f2ae12f"
+    },
+    {
+      "path": "tests/cg94_installer.ps1",
+      "bytes": 1346,
+      "sha256": "b911cc2dba607eb3e3eae88434f8021fbfc239784a698a49c283fc73bdae6189"
+    },
+    {
+      "path": "tests/cg94_wasm.cjs",
+      "bytes": 2463,
+      "sha256": "467c8570ca6e79fbb0da54ec7bec687c28ec5e8937cb5d69844ecb6008fc4d1f"
     },
     {
       "path": "tests/core.cjs",
@@ -39128,8 +39223,8 @@
     },
     {
       "path": "tests/run-release.cjs",
-      "bytes": 2465,
-      "sha256": "1e61d598ad65f4d830b8ac0b16013583e1b69b863526108153f12d5c6197effb"
+      "bytes": 2497,
+      "sha256": "c3a5677b180785445432f8226b8c3b043ab271a41ca12da37b0f1c7b096d76ac"
     },
     {
       "path": "tests/sentence66_core.cjs",
@@ -39561,10 +39656,5 @@
   "sourceCommit": "d82aaec",
   "ui": 91,
   "privateOriginalsBundled": true,
-  "uiIntegration": {
-    "base": 85,
-    "originalInteractiveV": true,
-    "newStaticVRemoved": true
-  },
   "deliveryKind": "complete-plugin"
 }

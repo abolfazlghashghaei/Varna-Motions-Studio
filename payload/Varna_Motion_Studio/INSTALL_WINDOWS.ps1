@@ -147,6 +147,16 @@ function Get-VendorInstallPlan([string]$panelRoot) {
     foreach ($ae in $aeRoots) {
         $plugins = Join-Path $ae 'Plug-ins'
         $scripts = Join-Path $ae 'Scripts\ScriptUI Panels'
+        # CGSudo 0.8.0 is AE-only; never install these binaries into MediaCore.
+        $cgSupported = $ae -match 'After Effects (20[0-9]{2})' -and [int]$Matches[1] -ge 2024
+        $aeExe = Join-Path $ae 'AfterFX.exe'
+        if (!$cgSupported -and (Test-Path -LiteralPath $aeExe -PathType Leaf)) { $cgSupported = (Get-Item -LiteralPath $aeExe).VersionInfo.FileMajorPart -ge 24 }
+        if ($cgSupported) {
+            foreach ($name in @('LiquidGlass.aex','LiquidGlassBrightness.aex','LICENSE')) {
+                [void]$plan.Add(@{Source=(Join-Path $root ('cgsudo08\'+$name));Target=(Join-Path $plugins ('CGSudo\'+$name));Component='CGSudo08'})
+            }
+        }
+
         foreach ($pair in @(
             @('Glassary\Windows\Glassary\Glassary.aex',(Join-Path $plugins 'Made by mor\Glassary\Glassary.aex')),
             @('Glassary\Glassary-ScriptUI\Glassary.jsxbin',(Join-Path $scripts 'Glassary.jsxbin')),

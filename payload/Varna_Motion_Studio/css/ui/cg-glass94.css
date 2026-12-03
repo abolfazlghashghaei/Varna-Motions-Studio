@@ -1,0 +1,30 @@
+/* Scoped integration; original control IDs, layout and palette ownership remain intact. */
+@layer varna-cg94 {
+ html[data-ui91] .cg-card94 { min-inline-size:0; border-block-end:1px solid var(--vp-line); }
+ html[data-ui91] .cg-head94,html[data-ui91] .cg-fields94,html[data-ui91] .cg-card94 details section { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.25rem; }
+ html[data-ui91] .cg-card94 h3,html[data-ui91] .cg-card94 section[hidden] {display:none;}
+ html[data-ui91] .cg-card94 h4 {margin:.25rem 0;font-size:1rem;}
+ html[data-ui91] .cg-card94 section[hidden] {display:none;}
+ html[data-ui91] .cg-card94 h4 {grid-column:1/-1;border-block-end:1px solid var(--vp-line);}
+ html[data-ui91] .cg-gallery94 {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6rem),1fr));gap:.25rem;}
+ html[data-ui91] .cg-gallery94 button {display:flex;flex-direction:column;align-items:center;min-block-size:max(32px,2rem);white-space:normal;}
+ html[data-ui91] .cg-gallery94 canvas {width:100%;height:auto;max-height:3.625rem;object-fit:contain;}
+ html[data-ui91] .cg-gallery94 [aria-pressed=true] {border-color:var(--vp-accent);background:var(--ui-color-soft);}
+ html[data-ui91] .cg-sample94 {display:block;max-inline-size:100%;width:17.5rem;height:auto;margin:.25rem auto;}
+ html[data-ui91] .cg-card94 .cg-note94 {font-size:max(12px,.85rem);color:var(--vp-muted);margin:.25rem 0;}
+ html[data-ui91] .cg-card94 output {display:block;overflow-wrap:anywhere;}
+ html[data-ui91] .cg-card94 .control {min-inline-size:0;}
+ html[data-ui91] .cg-card94 .control input,html[data-ui91] .cg-card94 .control select {max-inline-size:100%;min-inline-size:0;min-block-size:max(32px,2rem);font-size:max(12px,.875rem);}
+ html[data-ui91] .cg-card94 input[type=checkbox],html[data-ui91] .cg-head94 input {width:32px;height:32px;}
+ html[data-ui91] :is(.cg-ui-settings94,.cg-head94) .switch-row {min-block-size:32px;cursor:pointer;}
+ html[data-ui91] .cg-ui-settings94 {display:flex;flex-wrap:wrap;gap:.25rem;border-block-start:1px solid var(--vp-line);padding-block:.25rem;}
+ .cg-ui-canvas94 {display:none;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.16;}
+ body[data-cg-ui94] .cg-ui-canvas94 {display:block;}
+ /* Existing presentation layers use important backgrounds. This first layer
+    needs the same priority to reveal the optional rendered optical backdrop. */
+ html[data-ui91] body[data-cg-ui94] .app-shell {position:relative;z-index:1;background:transparent !important;}
+ html[data-ui91] body[data-cg-ui94] {background:var(--ui-color-surface);}
+ html[data-ui91] body[data-cg-ui94] .app-shell #workspace {background:transparent !important;}
+ html[data-ui91] body[data-cg-ui94] .page .card {background:transparent !important;}
+ html[data-ui91] body[data-cg-ui94] :is(.topbar,.flat-nav69,.flat-actions69,.vp-inspector89) {background:transparent !important;}
+}

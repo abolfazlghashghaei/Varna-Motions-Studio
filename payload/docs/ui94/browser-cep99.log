@@ -1,0 +1,1 @@
+PASS CG94 browser: actual WASM optics, all 9 UI/text/background looks, 41 controls, persistence through text edits, keyframes, host payload, bilingual previews, 144 layouts. Native AE/CEP untested.

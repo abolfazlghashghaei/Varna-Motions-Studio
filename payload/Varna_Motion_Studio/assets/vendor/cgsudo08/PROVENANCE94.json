@@ -1,0 +1,56 @@
+{
+  "repository": "https://github.com/CGSudo/liquid-glass-for-adobe",
+  "tag": "v0.8.0",
+  "license": "MIT",
+  "officialWindowsURL": "https://github.com/CGSudo/liquid-glass-for-adobe/releases/download/v0.8.0/LiquidGlass-for-Adobe-AfterEffects-0.8.0-Windows.zip",
+  "officialAssetDigest": "sha256:6768baea1c530aa6bfb38788d95f696b9d108d8e216c76fe16ad728cfac706f0",
+  "downloadedWindowsZipSHA256": "6768baea1c530aa6bfb38788d95f696b9d108d8e216c76fe16ad728cfac706f0",
+  "sourceArchiveSHA256": "7a236e8d82196a723c4af7519ae9dcfda99e5a10a405f7a4ff77a632b51088d7",
+  "files": [
+    {
+      "path": "looks.js",
+      "bytes": 9056,
+      "sha256": "84cb0d270d699463c819908e56b1073c61f1e2d7578baa92e3e584cae3bdf0f4"
+    },
+    {
+      "path": "LiquidGlassNames.h",
+      "bytes": 641,
+      "sha256": "6df9ca6298dff6caea2da8aea8f4d4f0ca663a942e642b3e645315fb557ffeaf"
+    },
+    {
+      "path": "glass_core.wasm",
+      "bytes": 96558,
+      "sha256": "9aa0fb870eb7377064b1386606da8eec4fd36b6f78886bcc4dc9978bd113fd75"
+    },
+    {
+      "path": "engine-browser.js",
+      "bytes": 3404,
+      "sha256": "4331d69ea5bf333ddc8d49950cb869748aa7607107e4c2bcdb561d8b1917689f"
+    },
+    {
+      "path": "LiquidGlass.aex",
+      "bytes": 359424,
+      "sha256": "9eba43879e00c360c7ea2dffe38449fb34f3111f17873f881b2cf66787e45f34"
+    },
+    {
+      "path": "LiquidGlassBrightness.aex",
+      "bytes": 359424,
+      "sha256": "85fd7d5dd4d63279ce0ef46dfaf4526a1003c976846c8473052fa1ecd655ab88"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1063,
+      "sha256": "830d756a7cbe955a5fd41d98398f824842316ac3c1e00c8a108ad862e6d89697"
+    },
+    {
+      "path": "schema94.json",
+      "bytes": 17721,
+      "sha256": "ea5e1abf4c4fe30a4b3825ef847b7a3c536179d76c2d491f0cb23f7de60fea09"
+    },
+    {
+      "path": "GlassHost.h",
+      "bytes": 31364,
+      "sha256": "5ad412c2486346a60d9711e5ae3564eb4e4babfad8c2014bb884bf215fdbbad3"
+    }
+  ]
+}

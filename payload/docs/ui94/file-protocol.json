@@ -1,0 +1,6 @@
+{
+  "fileURLTestPassed": false,
+  "reason": "Managed Chromium blocked file navigation with ERR_BLOCKED_BY_ADMINISTRATOR. No browser policy was changed.",
+  "httpWorkerAndWasmTested": true,
+  "nativeCEPTested": false
+}
