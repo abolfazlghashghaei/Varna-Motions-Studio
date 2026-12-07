@@ -1,0 +1,14 @@
+{
+  "nativeAE": false,
+  "actualCEP": false,
+  "profile": "native",
+  "errors": [],
+  "layouts": 144,
+  "previewCanvases": 18,
+  "exactLooks": 9,
+  "nativeControls": 41,
+  "typedStyleRoundTrip": true,
+  "relativeKeyframe": true,
+  "selectedLayerPayload": true,
+  "uiAndProjectIndependent": true
+}

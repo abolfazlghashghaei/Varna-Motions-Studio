@@ -1,0 +1,208 @@
+{
+  "mode": "separateFirst",
+  "groups": [
+    {
+      "id": 1,
+      "text": "سلام، این نمونه برای بررسی رشد کادر است.",
+      "rawText": "سلام، این نمونه برای بررسی رشد کادر است.",
+      "start": 0.1,
+      "end": 0.73,
+      "style": {
+        "size": 42,
+        "fontPS": "ArialMT",
+        "fill": "#ffffff",
+        "x": 50,
+        "y": 80,
+        "rtl": true
+      },
+      "bg": {
+        "enabled": true,
+        "engine": "native",
+        "style": "solid",
+        "hex": "#23376c",
+        "opacity": 87,
+        "padding": 12,
+        "round": 20,
+        "glassBlur": 0,
+        "lensing": 0,
+        "edgeWave": 0,
+        "gradientEnabled": false,
+        "rimGradient": false,
+        "independentMotion": false,
+        "followTyping": true,
+        "motion": "pop",
+        "motionDur": 0.15,
+        "outPreset": "fade",
+        "outDur": 0.12
+      },
+      "anim": {
+        "mode": "simple",
+        "preset": "pop",
+        "outPreset": "none",
+        "typeSound": false,
+        "inDur": 0.28,
+        "startOffset": 0.04,
+        "syncMode": "together",
+        "typingEnabled": true,
+        "typingDuration": 0.38
+      }
+    },
+    {
+      "id": 2,
+      "text": "ابزار Varna — گفتار فارسی و English 2026",
+      "rawText": "ابزار Varna — گفتار فارسی و English 2026",
+      "start": 0.9,
+      "end": 1.53,
+      "style": {
+        "size": 42,
+        "fontPS": "ArialMT",
+        "fill": "#ffffff",
+        "x": 50,
+        "y": 80,
+        "rtl": true
+      },
+      "bg": {
+        "enabled": true,
+        "engine": "native",
+        "style": "solid",
+        "hex": "#23376c",
+        "opacity": 87,
+        "padding": 12,
+        "round": 20,
+        "glassBlur": 0,
+        "lensing": 0,
+        "edgeWave": 0,
+        "gradientEnabled": false,
+        "rimGradient": false,
+        "independentMotion": false,
+        "followTyping": true,
+        "motion": "pop",
+        "motionDur": 0.15,
+        "outPreset": "fade",
+        "outDur": 0.12
+      },
+      "anim": {
+        "mode": "simple",
+        "preset": "pop",
+        "outPreset": "none",
+        "typeSound": false,
+        "inDur": 0.28,
+        "startOffset": 0.04,
+        "syncMode": "together",
+        "typingEnabled": true,
+        "typingDuration": 0.38
+      }
+    },
+    {
+      "id": 3,
+      "text": "نور و حرکت روی یک قاب",
+      "rawText": "نور و حرکت روی یک قاب",
+      "start": 1.7000000000000002,
+      "end": 2.33,
+      "style": {
+        "size": 42,
+        "fontPS": "ArialMT",
+        "fill": "#ffffff",
+        "x": 50,
+        "y": 80,
+        "rtl": true
+      },
+      "bg": {
+        "enabled": true,
+        "engine": "native",
+        "style": "solid",
+        "hex": "#23376c",
+        "opacity": 87,
+        "padding": 12,
+        "round": 20,
+        "glassBlur": 0,
+        "lensing": 0,
+        "edgeWave": 0,
+        "gradientEnabled": false,
+        "rimGradient": false,
+        "independentMotion": false,
+        "followTyping": true,
+        "motion": "pop",
+        "motionDur": 0.15,
+        "outPreset": "fade",
+        "outDur": 0.12
+      },
+      "anim": {
+        "mode": "simple",
+        "preset": "pop",
+        "outPreset": "none",
+        "typeSound": false,
+        "inDur": 0.28,
+        "startOffset": 0.04,
+        "syncMode": "together",
+        "typingEnabled": true,
+        "typingDuration": 0.38
+      }
+    }
+  ],
+  "layers": [
+    {
+      "name": "GHAF_CAP_1796622788827_616524_001",
+      "enabled": true,
+      "guideLayer": false,
+      "start": 0.1,
+      "end": 0.73,
+      "markers": [
+        {
+          "time": 0.42000000000000004,
+          "comment": "IN"
+        }
+      ]
+    },
+    {
+      "name": "__GHAF_NATIVE_BG__GHAF_CAP_1796622788827_616524_001",
+      "enabled": true,
+      "guideLayer": false,
+      "start": 0.1,
+      "end": 0.73,
+      "markers": []
+    },
+    {
+      "name": "GHAF_CAP_1796622788827_616524_002",
+      "enabled": true,
+      "guideLayer": false,
+      "start": 0.9,
+      "end": 1.53,
+      "markers": [
+        {
+          "time": 1.2200000000000002,
+          "comment": "IN"
+        }
+      ]
+    },
+    {
+      "name": "__GHAF_NATIVE_BG__GHAF_CAP_1796622788827_616524_002",
+      "enabled": true,
+      "guideLayer": false,
+      "start": 0.9,
+      "end": 1.53,
+      "markers": []
+    },
+    {
+      "name": "GHAF_CAP_1796622788827_616524_003",
+      "enabled": true,
+      "guideLayer": false,
+      "start": 1.7000000000000002,
+      "end": 2.33,
+      "markers": [
+        {
+          "time": 2.0200000000000005,
+          "comment": "IN"
+        }
+      ]
+    },
+    {
+      "name": "__GHAF_NATIVE_BG__GHAF_CAP_1796622788827_616524_003",
+      "enabled": true,
+      "guideLayer": false,
+      "start": 1.7000000000000002,
+      "end": 2.33,
+      "markers": []
+    }
+  ]
+}

@@ -27,3 +27,46 @@ body[data-ui-size44] .studio40-page .template-grid38{grid-template-columns:repea
 body[data-ui-size44] .studio40-page .template-card38{padding:5px!important}
 @media(max-width:720px){body[data-ui-size44] .kinetic-grid40{grid-template-columns:minmax(0,1fr)}body[data-ui-size44] .scene-preview40{position:static;grid-row:1;max-width:250px;width:100%;margin:auto}body[data-ui-size44] .scene-settings40 .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:350px){body[data-ui-size44] .scene-settings40 .form-grid,body[data-ui-size44] .piece-inspector45 .form-grid{grid-template-columns:minmax(0,1fr)!important}body[data-ui-size44] .workspace{padding:5px!important}.section-icon45{display:none}body[data-ui-size44] .studio40-page .template-grid38{grid-template-columns:repeat(2,minmax(0,1fr))!important}.scene-actions45{position:static}}
+
+/* Keep the compact workspace readable and keyboard focus visible. */
+body[data-theme="dark"],body[data-theme="black"],body[data-theme="mid"]{color-scheme:dark}
+body[data-theme="light"],body[data-theme="silver"]{color-scheme:light}
+.skip-workspace{position:fixed;inset-block-start:8px;inset-inline-start:8px;z-index:11000;padding:8px 12px;border-radius:8px;background:var(--u-panel);color:var(--u-text);outline:2px solid var(--u-accent)}
+.skip-workspace:not(:focus){transform:translateY(-200%)}
+#captionCounter,#sceneTime40{font-variant-numeric:tabular-nums}
+#sceneStage40[data-empty=true]{aspect-ratio:auto!important;display:grid;place-items:center;min-height:110px;max-width:none!important}
+#sceneStage40[data-empty=true] .scene-area40{display:none}
+#sceneEmpty40{margin:0;padding:16px;text-align:center;color:#e5eaf4;overflow-wrap:anywhere}
+body[data-ui-size44] #sceneStatus40{font-size:var(--ui44-label)!important;overflow-wrap:anywhere}
+body[data-ui-size44] .scene-actions45{position:static}
+body[data-ui-size44] .scene-transport40 input{flex:1 1 80px;min-width:0}
+body[data-ui-size44] .scene-transport40 output{min-width:0;white-space:normal}
+body[data-ui-size44] .scene-settings40 .control{min-width:0}
+body[data-ui-size44] .scene-settings40 :is(select,input,textarea){max-width:100%}
+.scene-piece40{touch-action:none}
+body[data-ui-size44] .piece-inspector45 summary{min-height:24px;padding-block:4px}
+body[data-ui-size44] .scene-piece40:focus-visible{outline:2px solid var(--u-accent);outline-offset:3px}
+@media(max-width:720px){
+ body[data-ui-size44] .scene-actions45>*{flex:1 1 120px}
+ body[data-ui-size44] .kinetic-grid40{gap:16px}
+}
+body[data-ui-size44] .scene-actions45+#sceneStatus40{margin:0 0 8px}
+body[data-ui-size44] .topbar .header-output{background:#2b57af!important;color:#fff!important}
+body[data-ui-size44] #sceneApply40:not(:disabled){background:#2b57af!important;border-color:#2b57af!important;color:#fff!important}
+body[data-ui-size44] #sceneApply40:not(:disabled):hover,
+body[data-ui-size44] .topbar .header-output:hover{background:#24498f!important}
+
+/* Background timing controls share one group and wrap according to their available width. */
+body[data-ui-size44] .bg-motion-settings{min-width:0;margin:12px 0;padding:8px 10px;border:1px solid var(--u-line);border-radius:8px}
+body[data-ui-size44] .bg-motion-settings legend{padding-inline:6px;color:var(--u-text);font-weight:700}
+body[data-ui-size44] .bg-motion-settings .form-grid{grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr))!important}
+body[data-ui-size44] .bg-motion-settings :is(.switch-row,.control,.hint){min-width:0;white-space:normal;overflow-wrap:anywhere}
+body[data-ui-size44] .bg-motion-settings .switch{flex-shrink:0}
+body[data-ui-size44] #page-output .layout-grid>.action-inline{grid-column:1/-1}
+body[data-ui-size44] #page-output .layout-grid>.card{min-width:0}
+body[data-ui-size44] #output35Status{overflow-wrap:anywhere}
+body[data-ui-size44] .inspector31 summary{cursor:pointer;padding:4px 2px;color:var(--u-text)}
+@media(max-width:480px){
+ body[data-ui-size44] #page-output .layout-grid{grid-template-columns:minmax(0,1fr)!important}
+ body[data-ui-size44] .bg-motion-settings .form-grid{grid-template-columns:minmax(0,1fr)!important}
+}

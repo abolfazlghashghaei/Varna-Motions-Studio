@@ -1,24 +1,23 @@
 GHAFHost._defaultTextGlass=function(){return {lightAngle:45,lightIntensity:100,refraction:100,depth:70,dispersion:50,frost:0,splay:0,magnify:0,effectScale:2,rimScale:.5};};
 /* Owned helper layers preserve one background geometry, with separate color and optical passes. */
 GHAFHost._prepareTypingBounds=function(text,g,bg){
- if(bg._typingExpand)delete bg._typingExpand;if(!bg.enabled||String((g.anim||{}).preset)!=='typewriter')return null;
- var measure={off:Math.max(0,Number(g.anim.startOffset)||0),grow:bg.followTyping!==false,name:text.name};
+ if(bg._typingExpand)delete bg._typingExpand;if(!bg.enabled||!GHAFHost._typingActive(g.anim))return null;
+ var measure={off:Math.max(0,Number(g.anim.startOffset)||0),grow:bg.followTyping!==false,name:text.name,duration:Math.max(.03,Number(g.anim.typingDuration||g.anim.inDur)||.42)};
  if(measure.grow){bg._typingExpand=true;return measure;}
  var full=text.duplicate();full.name='__GHAF_TYPE_MEASURE__'+text.name;full.comment='VARNA_TYPE_MEASUREMENT';full.enabled=false;full.guideLayer=true;full.shy=true;full.locked=false;
  var source=full.property('ADBE Text Properties').property('ADBE Text Document');source.expression='';while(source.numKeys>0)source.removeKey(1);GHAFHost._clearAnimators(full);measure.name=full.name;full.locked=true;return measure;
 };
 GHAFHost._typingBoundsExpression=function(expr,measure){
  var pattern=/((?:thisLayer\.)?parent|t)\.sourceRectAtTime\(time,\s*false\)/g;if(!pattern.test(expr)||expr.indexOf('function varnaRect(')>=0)return expr;
- var fn=measure.grow?'function varnaRect(t){var a=t.sourceRectAtTime(time,false);if(time<=t.inPoint+'+measure.off+')return a;var s=[a,t.sourceRectAtTime(Math.max(t.inPoint+'+measure.off+',time-.025),false),t.sourceRectAtTime(Math.max(t.inPoint+'+measure.off+',time-.05),false)];var r={left:0,top:0,width:0,height:0};for(var j=0;j<3;j++){r.left+=s[j].left/3;r.top+=s[j].top/3;r.width+=s[j].width/3;r.height+=s[j].height/3;}return r;}': 'function varnaRect(t){return thisComp.layer('+GHAFJSON.stringify(measure.name)+').sourceRectAtTime(time,false);}';
+ var first='t.inPoint+'+measure.off, settle=measure.duration==null?'false':'time>='+first+'+'+measure.duration+'+.05';
+ var fn=measure.grow?'function varnaRect(t){var r=t.sourceRectAtTime(time,false);if(time<='+first+'||'+settle+')return r;var p=t.sourceRectAtTime(Math.max('+first+',time-.04),false);return {left:(r.left+p.left)/2,top:(r.top+p.top)/2,width:(r.width+p.width)/2,height:(r.height+p.height)/2};}':'function varnaRect(t){var full=thisComp.layer('+GHAFJSON.stringify(measure.name)+');return full.sourceRectAtTime(full.inPoint,false);}';
  return fn+'\n'+expr.replace(pattern,'varnaRect($1)');
 };
 GHAFHost._linkTypingBounds=function(text,measure){
  if(!measure)return;var c=text.containingComp;
  function scan(group,depth){if(!group||depth>12)return;for(var j=1;j<=group.numProperties;j++){var prop=group.property(j);if(prop.numProperties)scan(prop,depth+1);else if(prop.canSetExpression&&prop.expression&&String(prop.expression).indexOf('Glassary')<0)prop.expression=GHAFHost._typingBoundsExpression(prop.expression,measure);}}
  for(var i=1;i<=c.numLayers;i++){var l=c.layer(i),nm=String(l.name||'');if((l.parent===text&&nm.indexOf(GHAFHost._nativeBgPrefix)===0&&nm.indexOf(GHAFHost._nativeBgPrefix+'AE_TEXT_')!==0)||nm===GHAFHost._glassBlurName(text)||nm===GHAFHost._glassBlurName(text)+'_EDGE'){
- var locked=l.locked;l.locked=false;scan(l,0);
- // Layer-name lookup also works for the unparented, comp-sized optical blur pass.
- if(measure.grow&&nm.indexOf(GHAFHost._nativeBgPrefix+'COSMIC_COLOR_')!==0)l.property('ADBE Transform Group').property('ADBE Opacity').expression='time < thisComp.layer('+GHAFJSON.stringify(text.name)+').inPoint+'+measure.off+' ? 0 : 100';l.locked=locked;
+ var locked=l.locked;try{l.locked=false;scan(l,0);}finally{l.locked=locked;}
  }}
 };
 GHAFHost._vendorPassFill=function(shape,opacity){var root=shape.property('ADBE Root Vectors Group');function scan(g,d){if(!g||d>8)return;for(var i=1;i<=g.numProperties;i++){var p=g.property(i);if(p.matchName==='ADBE Vector Graphic - Fill')p.property('ADBE Vector Fill Opacity').setValue(opacity);else if(p.numProperties)scan(p,d+1);}}scan(root,0);};

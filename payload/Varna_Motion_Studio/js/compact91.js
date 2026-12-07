@@ -286,9 +286,9 @@
   const sample=id('bgMotionSample67');
   sample.checked=true;hide(sample.closest('label'));
   bgAnimation.prepend(reference,toggles);
-  moveFields(toggles,['bgFollowTyping','bgAlwaysVisible']);
+  moveFields(toggles,['bgFollowTyping','bgAlwaysVisible','bgMotionIndependent']);
   label($('span:last-child',field('bgFollowTyping')),'رشد با تایپ','Grow while typing');
-  label($('span:last-child',field('bgAlwaysVisible')),'سطح از ابتدا · 100%','Full size from start');
+  label($('span:last-child',field('bgAlwaysVisible')),'شفافیت مستقل از متن','Independent opacity');
   cleanChildren(bgAnimation,':scope > h2, .bg-description81, .bg-advanced81');
   for(const node of all('#page-bg .numeric37'))node.dataset.numericCompact91='';
   for(const node of all('#page-bg .gradient-handle-editor'))hide(node);

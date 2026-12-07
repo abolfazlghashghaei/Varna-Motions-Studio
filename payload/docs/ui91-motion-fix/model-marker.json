@@ -1,0 +1,180 @@
+{
+  "mode": "marker",
+  "groups": [
+    {
+      "id": 1,
+      "text": "سلام، این نمونه برای بررسی رشد کادر است.",
+      "rawText": "سلام، این نمونه برای بررسی رشد کادر است.",
+      "start": 0.1,
+      "end": 0.73,
+      "style": {
+        "size": 42,
+        "fontPS": "ArialMT",
+        "fill": "#ffffff",
+        "x": 50,
+        "y": 80,
+        "rtl": true
+      },
+      "bg": {
+        "enabled": true,
+        "engine": "native",
+        "style": "solid",
+        "hex": "#23376c",
+        "opacity": 87,
+        "padding": 12,
+        "round": 20,
+        "glassBlur": 0,
+        "lensing": 0,
+        "edgeWave": 0,
+        "gradientEnabled": false,
+        "rimGradient": false,
+        "independentMotion": false,
+        "followTyping": true,
+        "motion": "pop",
+        "motionDur": 0.15,
+        "outPreset": "fade",
+        "outDur": 0.12
+      },
+      "anim": {
+        "mode": "simple",
+        "preset": "none",
+        "outPreset": "none",
+        "typeSound": false,
+        "inDur": 0.28,
+        "startOffset": 0.04,
+        "syncMode": "together"
+      }
+    },
+    {
+      "id": 2,
+      "text": "ابزار Varna — گفتار فارسی و English 2026",
+      "rawText": "ابزار Varna — گفتار فارسی و English 2026",
+      "start": 0.9,
+      "end": 1.53,
+      "style": {
+        "size": 42,
+        "fontPS": "ArialMT",
+        "fill": "#ffffff",
+        "x": 50,
+        "y": 80,
+        "rtl": true
+      },
+      "bg": {
+        "enabled": true,
+        "engine": "native",
+        "style": "solid",
+        "hex": "#23376c",
+        "opacity": 87,
+        "padding": 12,
+        "round": 20,
+        "glassBlur": 0,
+        "lensing": 0,
+        "edgeWave": 0,
+        "gradientEnabled": false,
+        "rimGradient": false,
+        "independentMotion": false,
+        "followTyping": true,
+        "motion": "pop",
+        "motionDur": 0.15,
+        "outPreset": "fade",
+        "outDur": 0.12
+      },
+      "anim": {
+        "mode": "simple",
+        "preset": "none",
+        "outPreset": "none",
+        "typeSound": false,
+        "inDur": 0.28,
+        "startOffset": 0.04,
+        "syncMode": "together"
+      }
+    },
+    {
+      "id": 3,
+      "text": "نور و حرکت روی یک قاب",
+      "rawText": "نور و حرکت روی یک قاب",
+      "start": 1.7000000000000002,
+      "end": 2.33,
+      "style": {
+        "size": 42,
+        "fontPS": "ArialMT",
+        "fill": "#ffffff",
+        "x": 50,
+        "y": 80,
+        "rtl": true
+      },
+      "bg": {
+        "enabled": true,
+        "engine": "native",
+        "style": "solid",
+        "hex": "#23376c",
+        "opacity": 87,
+        "padding": 12,
+        "round": 20,
+        "glassBlur": 0,
+        "lensing": 0,
+        "edgeWave": 0,
+        "gradientEnabled": false,
+        "rimGradient": false,
+        "independentMotion": false,
+        "followTyping": true,
+        "motion": "pop",
+        "motionDur": 0.15,
+        "outPreset": "fade",
+        "outDur": 0.12
+      },
+      "anim": {
+        "mode": "simple",
+        "preset": "none",
+        "outPreset": "none",
+        "typeSound": false,
+        "inDur": 0.28,
+        "startOffset": 0.04,
+        "syncMode": "together"
+      }
+    }
+  ],
+  "layers": [
+    {
+      "name": "GHAF_MARKER_CAPTIONS_1796622788841_435116",
+      "enabled": true,
+      "guideLayer": false,
+      "start": 0,
+      "end": 1000,
+      "markers": [
+        {
+          "time": 0.1,
+          "comment": "سلام، این نمونه برای بررسی رشد کادر است."
+        },
+        {
+          "time": 0.73,
+          "comment": ""
+        },
+        {
+          "time": 0.9,
+          "comment": "ابزار Varna — گفتار فارسی و English 2026"
+        },
+        {
+          "time": 1.53,
+          "comment": ""
+        },
+        {
+          "time": 1.7000000000000002,
+          "comment": "نور و حرکت روی یک قاب"
+        },
+        {
+          "time": 2.33,
+          "comment": ""
+        }
+      ]
+    },
+    {
+      "name": "__GHAF_NATIVE_BG__GHAF_MARKER_CAPTIONS_1796622788841_435116",
+      "enabled": true,
+      "guideLayer": false,
+      "start": 0,
+      "end": 1000,
+      "markers": []
+    }
+  ]
+}

@@ -176,3 +176,11 @@ html[data-ui91] .studio-brand-art87 #varnaGlyphs48 { display:block; width:100%; 
     padding:2px 4px;
   }
 }
+
+@layer varna-compact91 {
+  @media(max-width:280px) {
+    html[data-ui91] body[data-flow-shell77] .motion-mode91 {
+      grid-template-columns:minmax(0,1fr) !important;
+    }
+  }
+}

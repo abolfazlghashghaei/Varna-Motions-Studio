@@ -6,7 +6,7 @@ function updateOutput(scope,id,motion=false){
  const selectedId=S.current()?.id;
  const task=async()=>{
   const graph=S.exportGroups(),groups=graph.filter(g=>scope!=='selected'||g.id===selectedId);if(!groups.length)return;
-  try{const r=await B.call('refreshCaptionStyles',{groups,allGroups67:graph,updateMotion:motion},{timeout:180000});$('#'+id).textContent+=(r.updated?' · '+r.updated+' لایهٔ خروجی به‌روز شد.':' · در پیش‌نمایش و خروجی بعدی اجرا می‌شود.');if(r.skipped)$('#'+id).textContent+=' · '+r.skipped+' قالب Smart برای تغییر موشن نیاز به خروجی دوباره دارد.';}
+  try{const r=await A.refreshCaptionBatches(groups,motion,graph);$('#'+id).textContent+=(r.updated?' · '+r.updated+' لایهٔ خروجی به‌روز شد.':' · در پیش‌نمایش و خروجی بعدی اجرا می‌شود.');if(r.skipped)$('#'+id).textContent+=' · '+r.skipped+' قالب Smart برای تغییر موشن نیاز به خروجی دوباره دارد.';}
   catch(e){$('#'+id).textContent+=' · به‌روزرسانی AE ناموفق: '+e.message;}
  };
  const result=appearanceQueue81.then(task,task);appearanceQueue81=result.catch(()=>{});return result;
