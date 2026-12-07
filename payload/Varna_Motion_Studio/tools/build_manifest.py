@@ -39,7 +39,10 @@ def main():
                     raise ValueError("Invalid LFS object size: " + str(path))
         entries.append({"path": path.relative_to(ROOT).as_posix(), "bytes": size, "sha256": digest})
     destination = ROOT / "PACKAGE_MANIFEST.json"
-    destination.write_text(json.dumps({"version": VERSION, "files": entries}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # Complete Windows deliveries include identity and provenance fields used by the installer.
+    manifest = json.loads(destination.read_text(encoding="utf-8-sig")) if destination.exists() else {}
+    manifest.update(version=VERSION, files=entries)
+    destination.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{VERSION}: {len(entries)} files in {destination.name}")
 
 

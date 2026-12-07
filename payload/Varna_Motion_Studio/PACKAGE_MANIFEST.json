@@ -39588,8 +39588,8 @@
     },
     {
       "path": "tools/build_manifest.py",
-      "bytes": 1828,
-      "sha256": "42391d71fffb35145f8f8fecc60e9075ddbfd293c88dc7be34866c3f1c6b5463"
+      "bytes": 2049,
+      "sha256": "44f0217efb6df545f4e1f9e3f557ba62f0ffc29b61e1d9feb58a929b3cdbc926"
     },
     {
       "path": "tools/comfy53.cjs",
@@ -39661,5 +39661,10 @@
       "bytes": 448852,
       "sha256": "e691d811c135d3a0861a5ce60456aee1575a591f45e60e58e350d6a2ebe32c35"
     }
-  ]
+  ],
+  "platform": "Windows",
+  "sourceCommit": "d82aaec",
+  "ui": 91,
+  "privateOriginalsBundled": true,
+  "deliveryKind": "complete-plugin"
 }
