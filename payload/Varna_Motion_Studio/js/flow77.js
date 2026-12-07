@@ -228,7 +228,9 @@
   function fitRail79() {
     railFrame79 = 0;
     const unit = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const enough = shell.clientWidth >= Math.max(510, (prefs.pins.length + 3) * 5.25 * unit);
+    const slot = en() ? 7 : 6;
+    const available = nav.clientWidth || shell.clientWidth;
+    const enough = available >= Math.max(510, (prefs.pins.length + 3) * slot * unit);
     attr(shell, 'data-rail-mode79', !prefs.collapsed && enough ? 'labels' : 'icons');
   }
   function queueRail79(){if(!railFrame79)railFrame79=requestAnimationFrame(()=>fitRail79());}

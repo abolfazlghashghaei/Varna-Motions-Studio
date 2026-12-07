@@ -642,15 +642,30 @@ GHAFHost._applyLiquidBg=function(layer,bg){
 
 GHAFHost._removeBgTextGlow=function(layer){GHAFHost._removeNamedEffect(layer,'VARNA Background Text Glow');};
 GHAFHost._applyBgTextGlow=function(layer,bg){GHAFHost._removeNamedEffect(layer,'VARNA Text Glow');GHAFHost._removeTextBoxBg(layer);GHAFHost._removeNativeBg(layer);GHAFHost._applyTextGlow(layer,{glowEnabled:true,glowColor:bg.glowColor||bg.hex||'#FFFFFF',glowRadius:Number(bg.glowRadius==null?34:bg.glowRadius),glowIntensity:Number(bg.glowIntensity==null?1.15:bg.glowIntensity)},'VARNA Background Text Glow');return true;};
+GHAFHost._hasGlassaryOverlay=function(bg){
+    if(bg.vendorMode!=='combined')return false;
+    var effects=bg.vendorEffects||[];
+    for(var i=0;i<effects.length;i++)if(effects[i].effect==='glassary')return true;
+    return false;
+};
 GHAFHost._applyBg = function(layer,bg){
     if(!bg || !bg.enabled){GHAFHost._removeBgTextGlow(layer);
         GHAFHost._removeTextBoxBg(layer);GHAFHost._removeNativeBg(layer);return true;
     }
     var engine=String(bg.engine||"auto"),style=String(bg.style||"solid");GHAFHost._removeBgTextGlow(layer);
     if(style==="aeGlass")return GHAFHost._applyAEGlassBg(layer,bg);
-    if(style==="textGlow")return GHAFHost._applyBgTextGlow(layer,bg);
+    if(style==="textGlow"){
+        if(!bg._reflowBoundary81)GHAFHost._applyBgTextGlow(layer,bg);
+        if(!GHAFHost._hasGlassaryOverlay(bg))return true;
+        var clear={};for(var key in bg)clear[key]=bg[key];
+        clear.opacity=0;
+        var anchor=GHAFHost._glassHelper(layer,clear,'TEXT_GLOW',true);
+        if(!anchor)throw Error('GLASSARY_TEXT_GLOW_SURFACE_FAILED');
+        anchor.name=GHAFHost._nativeBgPrefix+layer.name;
+        return true;
+    }
     if(style==="liquid"){GHAFHost._removeTextBoxBg(layer);return GHAFHost._applyLiquidBg(layer,bg);}
-    if(bg.gradientEnabled!==false||bg.rimGradient!==false)engine="native";
+    if(bg.gradientEnabled!==false||bg.rimGradient!==false||GHAFHost._hasGlassaryOverlay(bg))engine="native";
     if(bg.motion81&&VarnaBackgroundMotion81.isAnimated(bg)){
         if(engine==='textbox2')throw Error('برای موشن مستقل پس‌زمینه، موتور Native را انتخاب کن.');
         if(engine==='auto')engine='native';
@@ -1961,7 +1976,7 @@ GHAFHost.createSafeZone=function(encoded){
 GHAFHost.removeSafeZone=function(){var c=GHAFHost._activeComp();if(!c)return GHAFHost._ok({removed:0});var list=GHAFHost._safeLayers(c);GHAFHost._deleteLayers(list);return GHAFHost._ok({removed:list.length});};
 GHAFHost.setSafeZoneVisible=function(encoded){var p=GHAFHost._parse(encoded),c=GHAFHost._activeComp();if(!c)return GHAFHost._err('NO_COMP');try{var list=GHAFHost._safeLayers(c);for(var i=0;i<list.length;i++){var locked=list[i].locked;list[i].locked=false;list[i].enabled=p.visible!==false;list[i].locked=locked;}return GHAFHost._ok({visible:p.visible!==false});}catch(e){return GHAFHost._err(String(e));}};
 
-GHAFHost._bridgeRevision='rc47.9-workbench67-motion3';GHAFHost._tableRevision=1;
+GHAFHost._bridgeRevision='rc47.9-workbench67-motion4';GHAFHost._tableRevision=1;
 
 /* RC27: explicit ownership, exact guide geometry, independent surfaces, portable brand assets. */
 GHAFHost._typingExpression=function(a){
@@ -2936,10 +2951,10 @@ return {config:config,progress:progress,runs:runs,at:at,expression:expression};
 });
 /* Shared native background staging. It never deletes the prior output before success. */
 GHAFHost._reflowEnabled67=function(g){return !!(g.bg&&g.bg.enabled&&g.bg.reflow67&&g.bg.reflow67.enabled===true);};
-GHAFHost._reflowGroups67=function(groups){var out=[];for(var i=0;i<groups.length;i++){var g=groups[i];if(GHAFHost._reflowEnabled67(g)){g=GHAFJSON.parse(GHAFJSON.stringify(g));g.bg.enabled=false;}out.push(g);}return out;};
+GHAFHost._reflowGroups67=function(groups){var out=[];for(var i=0;i<groups.length;i++){var g=groups[i];if(GHAFHost._reflowEnabled67(g)){g=GHAFJSON.parse(GHAFJSON.stringify(g));if(g.bg.style==='textGlow'&&GHAFHost._hasGlassaryOverlay(g.bg)){g.bg.vendorEffects=[];g.bg.vendorMode='standalone';}else g.bg.enabled=false;}out.push(g);}return out;};
 GHAFHost._reflowOwned67=function(c,preview){var out=[];for(var i=1;i<=c.numLayers;i++){var l=c.layer(i),comment=String(l.comment||'');if(comment.indexOf('VARNA_REFLOW67')>=0&&(/VARNA_LIVE_OWNER/.test(comment)===!!preview))out.push(l);}return out;};
 GHAFHost._reflowSignature67=function(bg){var copy=GHAFJSON.parse(GHAFJSON.stringify(bg));delete copy.reflow67;delete copy.followTyping;return GHAFJSON.stringify(copy);};
-GHAFHost._reflowValidate67=function(groups){for(var i=0;i<groups.length;i++){var g=groups[i];if(!GHAFHost._reflowEnabled67(g))continue;var style=String(g.bg.style||'solid');if((g.bg.engine==='textbox2'&&g.bg.gradientEnabled===false&&g.bg.rimGradient===false&&style==='solid')||!/^(solid|liquid|aeGlass|cosmic|glassary)$/.test(style))throw Error('این متریال سطح پیوسته ندارد؛ ابتدا متریال ساده، شیشه یا لیکوید را انتخاب کن.');if(!isFinite(Number(g.start))||!isFinite(Number(g.end))||Number(g.end)<=Number(g.start))throw Error('INVALID_REFLOW_TIME');}};
+GHAFHost._reflowValidate67=function(groups){for(var i=0;i<groups.length;i++){var g=groups[i];if(!GHAFHost._reflowEnabled67(g))continue;var style=String(g.bg.style||'solid');if((g.bg.engine==='textbox2'&&g.bg.gradientEnabled===false&&g.bg.rimGradient===false&&style==='solid')||(!/^(solid|liquid|aeGlass|cosmic|glassary)$/.test(style)&&!(style==='textGlow'&&GHAFHost._hasGlassaryOverlay(g.bg))))throw Error('این متریال سطح پیوسته ندارد؛ ابتدا متریال ساده، شیشه یا لیکوید را انتخاب کن.');if(!isFinite(Number(g.start))||!isFinite(Number(g.end))||Number(g.end)<=Number(g.start))throw Error('INVALID_REFLOW_TIME');}};
 GHAFHost._reflowStage67=function(c,groups,preview){GHAFHost._reflowValidate67(groups);var before=GHAFHost._layerSet(c),entries=[],materials={},made=[],tag=String(new Date().getTime())+'_'+Math.floor(Math.random()*1000000),i;
  try{
   for(i=0;i<groups.length;i++){var g=groups[i];if(!GHAFHost._reflowEnabled67(g))continue;var measureBefore=GHAFHost._layerSet(c),copy=GHAFJSON.parse(GHAFJSON.stringify(g));copy.anim={mode:'simple',preset:'none',outPreset:'none',typeSound:false};copy.bg={enabled:false};copy.style=copy.style||{};copy.style.aeGlassText=false;delete copy.style.cgGlass94;copy.style.vendorEffects=[];copy.style.glowEnabled=false;

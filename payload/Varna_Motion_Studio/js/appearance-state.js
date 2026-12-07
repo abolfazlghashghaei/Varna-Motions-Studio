@@ -9,6 +9,40 @@ function effectCfg(cfg,effect,target,parameters,options){cfg=copy(cfg);cfg.vendo
  }else if(effect==='cosmic')cfg.aeGlassText=options.textGlass===true;return cfg;}
 S.setAppearanceEffect=function(effect,target,parameters,scope,options={}){if(!['cosmic','glassary','foil82'].includes(effect)||!['text','background'].includes(target))throw Error('افکت یا مقصد معتبر نیست.');const gs=targets(scope),key=target==='text'?'style':'bg',override=key+'Override';S.pushUndo();if(scope!=='selected')S.settings[key]=effectCfg(S.settings[key],effect,target,parameters,options);for(const g of gs){g[override]=effectCfg(target==='text'?S.styleFor(g):S.bgFor(g),effect,target,parameters,options);g.preserve=true;}S.saveSettings();};
 S.removeAppearanceEffect=function(effect,target,scope){const gs=targets(scope),key=target==='text'?'style':'bg';function clear(cfg){cfg=copy(cfg);cfg.vendorEffects=(cfg.vendorEffects||[]).filter(e=>e.effect!==effect);if(target==='background'&&(cfg.style===effect||effect==='foil82'&&cfg.vendorBase&&!cfg.vendorEffects.length)){Object.assign(cfg,cfg.vendorBase||{style:'liquid',opacity:9,gradientEnabled:true,glassBlur:28});cfg.vendorMode='standalone';}return cfg;}S.pushUndo();const before=gs.map(g=>[g,target==='text'?S.styleFor(g):S.bgFor(g)]);if(scope!=='selected')S.settings[key]=clear(S.settings[key]);for(const[g,cfg]of before)g[key+'Override']=clear(cfg);S.saveSettings();};
+S.setBackdropMaterial=function(scope,kind){
+ S.editBg(scope,bg=>{
+  const previous=bg.vendorEffects||[];
+  const setting=effect=>previous.find(item=>item.effect===effect)||{effect,parameters:[]};
+  const overlay=bg.vendorMode==='combined'&&previous.some(item=>item.effect==='glassary');
+  bg.style=kind==='shape'?'glassary':'aeGlass';
+  bg.enabled=true;bg.engine='native';bg.preset='';
+  bg.aeOptics=false;
+  if(bg.cgGlass94?.enabled)bg.cgGlass94.enabled=false;
+  if(kind==='shape'){
+   bg.hex='#FFFFFF';bg.opacity=100;bg.gradientEnabled=false;bg.glassBlur=0;
+   bg.vendorMode='standalone';bg.vendorEffects=[setting('glassary')];
+  }else{
+   bg.vendorEffects=kind==='glow'?[setting('cosmic')]:[];
+   if(overlay)bg.vendorEffects.push(setting('glassary'));
+   bg.vendorMode=bg.vendorEffects.length?'combined':'standalone';
+   bg.vendorBlendOpacity=bg.vendorBlendOpacity??70;
+  }
+  return bg;
+ });
+};
+S.setBackdropGlassary=function(scope,enabled){
+ S.editBg(scope,bg=>{
+  if(bg.style==='glassary'&&bg.vendorMode!=='combined')return bg;
+  const previous=bg.vendorEffects||[],glassary=previous.find(item=>item.effect==='glassary');
+  bg.vendorEffects=previous.filter(item=>item.effect!=='glassary');
+  if(enabled){
+   bg.vendorEffects.push(glassary||{effect:'glassary',parameters:[]});
+   bg.enabled=true;bg.engine='native';
+  }
+  if(bg.vendorMode==='combined'||enabled)bg.vendorMode=bg.vendorEffects.length?'combined':'standalone';
+  return bg;
+ });
+};
 S.setTextGlassOptions=function(scope,options){const gs=targets(scope);S.pushUndo();if(scope!=='selected')S.settings.style.textAEGlass=copy(options);for(const g of gs){const st=S.styleFor(g);st.textAEGlass=copy(options);g.styleOverride=st;}S.saveSettings();};
 const BRAND_KEY='VARNA_BRANDS_V1';
 // Selecting a starting brand changes defaults for NEW work, never existing captions.

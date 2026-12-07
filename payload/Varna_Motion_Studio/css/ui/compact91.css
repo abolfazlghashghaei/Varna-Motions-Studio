@@ -304,3 +304,63 @@ html[data-ui91] .studio-brand-art87 #varnaGlyphs48 { display:block; width:100%; 
     max-inline-size:100% !important;
   }
 }
+
+@layer varna-compact91 {
+  html[data-ui91] body[data-flow-shell77] #page-bg .bg-materials81 {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,122px),1fr));
+    gap:var(--ui-space-2);
+  }
+  html[data-ui91] body[data-flow-shell77] #page-bg .bg-materials81 > button {
+    white-space:normal !important;
+    overflow-wrap:anywhere;
+  }
+  html[data-ui91] body[data-flow-shell77] #page-bg .bg-materials81 > button[aria-pressed=true] {
+    border-color:var(--vp-accent) !important;
+    color:var(--vp-accent) !important;
+  }
+  html[data-ui91] body[data-flow-shell77] #page-bg .bg-material-editor81 {
+    grid-column:1/-1;
+    display:grid;
+    min-width:0;
+    gap:var(--ui-space-2);
+    padding:var(--ui-space-2);
+    margin-block:4px;
+    border:1px solid var(--vp-line);
+    border-inline-start:2px solid var(--vp-accent);
+    border-radius:var(--ui-radius-control);
+    background:var(--vp-field);
+  }
+  html[data-ui91] body[data-flow-shell77] #page-bg :is(.bg-material-editor81,.bg-category-tabs,#bgStyleGallery,#savedBgStyles,.bg-style-browser>.action-inline,.bg-material-fields81>label)[hidden] {
+    display:none !important;
+  }
+  html[data-ui91] body[data-flow-shell77] #page-bg .bg-material-fields81 {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,164px),1fr));
+    gap:var(--ui-space-2);
+  }
+  html[data-ui91] body[data-flow-shell77] #page-bg #materialStatus66:empty {display:none;}
+  html[data-ui91] body[data-flow-shell77] #page-bg #materialStatus66 {overflow-wrap:anywhere;}
+}
+
+
+@layer varna-compact91 {
+  html[data-ui91] body[data-flow-shell77] #page-bg .bg-common81 {
+    align-items:end;
+    justify-content:start;
+    gap:var(--ui-space-2);
+  }
+  html[data-ui91] body[data-flow-shell77] #page-bg .bg-common81 > .control {
+    flex:0 1 232px;
+  }
+  html[data-ui91] body[data-flow-shell77] #page-bg .bg-common81 > .switch-row {
+    min-block-size:var(--ui-hit-size);
+  }
+  html[data-ui91] body[data-flow-shell77] #page-bg .bg-material-editor81 :is(input,select,summary) {
+    scroll-margin-block:64px;
+  }
+  html[data-ui91] body[data-flow-shell77] #page-bg .bg-materials81 > button:focus-visible {
+    outline:2px solid var(--ui-color-focus);
+    outline-offset:-2px;
+  }
+}

@@ -279,6 +279,8 @@
     label($('span',field('bgOffsetX')),'افست X · px','X offset · px');
     label($('span',field('bgOffsetY')),'افست Y · px','Y offset · px');
     hide($('.bg-style-head',gallery));hide($('.glass-note',gallery));
+    hide($('.card-title',gallery.closest('article')));
+    hide($('.flat-intro69',id('page-bg')));
   }
   for(const name of ['bgEngine','bgEngineStatus','aeGlassCheck'])hide(field(name));
   const toggles=create('div','bg-animation-switches91');
