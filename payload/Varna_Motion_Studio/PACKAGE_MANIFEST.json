@@ -37958,8 +37958,8 @@
     },
     {
       "path": "js/app.js",
-      "bytes": 300515,
-      "sha256": "7a864bfcb3cb326fc5ef6b352704963fb9bdd27d258f017357a3ec8001f9ad21"
+      "bytes": 302470,
+      "sha256": "a5fa73f9788e8d0bba7cbc30ef6663e8fb11ee80d216a8ef6500a1ef9786da97"
     },
     {
       "path": "js/appearance-state.js",
@@ -38038,8 +38038,8 @@
     },
     {
       "path": "js/compact91.js",
-      "bytes": 22019,
-      "sha256": "078641c922bab141e6d89ee07668ce2e96fbf5544b2242ea354fa1603932027e"
+      "bytes": 23044,
+      "sha256": "83ae9ef8b6b44ac9bc29b7f85154e864192c17ddfed1889b6f517366a5393d33"
     },
     {
       "path": "js/context90.js",
@@ -38378,8 +38378,8 @@
     },
     {
       "path": "js/table-designer.js",
-      "bytes": 52360,
-      "sha256": "0df5a54dd318a29f90889d54a6ca7cbced4b5802d3bb71d7220e834cb068f7a7"
+      "bytes": 52911,
+      "sha256": "f56608f80a47901544b07f40eed52436d0952cb3dc9d376eb66a04dad29bccf7"
     },
     {
       "path": "js/table-layout.js",

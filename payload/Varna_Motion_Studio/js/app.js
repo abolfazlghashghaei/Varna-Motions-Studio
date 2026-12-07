@@ -315,7 +315,7 @@ function commitReviewedCorrections(entries,options){
  if($('#correctionLearnEnabled')?.checked!==false)try{const pairs=entries.map(e=>({wrong:e.restoreFrom||e.wrong,right:e.right,mode:'token',autoApply:false}));if(N.learnCorrectionPairs)N.learnCorrectionPairs(pairs);else localStorage.setItem('VARNA_SHARED_CORRECTIONS56',JSON.stringify(C.learn(correctionDb(),pairs)));}catch(e){toast('اصلاح انجام شد؛ ذخیرهٔ حافظه ناموفق بود: '+e.message,'error');}
  if(!options?.offline||$('#correctionMemoryMode')?.value!=='off')applyMemoryToTranscript({undo:false});if(options?.offline)renderCorrectionMemory();renderAll();schedulePreview(true);return entries.length;
 }
-window.VarnaCorrectionReview55={commit(entries){return commitReviewedCorrections(entries,{offline:true});},refreshMarkers(){for(const row of document.querySelectorAll('.caption-row')){const g=S.group(+row.dataset.id),span=row.querySelector(':scope > span');if(g&&span)span.innerHTML=markedHTML(g);}renderCorrectionPreview();}};
+window.VarnaCorrectionReview55={commit(entries){return commitReviewedCorrections(entries,{offline:true});},refreshMarkers(){for(const row of document.querySelectorAll('.caption-row')){const g=S.group(+row.dataset.id),span=row.querySelector(':scope > span');if(g&&span)writeCaptionText(row,g);}renderCorrectionPreview();}};
 function openSimilarCorrections(origin,mark){
  const rows=[];for(const g of S.groups){const sourceText=S.text(g);for(const a of C.reviewMatches(sourceText,correctionDb(),{pair:{wrong:mark.from,right:mark.to},protectedPhrases:S.projectBrain?.entityLocks||[],excluded:g.correctionExclusions||[]})){
   if(g.id===origin.id&&a.start===mark.start&&a.end===mark.end)continue;
@@ -336,14 +336,86 @@ function showCaptionCorrectionMenu(ev,g){ev.preventDefault();ev.stopPropagation(
 document.addEventListener('contextmenu',e=>{const token=e.target.closest?.('.corrected-token,.uncertain-token,.offline-token56'),row=e.target.closest?.('.caption-row'),preview=e.target.closest?.('#correctionTextPreview,#reviewText'),g=row?S.group(+row.dataset.id):preview?S.current():null;if(!g)return;if(token?.classList.contains('offline-token56')){e.preventDefault();e.stopPropagation();return window.VarnaTextUI55?.reviewWord(g,+token.dataset.mark);}if(token?.classList.contains('corrected-token')){const m=correctionMarks(g)[+token.dataset.mark];if(m)return showCorrectionMenu(e,g,m);}else if(token?.classList.contains('uncertain-token')){const a=captionUncertain(g)[+token.dataset.mark];if(a)return showUncertainMenu(e,g,a);}showCaptionCorrectionMenu(e,g);});
 document.addEventListener('pointerdown',e=>{if(correctionMenu&&!correctionMenu.contains(e.target))closeCorrectionMenu();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&correctionMenu){e.preventDefault();e.stopImmediatePropagation();closeCorrectionMenu();}});
 // Review rendering
-function renderCaptions(){const box=$('#captionList'),scrollTop=box.scrollTop;box.innerHTML='';$('#captionCount').textContent=S.groups.length+' کپشن';S.groups.forEach((g,i)=>{const q=C.key($('#captionSearch')?.value||'');if(q&&!C.key(S.text(g)).includes(q))return;const row=document.createElement('button');row.className='caption-row'+(g.id===S.selectedId?' active':'')+(selectedGroups.has(g.id)?' multi-selected':'');row.dataset.id=g.id;row.innerHTML=`<b class="caption-number80">${String(i+1).padStart(3,'0')}</b><span class="caption-body80" dir="auto">${markedHTML(g)}</span><small class="caption-time80" dir="ltr"><time>${fmt(S.groupStart(g))}</time> → <time>${fmt(S.groupEnd(g))}</time></small>`;row.addEventListener('click',ev=>{const additive=ev.ctrlKey||ev.metaKey;if(ev.shiftKey){const anchorId=captionSelectionAnchor!=null?captionSelectionAnchor:(S.selectedId!=null?S.selectedId:g.id);const ai=S.groupIndex(anchorId),bi=i;if(!additive)selectedGroups.clear();if(ai>=0){const lo=Math.min(ai,bi),hi=Math.max(ai,bi);for(let k=lo;k<=hi;k++)selectedGroups.add(S.groups[k].id);}else selectedGroups.add(g.id);}else if(additive){selectedGroups.has(g.id)?selectedGroups.delete(g.id):selectedGroups.add(g.id);captionSelectionAnchor=g.id;}else{selectedGroups.clear();selectedGroups.add(g.id);captionSelectionAnchor=g.id;}S.select(g.id);renderCaptions();renderEditor();document.querySelector('.caption-row[data-id="'+g.id+'"]')?.focus?.({preventScroll:true});seekCaption(g);});const play=document.createElement('button');play.className='caption-play';play.textContent='▶';play.title='پخش همین بازه در After Effects';play.setAttribute('aria-label','پخش کپشن '+(i+1));play.addEventListener('click',e=>{e.stopPropagation();host('previewCaption',{start:S.groupStart(g),end:S.groupEnd(g),audioOnly:document.body.dataset.workflow==='text'}).then(r=>{if(!r.playing)toast(r.audioOnly?'بازهٔ صوتی آماده است؛ در افتر Alt + کلید نقطهٔ نام‌پد را بزن.':'بازه در نمایشگر مشخص شد؛ پخش را در After Effects آغاز کن');}).catch(x=>toast(x.message,'error'));});const wrap=document.createElement('div');wrap.className='caption-entry';wrap.append(row,play);box.appendChild(wrap);});box.scrollTop=scrollTop;window.dispatchEvent&&window.dispatchEvent(new Event('varna:caption-render56'));}
+const captionList=$('#captionList');
+function writeCaptionText(entry,group){
+ const text=entry.querySelector('.caption-body80'),markup=markedHTML(group);
+ if(text.captionMarkup!==markup){
+  text.innerHTML=markup;
+  text.captionMarkup=markup;
+ }
+}
+function renderCaptions(changedGroup){
+ const query=C.key($('#captionSearch')?.value||'');
+ const editedEntry=changedGroup&&!query?captionList.querySelector('.caption-row[data-id="'+changedGroup.id+'"]')?.parentElement:null;
+ if(editedEntry){
+  writeCaptionText(editedEntry,changedGroup);
+  window.dispatchEvent(new Event('varna:caption-render56'));
+  return;
+ }
+ const entries=new Map(Array.from(captionList.children,entry=>[entry.querySelector('.caption-row')?.dataset.id,entry]));
+ const scrollTop=captionList.scrollTop,count=S.groups.length+' کپشن';
+ if($('#captionCount').textContent!==count)$('#captionCount').textContent=count;
+ let next=captionList.firstElementChild;
+ S.groups.forEach((g,i)=>{
+  if(query&&!C.key(S.text(g)).includes(query))return;
+  const id=String(g.id),number=i+1;
+  let entry=entries.get(id);
+  if(!entry){
+   entry=document.createElement('div');entry.className='caption-entry';
+   entry.innerHTML='<button type="button" class="caption-row"><b class="caption-number80"></b><span class="caption-body80" dir="auto"></span><small class="caption-time80" dir="ltr"><time></time> → <time></time></small></button><button type="button" class="caption-play">▶</button>';
+   entry.querySelector('.caption-row').dataset.id=id;
+   entry.querySelector('.caption-play').title='پخش همین بازه در After Effects';
+  }
+  const row=entry.querySelector('.caption-row'),times=row.querySelectorAll('time');
+  row.classList.toggle('active',g.id===S.selectedId);row.classList.toggle('multi-selected',selectedGroups.has(g.id));
+  const parts=[[row.querySelector('b'),String(number).padStart(3,'0')],[times[0],fmt(S.groupStart(g))],[times[1],fmt(S.groupEnd(g))]];
+  for(const [element,value] of parts)if(element.textContent!==value)element.textContent=value;
+  const play=entry.querySelector('.caption-play'),playLabel='پخش کپشن '+number;
+  if(play.getAttribute('aria-label')!==playLabel)play.setAttribute('aria-label',playLabel);
+  writeCaptionText(entry,g);
+  if(entry!==next)captionList.insertBefore(entry,next);
+  next=entry.nextElementSibling;
+  entries.delete(id);
+ });
+ for(const entry of entries.values())entry.remove();
+ if(captionList.scrollTop!==scrollTop)captionList.scrollTop=scrollTop;
+ window.dispatchEvent(new Event('varna:caption-render56'));
+}
+captionList.addEventListener('click',ev=>{
+ const entry=ev.target.closest('.caption-entry');
+ const row=entry?.querySelector('.caption-row');
+ const g=row&&S.group(+row.dataset.id);
+ if(!g)return;
+ if(ev.target.closest('.caption-play')){
+  ev.stopPropagation();
+  host('previewCaption',{start:S.groupStart(g),end:S.groupEnd(g),audioOnly:document.body.dataset.workflow==='text'}).then(result=>{
+   if(!result.playing)toast(result.audioOnly?'بازهٔ صوتی آماده است؛ در افتر Alt + کلید نقطهٔ نام‌پد را بزن.':'بازه در نمایشگر مشخص شد؛ پخش را در After Effects آغاز کن');
+  }).catch(error=>toast(error.message,'error'));
+  return;
+ }
+ if(!ev.target.closest('.caption-row'))return;
+ const additive=ev.ctrlKey||ev.metaKey;
+ if(ev.shiftKey){
+  const ai=S.groupIndex(captionSelectionAnchor??S.selectedId??g.id),bi=S.groupIndex(g.id);
+  if(!additive)selectedGroups.clear();
+  if(ai>=0)for(let k=Math.min(ai,bi);k<=Math.max(ai,bi);k++)selectedGroups.add(S.groups[k].id);
+  else selectedGroups.add(g.id);
+ }else{
+  if(!additive)selectedGroups.clear();
+  if(additive&&selectedGroups.has(g.id))selectedGroups.delete(g.id);
+  else selectedGroups.add(g.id);
+  captionSelectionAnchor=g.id;
+ }
+ S.select(g.id);renderCaptions();renderEditor();
+ row.focus({preventScroll:true});seekCaption(g);
+});
 function timelineDuration(){const d=+S.source?.compDuration||+S.source?.duration||0;return Math.max(1,d,...S.groups.map(g=>S.groupEnd(g)),10);}
 function paintTimeTrack(a,b,max){max=Math.max(.001,+max||1);a=Math.max(0,Math.min(max,+a||0));b=Math.max(a,Math.min(max,+b||a));const left=Math.max(0,Math.min(100,a/max*100)),right=Math.max(left,Math.min(100,b/max*100));const fill=$('#timeSelectionFill');if(fill){fill.style.left=left+'%';fill.style.width=Math.max(.2,right-left)+'%';}if($('#timeStartLabel'))$('#timeStartLabel').textContent=fmt(a);if($('#timeEndLabel'))$('#timeEndLabel').textContent=fmt(b);}
 function syncTimeEditor(){const g=S.current();if(!g)return;const max=timelineDuration(),a=Math.max(0,S.groupStart(g)),b=Math.max(a+.001,S.groupEnd(g)),dur=Math.max(0,b-a);for(const id of ['startRange','endRange']){const e=$('#'+id);if(e){e.min=0;e.max=max;e.step=Math.max(.001,1/120);e.dir='ltr';}}if($('#startRange'))$('#startRange').value=Math.min(max,a);if($('#endRange'))$('#endRange').value=Math.min(max,b);paintTimeTrack(a,b,max);if($('#timeDurationLabel'))$('#timeDurationLabel').textContent=dur.toFixed(2)+'s';$$('.timing-chip').forEach(x=>{const d=+x.dataset.captionDuration||0,active=(dur<1.2&&d<1.2)||(dur>=1.2&&dur<2.1&&d>=1.2&&d<2.1)||(dur>=2.1&&d>=2.1);x.classList.toggle('active',active);});}
 function renderEditor(opts){opts=opts||{};renderMotionCaptions();const g=S.current();if(!g){$('#reviewText').value='';renderCorrectionPreview();$('#startTime').value='';$('#endTime').value='';$('#wordList').innerHTML='';refreshFooter();return;}$('#reviewText').value=S.text(g);renderCorrectionPreview();$('#startTime').value=fmt(S.groupStart(g));$('#endTime').value=fmt(S.groupEnd(g));syncTimeEditor();renderWords();loadStyleUI($('#styleScope').value==='selected'?S.styleFor(g):S.settings.style);loadAnimUI($('#animScope').value==='selected'?S.animFor(g):S.settings.anim);loadBgUI($('#bgScope').value==='selected'?S.bgFor(g):S.settings.bg);refreshFooter();if(!opts.skipPreview)schedulePreview();}
 function renderWords(){const b=$('#wordList');b.innerHTML='';const g=S.current();if(!g||!g.wordIds||!g.wordIds.length){b.innerHTML='<span class="hint">برای این متن Word Timing در دسترس نیست.</span>';return;}g.wordIds.forEach(id=>{const w=S.word(id);if(!w)return;const x=document.createElement('button');x.className='word-chip'+(S.selectedWordIds.has(id)?' selected':'')+(w.memoryCorrected?' corrected-word':'');x.textContent=(w.editedText!=null?w.editedText:w.text);x.title=fmt(w.start)+' → '+fmt(w.end);x.addEventListener('click',()=>{S.selectedWordIds.has(id)?S.selectedWordIds.delete(id):S.selectedWordIds.add(id);renderWords();});b.appendChild(x);});}
-function renderAll(){renderCaptions();renderEditor();renderMotionCaptions();invalidateMotion();updateCaptionRuleChoices();scheduleProjectStateSave();}
-$('#reviewText').addEventListener('input',e=>{const g=S.current();if(!g)return;if(!manualCorrectionBaseline.has(g.id))manualCorrectionBaseline.set(g.id,manualCorrectionSnapshot?.groupId===g.id?manualCorrectionSnapshot.text:S.originalText(g));S.setText(g.id,e.target.value);$('#globalCaptionText').value=e.target.value;renderCaptions();renderCorrectionPreview();schedulePreview();scheduleAutomaticCorrectionLearning();});
+function renderAll(){renderCaptions();renderEditor();invalidateMotion();updateCaptionRuleChoices();scheduleProjectStateSave();}
+$('#reviewText').addEventListener('input',e=>{const g=S.current();if(!g)return;if(!manualCorrectionBaseline.has(g.id))manualCorrectionBaseline.set(g.id,manualCorrectionSnapshot?.groupId===g.id?manualCorrectionSnapshot.text:S.originalText(g));S.setText(g.id,e.target.value);$('#globalCaptionText').value=e.target.value;renderCaptions(g);renderCorrectionPreview();schedulePreview();scheduleAutomaticCorrectionLearning();});
 function commitTimeRange(start,end){const g=S.current();if(!g)return;start=Math.max(0,+start||0);end=Math.max(start+.001,+end||start+.5);S.pushUndo();S.setTime(g.id,start,end);$('#startTime').value=fmt(start);$('#endTime').value=fmt(end);renderAll();schedulePreview(true);}
 function renderTimingAudit(){const box=$('#timingAuditResults');if(!box)return;const audit=S.auditTranscript({fps:S.source?.fps||S.source?.frameRate||25});box.innerHTML='';if(!audit.issues.length){box.textContent='✓ مرزها و ترتیب واژه‌ها بدون مورد قابل شناسایی هستند.';return audit;}const summary=document.createElement('strong');summary.textContent=audit.issues.length+' مورد · '+audit.fixable+' اصلاح مطمئن · '+audit.issues.filter(x=>!x.fixable).length+' نیازمند بررسی';box.appendChild(summary);audit.issues.slice(0,80).forEach(issue=>{const b=document.createElement('button');b.className='timing-issue'+(issue.fixable?' can-fix':'');b.textContent=issue.message+' · '+fmt(S.groupStart(S.group(issue.id)));b.onclick=()=>{S.select(issue.id);renderCaptions();renderEditor();};box.appendChild(b);});return audit;}
 $('#btnAuditTiming')?.addEventListener('click',renderTimingAudit);
@@ -471,7 +543,7 @@ function refreshFooter(){
  $('#nextCaption').disabled=idx<0||idx>=S.groups.length-1;
  $('#captionCounter').textContent=`${idx+1} / ${S.groups.length}`;
 }
-$('#globalCaptionText').addEventListener('input',e=>{const g=S.current();if(!g)return;S.setText(g.id,e.target.value);$('#reviewText').value=e.target.value;renderCaptions();schedulePreview();});
+$('#globalCaptionText').addEventListener('input',e=>{const g=S.current();if(!g)return;S.setText(g.id,e.target.value);$('#reviewText').value=e.target.value;renderCaptions(g);schedulePreview();});
 function seekCaption(g){if(g)host('setCompTime',{time:S.groupStart(g),focusViewer:false}).catch(e=>log('Seek: '+e.message));}
 $('#prevCaption').addEventListener('click',()=>{const i=S.current()?S.groupIndex(S.current().id):-1;if(i>0){S.select(S.groups[i-1].id);selectedGroups.clear();selectedGroups.add(S.selectedId);renderAll();seekCaption(S.current());}});$('#nextCaption').addEventListener('click',()=>{const i=S.current()?S.groupIndex(S.current().id):-1;if(i>=0&&i<S.groups.length-1){S.select(S.groups[i+1].id);selectedGroups.clear();selectedGroups.add(S.selectedId);renderAll();seekCaption(S.current());}});
 
@@ -1175,49 +1247,69 @@ $('#btnResetSettingsNow')?.addEventListener('click',()=>{S.resetToDefaults({pres
 async function refreshOutputTargets36(){try{const r=await host('getOutputComps36'),select=$('#outputTarget36'),previous=select.value;select.innerHTML='<option value="">خودکار · کامپوزیشن فعال یا منبع</option>';for(const c of r.items||[]){const option=document.createElement('option');option.value=String(c.id);option.textContent=c.name+' · '+c.width+'×'+c.height;select.appendChild(option);}if((r.items||[]).some(c=>String(c.id)===previous))select.value=previous;else select.value='';}catch(e){$('#output35Status').textContent='خواندن کامپوزیشن‌ها: '+e.message;}}
 $('#outputReadTargets36').addEventListener('click',refreshOutputTargets36);
 document.querySelector('.nav-item[data-page="output"]')?.addEventListener('click',refreshOutputTargets36);
-async function checkOutput(options={}){const target=options.target??$('#outputTarget36').value,light=options.profile==='light';let lines=[],hostOk=false,compInfo=null,safeMismatch=false,hostError41=null;const outputBlocking36=[];lines.push((S.groups.length?'✓':'✗')+' کپشن‌ها — '+S.groups.length);try{let c;try{c=await host('checkOutput',{compId:target?Number(target):undefined,fallbackCompId:S.source?.compId,fallbackCompName:S.source?.comp});}catch(first){if(B.nativeBusy&&B.waitForIdle)await B.waitForIdle({timeout:120000});if(B.reconnect)await B.reconnect();c=await host('checkOutput',{compId:target?Number(target):undefined,fallbackCompId:S.source?.compId,fallbackCompName:S.source?.comp});}hostOk=!!c.comp;compInfo=c;lines.push((c.comp?'✓':'✗')+' Composition — '+(c.compName||'ندارد'));}catch(e){hostError41=e;lines.push('✗ After Effects Host — '+e.message);}const audit=S.auditTranscript({fps:S.source?.fps||25});const overlaps=audit.issues.filter(x=>x.type==='overlap');if(overlaps.length)lines.push('⚠ '+overlaps.length+' هم‌پوشانی کپشن؛ هشدار است و زمان‌بندی خروجی تغییر نمی‌کند');const estimates=audit.issues.filter(x=>x.type==='estimate');if(estimates.length)lines.push('⚠ '+estimates.length+' زمان واژهٔ تخمینی؛ با صدا بررسی کن');if(S.settings.safe.active&&S.settings.safe.enforceText){const p=safeUiPreset(),ratio=p.width/p.height,actual=compInfo?.width&&compInfo?.height?compInfo.width/compInfo.height:null;if(actual&&Math.abs(actual/ratio-1)>.05){lines.push('✗ نسبت تصویر Composition با Safe Zone متفاوت است؛ گزینهٔ تغییر ابعاد را فعال کن یا Preset درست را انتخاب کن');safeMismatch=true;}else lines.push('✓ محدودسازی متن به Safe Zone فعال است');}const anyBg=!light&&S.groups.some(g=>S.bgFor(g).enabled),needsTB=!light&&S.groups.some(g=>{const b=S.bgFor(g);return b.enabled&&!['liquid','aeGlass','textGlow'].includes(b.style)&&b.engine==='textbox2'&&b.gradientEnabled===false&&b.rimGradient===false;});if(needsTB&&hostOk){try{const t=await host('detectTextBox2');lines.push((t.installed?'✓':'✗')+' TextBox 2 — '+(t.installed?'آماده':'برای حالت TextBox 2 نصب نیست'));}catch(e){lines.push('⚠ TextBox 2 — بررسی نشد');}}else if(anyBg)lines.push('✓ Background — Native/Auto قابل ساخت است');else lines.push('• Background خاموش');lines.push('• خروجی کپشن‌به‌کپشن و مطابق ترتیب انتخابی ساخته می‌شود');if(!S.groups.length)outputBlocking36.push('کپشنی برای ساخت وجود ندارد.');if(hostError41)outputBlocking36.push('بررسی ارتباط با افتر کامل نشد: '+hostError41.message);else if(!hostOk)outputBlocking36.push('کامپوزیشن مقصد پیدا نشد. دکمهٔ «خواندن کامپوزیشن‌های پروژه» را بزن و مقصد را از فهرست بالای حالت خروجی انتخاب کن.');if(safeMismatch)outputBlocking36.push('نسبت تصویر Safe Zone با کامپوزیشن مقصد متفاوت است؛ Preset متناسب انتخاب کن یا محدودسازی متن در Safe Zone را خاموش کن.');$('#checkOutput').textContent=lines.join('\n');return {comp:compInfo,errors:outputBlocking36};}
+async function checkOutput(options={}){const target=options.target??$('#outputTarget36').value,light=options.profile==='light';let lines=[],hostOk=false,compInfo=null,safeMismatch=false,hostError41=null;const outputBlocking36=[];lines.push((S.groups.length?'✓':'✗')+' کپشن‌ها — '+S.groups.length);try{let c;try{c=await host('checkOutput',{compId:target?Number(target):undefined,fallbackCompId:S.source?.compId,fallbackCompName:S.source?.comp});}catch(first){if(B.nativeBusy&&B.waitForIdle)await B.waitForIdle({timeout:120000});if(B.reconnect)await B.reconnect();c=await host('checkOutput',{compId:target?Number(target):undefined,fallbackCompId:S.source?.compId,fallbackCompName:S.source?.comp});}hostOk=!!c.comp;compInfo=c;lines.push((c.comp?'✓':'✗')+' Composition — '+(c.compName||'ندارد'));}catch(e){hostError41=e;lines.push('✗ After Effects Host — '+e.message);}const audit=S.auditTranscript({fps:S.source?.fps||25});const overlaps=audit.issues.filter(x=>x.type==='overlap');if(overlaps.length)lines.push('⚠ '+overlaps.length+' هم‌پوشانی کپشن؛ هشدار است و زمان‌بندی خروجی تغییر نمی‌کند');const estimates=audit.issues.filter(x=>x.type==='estimate');if(estimates.length)lines.push('⚠ '+estimates.length+' زمان واژهٔ تخمینی؛ با صدا بررسی کن');if(S.settings.safe.active&&S.settings.safe.enforceText){const p=safeUiPreset(),ratio=p.width/p.height,actual=compInfo?.width&&compInfo?.height?compInfo.width/compInfo.height:null;if(actual&&Math.abs(actual/ratio-1)>.05){lines.push('✗ نسبت تصویر Composition با Safe Zone متفاوت است؛ گزینهٔ تغییر ابعاد را فعال کن یا Preset درست را انتخاب کن');safeMismatch=true;}else lines.push('✓ محدودسازی متن به Safe Zone فعال است');}const anyBg=!light&&S.groups.some(g=>S.bgFor(g).enabled),needsTB=!light&&S.groups.some(g=>{const b=S.bgFor(g);return b.enabled&&!b.aeOptics&&!['liquid','aeGlass','textGlow'].includes(b.style)&&b.engine==='textbox2'&&b.gradientEnabled===false&&b.rimGradient===false;});if(needsTB&&hostOk){try{const found=typeof compInfo.textBox2==='boolean'?compInfo.textBox2:(await host('detectTextBox2')).installed;lines.push((found?'✓':'✗')+' TextBox 2 — '+(found?'آماده':'برای حالت TextBox 2 نصب نیست'));if(!found)outputBlocking36.push('TextBox 2 نصب نیست. در مدل بک‌گراند موتور Auto یا Native را انتخاب کن.');}catch(e){lines.push('⚠ TextBox 2 — بررسی نشد');}}else if(anyBg)lines.push('✓ Background — Native/Auto قابل ساخت است');else lines.push('• Background خاموش');lines.push('• خروجی کپشن‌به‌کپشن و مطابق ترتیب انتخابی ساخته می‌شود');if(!S.groups.length)outputBlocking36.push('کپشنی برای ساخت وجود ندارد.');if(hostError41)outputBlocking36.push('بررسی ارتباط با افتر کامل نشد: '+hostError41.message);else if(!hostOk)outputBlocking36.push('کامپوزیشن مقصد پیدا نشد. دکمهٔ «خواندن کامپوزیشن‌های پروژه» را بزن و مقصد را از فهرست بالای حالت خروجی انتخاب کن.');if(safeMismatch)outputBlocking36.push('نسبت تصویر Safe Zone با کامپوزیشن مقصد متفاوت است؛ Preset متناسب انتخاب کن یا محدودسازی متن در Safe Zone را خاموش کن.');$('#checkOutput').textContent=lines.join('\n');return {comp:compInfo,errors:outputBlocking36};}
 async function buildOutputSafe(comp,groups,options){
   const {mode,jsonComment,clearOld,profile,update}=options;
   return window.VarnaOutput35.build({call:(...args)=>B.call(...args),reconnect:()=>B.reconnect(),waitForIdle:()=>B.waitForIdle?B.waitForIdle({timeout:120000}):Promise.resolve(),inspectSession:id=>B.call('getOutputSession41',{requestId41:id},{timeout:120000}),profile41:profile,prepared:true,markerBatches:comp.markerBatches===true,yield:()=>new Promise(resolve=>{const t=setTimeout(resolve,profile==='light'?80:40);if(t&&t.ref)t.ref();}),phase:(phase,g)=>{const names={begin:'آماده‌سازی جلسهٔ خروجی',build:'ساخت کپشن‌ها',commit:'نهایی‌سازی خروجی؛ حفظ خروجی قبلی تا موفقیت',cleanup:'انتظار پایان دستور و پاک‌سازی خروجی نیمه‌ساخته'};$('#output35Status').textContent=names[phase]||phase;},cancelled:()=>window.VarnaOutputControl37?.cancelled===true,update37:update,progress:(done,total,g)=>{status(`ساخت کپشن ${Math.min(done+1,total)} از ${total} · ${Number(g.start).toFixed(2)} ثانیه`);$('#output35Status').textContent=`${done} از ${total} کپشن آماده · دستور بعدی پس از پاسخ افتر اجرا می‌شود`;GHAFPageProgress.set(Math.round(done/total*100),`ساخت ${done}/${total}`);}},comp,groups,mode,jsonComment,clearOld);
 }
-let outputBusy35=false;
-$('#btnCheckOutput').addEventListener('click',()=>{if(!outputBusy35)checkOutput();});
-$('#btnBuildOutput').addEventListener('click',async()=>{
- if(outputBusy35)return;
- outputBusy35=true;$('#btnBuildOutput').disabled=true;
- let complete=false;
- const options={mode:$('#outputMode').value,profile:$('#outputPerformance41')?.value||'steady',target:$('#outputTarget36').value,jsonComment:$('#jsonComment').checked,clearOld:$('#clearOld').checked,analyze:$('#outputAnalyze41')?.checked,update:window.VarnaOutputControl37?.update===true};
- if(window.VarnaOutputControl37)window.VarnaOutputControl37.cancelled=false;
- const cancel37=$('#cancelOutput37');
- if(cancel37){cancel37.hidden=false;cancel37.disabled=false;cancel37.textContent='توقف ساخت و پاک‌سازی خروجی نیمه‌ساخته';}
- try{
-  B.outputBusy=true;if(!options.analyze)window.VarnaHighlightUI38?.cancel?.();invalidateMotion();motionPending=false;clearTimeout(motionAutoTimer);clearTimeout(previewTimer);previewEpoch++;previewAgain=false;S.settings.livePreview=false;S.saveSettings();if($('#livePreview'))$('#livePreview').checked=false;if($('#livePreviewGlobal'))$('#livePreviewGlobal').checked=false;
-  $('#output35Status').textContent='انتظار پایان دستور فعلی افتر؛ سپس بررسی سبک مقصد…';status('آماده‌سازی خروجی مرحله‌ای');
-  if(B.waitForIdle)await B.waitForIdle({timeout:120000});if(B.blocked&&B.reconnect)await B.reconnect();if(window.VarnaOutputControl37?.cancelled)throw Error('ساخت با درخواست شما متوقف شد.');
-  if(window.VarnaHighlightUI38&&S.keywordsEnabled88()&&options.analyze){status('بررسی کلمات برجسته پیش از خروجی…');await window.VarnaHighlightUI38.ensure();}
-
-  const preflight=await checkOutput(options);
-  if(preflight.errors.length)throw Error(preflight.errors.join('\n'));
-  const mode=options.mode;
-  const originalGroups=S.exportGroups();
-  const groups=window.VarnaOutput35.prepare?window.VarnaOutput35.prepare(originalGroups,options.profile):originalGroups;
+function selectedOutputOptions(){
+ return {mode:$('#outputMode').value,profile:$('#outputPerformance41')?.value||'steady',target:$('#outputTarget36').value,jsonComment:$('#jsonComment').checked,clearOld:$('#clearOld').checked,analyze:$('#outputAnalyze41')?.checked,update:window.VarnaOutputControl37?.update===true};
+}
+function preparedOutputGroups(options){
+ const groups=window.VarnaOutput35.prepare(S.exportGroups(),options.profile);
+ if(!groups.length)throw Error('کپشنی برای ساخت وجود ندارد.');
   if(groups.some(g=>g.highlight37?.rawIndices38?.length&&g.anim?.smartTemplate))throw Error('هایلایت روی قالب Smart به متن داخلی قالب نیاز دارد؛ برای این کپشن از Text Layer وارنا استفاده کن.');
-  if(mode==='marker'){
+  if(options.mode==='marker'){
    if(groups.some(g=>window.VarnaBackgroundMotion81.isAnimated(g.bg)))throw Error('برای خروجی با موشن پس‌زمینه، خروجی Text Layer جدا را انتخاب کن.');
    if(groups.some(g=>g.anim?.template38?.id||g.anim?.smartTemplate))throw Error('برای قالب‌های پروژه و موگرت، خروجی Text Layer جدا را انتخاب کن.');
    if(groups.some(g=>g.stack37||g.word39||g.anim?.word39||g.highlight37?.rawIndices38?.length||(g.anim?.kinetic40&&g.anim.kinetic40.enabled!==false)))throw Error('برای هایلایت، موشن واژه یا چیدمان پله‌ای، خروجی Text Layer جدا را انتخاب کن.');
    if(groups.some(g=>g.safeBox))throw Error('برای محدودسازی هر کپشن در Safe Zone، خروجی Text Layer را انتخاب کن.');
    if(groups.some(g=>{const a=g.anim||{};return a.mode==='native'||(a.preset&&a.preset!=='none')||a.typingEnabled===true;}))throw Error('برای موشن جداگانه، خروجی Text Layer را انتخاب کن.');
   }
+ return groups;
+}
+let outputBusy35=false;
+$('#btnCheckOutput').addEventListener('click',()=>{if(!outputBusy35&&!B.outputBusy)checkOutput(selectedOutputOptions());});
+$('#btnBuildOutput').addEventListener('click',async()=>{
+ if(outputBusy35||B.outputBusy)return;
+ outputBusy35=true;$('#btnBuildOutput').disabled=true;
+ let complete=false,previewRemoved=false;
+ const options=selectedOutputOptions();
+ if(window.VarnaOutputControl37)window.VarnaOutputControl37.cancelled=false;
+ const cancel37=$('#cancelOutput37');
+ if(cancel37){cancel37.hidden=false;cancel37.disabled=false;cancel37.textContent='توقف ساخت و پاک‌سازی خروجی نیمه‌ساخته';}
+ try{
+  let groups=preparedOutputGroups(options);
+  B.outputBusy=true;
+  if(!options.analyze)window.VarnaHighlightUI38?.cancel?.();
+  invalidateMotion();clearTimeout(previewTimer);previewEpoch++;previewAgain=false;
+  $('#output35Status').textContent='بررسی مقصد خروجی…';status('آماده‌سازی خروجی');
+  if(B.waitForIdle)await B.waitForIdle({timeout:120000});
+  if(B.blocked&&B.reconnect)await B.reconnect();
+  if(window.VarnaOutputControl37?.cancelled)throw Error('ساخت با درخواست شما متوقف شد.');
+  if(window.VarnaHighlightUI38&&S.keywordsEnabled88()&&options.analyze){
+   status('بررسی کلمات برجسته پیش از خروجی…');
+   await window.VarnaHighlightUI38.ensure();groups=preparedOutputGroups(options);
+  }
+  const preflight=await checkOutput(options);
+  if(preflight.errors.length)throw Error(preflight.errors.join('\n'));
   if(window.VarnaOutputControl37?.cancelled)throw Error('ساخت با درخواست شما متوقف شد.');
   GHAFPageProgress.start('ساخت خروجی');
   const comp=preflight.comp?.id!=null?preflight.comp:await host('getActiveCompInfo');
   $('#output35Status').textContent='پاک‌سازی پیش‌نمایش مقصد پیش از ساخت…';
-  await host('removeLivePreview',{compId:comp.id});lastLivePreviewSignature='';
+  await host('removeLivePreview',{compId:comp.id});previewRemoved=true;lastLivePreviewSignature='';
   const r=await buildOutputSafe(comp,groups,options);complete=true;
+  S.settings.livePreview=false;S.saveSettings();
+  for(const id of ['livePreview','livePreviewGlobal'])if($('#'+id))$('#'+id).checked=false;
   $('#output35Status').textContent=r.created+' خروجی کامل ساخته شد.'+(sceneRepairNote47(groups)?' · '+sceneRepairNote47(groups):'')+(r.reused37?' · '+r.reused37+' کپشن بدون تغییر حفظ شد.':'')+(window.VarnaHighlightUI38?.outputNote()?' · '+window.VarnaHighlightUI38.outputNote():'');status('خروجی کامل شد');toast(r.created+' خروجی ساخته شد','success');
  }catch(e){GHAFPageProgress.fail();$('#output35Status').textContent='خروجی کامل نشد: '+e.message;status('ساخت خروجی متوقف شد');toast(e.message,'error');log('Output: '+(e.stack||e.message));}
- finally{B.outputBusy=false;scheduleProjectStateSave();if(cancel37)cancel37.hidden=true;outputBusy35=false;$('#btnBuildOutput').disabled=false;if(complete)GHAFPageProgress.set(100,'خروجی کامل شد');}
+ finally{
+  B.outputBusy=false;scheduleProjectStateSave();
+  if(cancel37)cancel37.hidden=true;
+  outputBusy35=false;$('#btnBuildOutput').disabled=false;
+  if(complete)GHAFPageProgress.set(100,'خروجی کامل شد');
+  else if(previewRemoved&&S.settings.livePreview)schedulePreview(true);
+ }
 });
 $('#btnExportSrt')?.addEventListener('click',()=>{try{if(!S.groups.length){toast('کپشنی برای SRT وجود ندارد','error');return;}const folder=B.chooseFolder('پوشه ذخیره SRT');if(!folder)return;const file=N.exportSrtFile(folder,S.exportGroups(),S.source?.layer||'GHAF_Subtitles');if($('#exportSrtProjectData')?.checked)N.exportSubtitleBundle(file,projectSnapshot());$('#srtStatus').textContent='ذخیره شد: '+file;toast('SRT و اطلاعات انتخابی ذخیره شد','success');projectStageCommitted87('output');}catch(e){toast(e.message,'error');}});
 $('#btnImportSrt')?.addEventListener('click',()=>{try{const file=B.chooseFile('انتخاب فایل SRT',['srt']);if(!file)return;const items=N.parseSrtFile(file);if(!confirm(`${items.length} کپشن از SRT وارد شود و کپشن‌های فعلی جایگزین شوند؟`))return;const backup=N.importSubtitleBundle(file);if(backup&&backup.version===2&&Array.isArray(backup.groups)&&Array.isArray(backup.words)){S.pushUndo();S.groups=backup.groups;S.words=backup.words;S.nextGroup=backup.nextGroup||Math.max(1,...backup.groups.map(g=>+g.id||0))+1;S.selectedId=S.groups[0]?.id||null;S.baselineGroups=backup.baselineGroups||[];S.baselineWords=backup.baselineWords||[];Object.assign(S.settings,backup.settings||{});S.saveSettings();loadControls();S.selectedWordIds.clear();}else S.importManualCaptions(items);selectedGroups.clear();renderAll();$('#srtStatus').textContent=`${items.length} کپشن از SRT وارد شد${backup?' · تنظیمات و ویرایش‌ها بازیابی شدند':''}`;toast('SRT وارد شد','success');openPage('text');}catch(e){toast(e.message,'error');}});

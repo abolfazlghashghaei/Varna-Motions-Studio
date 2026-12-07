@@ -20,3 +20,9 @@
 Start inside Background Appearance in the desired caption scope. Choose the Smoke preset and enable AE Glass from the switch directly beneath that card. Count these as two actions and record any earlier navigation separately. The existing background model picker has one entry for each recipe. Glass uses AE Glass, Glass Shape uses standalone Glassary, and Glass Glow uses AE Glass with Cosmic.
 
 Check the same path for a solid and a translucent backdrop, another caption selected, failed effect detection, and the same scope before making broader claims. Validate that the recipe retains the base style, shape geometry, text motion, and existing output when a dependency is unavailable.
+
+## Performance examples from the production panel
+
+- When editing one caption in a 1,000-row list, update the affected row and its correction preview. The full list remains available for search, keyboard navigation, playback, and multi-selection.
+- When several timeline actions need the same in-flight composition information, share the request. Eight simultaneous refreshes in the table fixture produced one host call. Following the playhead stays optional and stops when the table is inactive.
+- Check whether a Marker output supports the selected motion before requesting host work. Preserve the current preview when validation rejects the combination. Offer the equivalent Text Layer path and keep the supported advanced options nearby.

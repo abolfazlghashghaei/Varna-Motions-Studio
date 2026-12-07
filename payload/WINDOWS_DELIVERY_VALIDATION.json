@@ -37,7 +37,7 @@
     "stylesheets": 41,
     "layoutCases": 1728,
     "layoutFailures": 0,
-    "deliveryRevision": "91.3-full-review-motion-fix-r5",
+    "deliveryRevision": "91.3-full-review-motion-fix-r6",
     "deliveryKind": "complete-plugin",
     "verifiedFiles": 7932,
     "sourceRuntimeHashesVerified": true,
@@ -77,6 +77,13 @@
         "styleFamilies": 4,
         "modelPickers": 1,
         "appearanceBlend": "AE Glass",
+        "nativeAfterEffects2026RuntimeTested": false
+    },
+    "workflowR6": {
+        "captionRowsVerified": 1000,
+        "parallelTimelineCalls": 8,
+        "actualTimelineReads": 1,
+        "invalidMarkerHostChecks": 0,
         "nativeAfterEffects2026RuntimeTested": false
     }
 }

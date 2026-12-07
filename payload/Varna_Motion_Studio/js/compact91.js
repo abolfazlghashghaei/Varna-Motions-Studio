@@ -309,7 +309,7 @@
   label($('strong span',align),'تراز در کامپوزیشن','Align to composition');
   const alignmentMargin=$('.context-margin90 .numeric37',align);
   if(alignmentMargin)alignmentMargin.dataset.numericCompact91='';
-  hide(id('tablePreviewTime').closest('.table-timeline'));
+  const tableTimeline=id('tablePreviewTime').closest('.table-timeline');
   id('tableFollowPlayhead').checked=false;
   hide($('.vp-time89',id('tableViewport89')));
   const tableEditor=id('tableEditor');
@@ -327,9 +327,28 @@
     if(aeOptions&&!aeOptions.contains(hostPanel))hostPanel.append(aeOptions);
   }
   hide($('#tableSelectedLabel',tableEditor.closest('article')));
-  if(aeOptions)label($('summary',aeOptions),'تنظیمات فریم','Frame settings');
+  if(aeOptions){aeOptions.append(tableTimeline);label($('summary',aeOptions),'فریم و زمان‌بندی','Frame and timeline');}
   label(tableEditor,'ویرایش خانه‌های جدول','Edit table cells','aria-label');
   for(const node of all('#page-table .numeric37'))node.dataset.numericCompact91='';
+
+  const outputOptions=disclosure('تنظیمات پیشرفتهٔ خروجی','Advanced output settings');
+  outputOptions.id='outputOptions91';
+  field('outputPerformance41').before(outputOptions);
+  moveFields(outputOptions,['outputPerformance41','outputAnalyze41','jsonComment']);
+  const diagnostics=id('checkOutput'),check=id('btnCheckOutput'),diagnosticsCard=diagnostics?.closest('article');
+  if(diagnostics&&check&&diagnosticsCard){
+    outputOptions.append(check,diagnostics);
+    hide(diagnosticsCard);
+  }
+  const outputMode=id('outputMode'),markerNotes=field('clearOld')?.nextElementSibling;
+  function showMarkerOptions(){
+    const marker=outputMode.value==='marker';
+    const comment=field('jsonComment');
+    if(comment)comment.toggleAttribute('data-hidden91',!marker);
+    if(markerNotes?.matches('.hint'))markerNotes.toggleAttribute('data-hidden91',!marker);
+  }
+  outputMode.addEventListener('change',showMarkerOptions);
+  showMarkerOptions();
 
   document.addEventListener('varna:language52',()=>labels.forEach(update=>update()));
   // UI92: a value already supports typing, dragging and keyboard edits. Hide
