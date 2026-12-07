@@ -13,10 +13,11 @@ GHAFHost._backgroundMotion81=function(shape,bg,g){
  var move=needsSize?'var b='+size+';var a='+VarnaBackgroundMotion81.expression(cfg,'time,parent.inPoint,parent.outPoint,b[0]+'+pad+',b[1]+'+pad+','+flag,GHAFJSON.stringify)+';':pre;
  var anim=g&&g.anim||{},typing=!force&&bg.followTyping!==false&&GHAFHost._typingActive(anim);
  var guard=typing?'time<Math.min(parent.outPoint-.001,parent.inPoint+'+Math.max(0,Number(anim.startOffset)||0)+')?0:':'';
+ var baseOpacity=bg.cgGlass94&&bg.cgGlass94.enabled?Math.max(0,Math.min(100,Number(bg.opacity==null?100:bg.opacity))):100;
  var alpha=!force&&bg.independentMotion===false&&!bg.alwaysVisible?'*parent.transform.opacity/100':'';
  var names=['ADBE Opacity','ADBE Scale','ADBE Position','ADBE Rotate Z'];
  for(var i=0;i<names.length;i++){var prop=tr.property(names[i]);while(prop.numKeys>0)prop.removeKey(1);prop.expression='';}
- tr.property('ADBE Opacity').setValue(100);tr.property('ADBE Opacity').expression=pre+guard+'a.opacity'+alpha+';';
+ tr.property('ADBE Opacity').setValue(baseOpacity);tr.property('ADBE Opacity').expression=pre+guard+'a.opacity*value/100'+alpha+';';
  tr.property('ADBE Scale').setValue([100,100]);tr.property('ADBE Scale').expression=pre+'[a.scaleX,a.scaleY];';
  tr.property('ADBE Rotate Z').setValue(0);tr.property('ADBE Rotate Z').expression=pre+'a.rotation;';
  tr.property('ADBE Position').expression=move+'[value[0]+a.x,value[1]+a.y];';

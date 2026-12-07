@@ -289,6 +289,11 @@
   moveFields(toggles,['bgFollowTyping','bgAlwaysVisible','bgMotionIndependent']);
   label($('span:last-child',field('bgFollowTyping')),'رشد با تایپ','Grow while typing');
   label($('span:last-child',field('bgAlwaysVisible')),'شفافیت مستقل از متن','Independent opacity');
+  label($('span',field('bgMotionIndependent')),'پیوند موشن با متن','Link to text motion');
+  label($('#bgMotionIndependent option[value=independent]'),'مستقل','Independent');
+  label($('#bgMotionIndependent option[value=follow]'),'همراه متن','Follow text');
+  moveFields(appearance,['bgEngine']);
+  field('bgEngine')?.removeAttribute('data-hidden91');
   cleanChildren(bgAnimation,':scope > h2, .bg-description81, .bg-advanced81');
   for(const node of all('#page-bg .numeric37'))node.dataset.numericCompact91='';
   for(const node of all('#page-bg .gradient-handle-editor'))hide(node);
@@ -300,6 +305,8 @@
   const oldAlign=align.parentElement;
   $('.vp-fields89',inspector).before(align);hide(oldAlign);
   label($('strong span',align),'تراز در کامپوزیشن','Align to composition');
+  const alignmentMargin=$('.context-margin90 .numeric37',align);
+  if(alignmentMargin)alignmentMargin.dataset.numericCompact91='';
   hide(id('tablePreviewTime').closest('.table-timeline'));
   id('tableFollowPlayhead').checked=false;
   hide($('.vp-time89',id('tableViewport89')));

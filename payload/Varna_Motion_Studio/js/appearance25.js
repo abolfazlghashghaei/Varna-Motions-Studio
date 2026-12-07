@@ -2,8 +2,7 @@
 const textKeys=[['LightAngle','lightAngle'],['LightIntensity','lightIntensity'],['Refraction','refraction'],['Depth','depth'],['Dispersion','dispersion'],['Frost','frost'],['Splay','splay'],['Magnify','magnify'],['EffectScale','effectScale'],['RimScale','rimScale']];
 // Queue shared style work instead of silently dropping the next requested edit.
 let appearanceQueue81=Promise.resolve();
-function updateOutput(scope,id,motion=false){
- const selectedId=S.current()?.id;
+function updateOutput(scope,id,motion=false,selectedId=S.current()?.id){
  const task=async()=>{
   const graph=S.exportGroups(),groups=graph.filter(g=>scope!=='selected'||g.id===selectedId);if(!groups.length)return;
   try{const r=await A.refreshCaptionBatches(groups,motion,graph);$('#'+id).textContent+=(r.updated?' · '+r.updated+' لایهٔ خروجی به‌روز شد.':' · در پیش‌نمایش و خروجی بعدی اجرا می‌شود.');if(r.skipped)$('#'+id).textContent+=' · '+r.skipped+' قالب Smart برای تغییر موشن نیاز به خروجی دوباره دارد.';}

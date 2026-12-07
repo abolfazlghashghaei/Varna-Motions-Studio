@@ -12,10 +12,10 @@ const owned=()=>c._layers.filter(l=>String(l.comment).includes('VARNA_REFLOW67')
 const carrier=()=>owned().find(l=>l.name.startsWith('__VARNA_BG_ANCHOR__'));
 const texts=()=>c._layers.filter(l=>/^VARNA_CAPTION_ID:/.test(String(l.comment)));
 function expression(text,time,extra={}){return JSON.parse(JSON.stringify(vm.runInNewContext(text,{time,...extra})));}
-let r=call('buildOutput',{compId:c.id,groups,mode:'separateFirst',strict:true,clearOld:true});assert(r.ok,r.error);assert.equal(owned().length,2);assert.equal(texts().length,3);assert.equal(JSON.stringify(groups),original);
+let r=call('buildOutput',{compId:c.id,groups,mode:'separateFirst',strict:true,clearOld:true});assert(r.ok,r.error);assert.equal(owned().length,2);assert.equal(texts().length,3);assert.equal(c._layers.filter(l=>l.name.startsWith('__GHAF_NATIVE_BG__')).length,1);assert.equal(JSON.stringify(groups),original);
 for(const l of texts()){
- assert.equal(l.property('ADBE Text Properties').property('ADBE Text Document').expression,'','continuous mode removes typing expressions');
- for(const name of ['ADBE Position','ADBE Scale','ADBE Opacity','ADBE Rotate Z'])assert.equal(l.property('ADBE Transform Group').property(name).numKeys,0,'continuous text has no transform motion');
+ assert(l.property('ADBE Text Properties').property('ADBE Text Document').expression.includes('inPoint'),'continuous mode retains typing');
+ assert(l.property('ADBE Transform Group').property('ADBE Position').expression,'continuous mode retains text intro motion');
 }
 const anchor=carrier(),size=anchor.property('ADBE Effect Parade').property('VARNA_REFLOW_SIZE67').property(1),surface=owned().find(l=>l!==anchor),tr=surface.property('ADBE Transform Group');
 const parent={inPoint:1,outPoint:7,effect:()=>()=>[640,80]};
@@ -38,9 +38,9 @@ for(const l of texts()){
  assert(first[1]>settled[1],'switch-off restores actual rise displacement');
 }
 r=call('refreshCaptionStyles',{groups,allGroups67:groups});assert(r.ok,r.error);
-assert(texts().every(l=>{const p=l.property('ADBE Transform Group').property('ADBE Position');return p.numKeys===0&&!p.expression;}),'switch-on resets existing animated layers, not only new output');
+assert(texts().every(l=>{const p=l.property('ADBE Transform Group').property('ADBE Position');return !!p.expression;}),'switch-on retains motion on existing animated layers');
 const before=c._layers.slice();r=call('buildOutput',{compId:c.id,groups:[{...groups[0],bg:{...bg,style:'textGlow'}}],clearOld:true,strict:true});assert.equal(r.ok,false);assert(before.every(l=>c._layers.includes(l)),'unsupported materials preserve all previous output');
 const originalApply=H._applyBg;H._applyBg=()=>{throw Error('Injected material failure');};
 try{r=call('refreshCaptionStyles',{groups,allGroups67:groups});assert.equal(r.ok,false);assert(before.every(l=>c._layers.includes(l)),'failed new staging never deletes prior output');assert.equal(c._layers.length,before.length,'failed staging cleans temporary layers');}finally{H._applyBg=originalApply;}
 assert.equal(JSON.stringify(groups),original,'saved caller motion is never overwritten');
-console.log('PASS UI81 host model: static text, zero run endpoints including padding, no intermediate reopening, true geometric resize, full fast-preview context, warm cache, motion restoration and transactional failures. Native AE rendering remains untested.');
+console.log('PASS UI81 host model: simultaneous typing and text motion, zero run endpoints including padding, no intermediate reopening, true geometric resize, full fast-preview context, warm cache, motion restoration and transactional failures. Native AE rendering remains untested.');

@@ -5,7 +5,7 @@ const {chromium}=require('playwright');
 const reports=[];
 const widths=[240,250,280,320,400,560,768,1024,1440,1920];
 const sizes=['auto','tiny','compact','standard','large','xlarge'];
-const sections=['bg','motion','output','kinetic','text'];
+const sections=['bg','table','motion','output','kinetic','text'];
 const themes=['dark','light'];
 
 async function useProject(page){
@@ -76,6 +76,33 @@ async function verifyEditing(page){
  });
 }
 
+async function verifyBackgroundAppearance(page){
+ const result=await page.evaluate(()=>{
+  const S=GHAFState, [first,second,third]=S.groups;
+  const scope=document.querySelector('#bgScope');
+  scope.value='all';scope.dispatchEvent(new Event('change'));
+  S.settings.bg={...S.settings.bg,enabled:false,hex:'#111111'};
+  first.bgOverride={...S.settings.bg,enabled:true,hex:'#52d6a8',opacity:29,engine:'native',independentMotion:false};
+  second.bgOverride={...S.settings.bg,enabled:true,hex:'#bf86ff',opacity:0,engine:'native',followTyping:false};
+  third.bgOverride={...S.settings.bg,enabled:false,hex:'#ff893a'};
+  VarnaUI.open('bg');VarnaBackgroundWorkspace81.choose('motion');
+  VarnaActions.refresh();
+  const before=JSON.stringify(S.exportGroups().map(({bg,anim})=>({enabled:bg.enabled,hex:bg.hex,opacity:bg.opacity,engine:bg.engine,followTyping:bg.followTyping,independentMotion:bg.independentMotion,anim})));
+  document.querySelector('.bg-phase84 button').click();
+  document.querySelector('[data-bg-preset81="expand-x:soft"]').click();
+  const mode=document.querySelector('[aria-label="Background motion mode"]');
+  mode.value='continuous';mode.dispatchEvent(new Event('change'));
+  const groups=S.exportGroups();
+  const after=JSON.stringify(groups.map(({bg,anim})=>({enabled:bg.enabled,hex:bg.hex,opacity:bg.opacity,engine:bg.engine,followTyping:bg.followTyping,independentMotion:bg.independentMotion,anim})));
+  const noDuplicate=document.querySelectorAll('#bgMotionIndependent').length===1;
+  return {before,after,noDuplicate,groups};
+ });
+ assert.equal(result.before,result.after,'preset and continuous resize preserve separate looks and text motion');
+ assert(result.noDuplicate);
+ assert(result.groups.every(g=>g.bg.motion81.preset==='expand-x:soft'&&g.bg.reflow67.enabled));
+ assert.equal(result.groups.filter(g=>g.bg.enabled).length,2);
+}
+
 async function verifyOutputOptions(page){
  await page.evaluate(()=>{
   const bridge=GHAFBridge,original=bridge.call;
@@ -94,7 +121,7 @@ async function verifyOutputOptions(page){
   document.querySelector('#btnBuildOutput').click();
  });
  try{
-  await page.waitForFunction(()=>document.querySelector('#output35Status').textContent.includes('برای موشن جداگانه'));
+  await page.waitForFunction(()=>document.querySelector('#output35Status').textContent.includes('برای خروجی با موشن پس‌زمینه'));
   assert(await page.evaluate(()=>!window.varnaStressOutput.calls.some(call=>call.method==='buildOutput')));
   await page.evaluate(()=>{
    document.querySelector('#outputPerformance41').value='light';
@@ -133,7 +160,7 @@ async function verifyLayout(page,width,size,theme,section){
   const visible=element=>element.getClientRects().length&&getComputedStyle(element).visibility==='visible';
   const controls=[...root.querySelectorAll('input,button,select,textarea,summary')].filter(e=>visible(e)&&getComputedStyle(e).position!=='absolute');
   if(!controls.length)problems.push('no visible controls');
-  for(const grid of root.querySelectorAll('.form-grid,.bg-motion-toggles')){
+  for(const grid of root.querySelectorAll('.form-grid,.bg-animation-switches91,.bg-motion-grid81')){
    if(!visible(grid))continue;
    const box=grid.getBoundingClientRect();
    const cells=[...grid.children].filter(e=>visible(e)&&getComputedStyle(e).position!=='absolute');
@@ -149,7 +176,22 @@ async function verifyLayout(page,width,size,theme,section){
     }
    }
   }
-  if(section==='bg'&&!visible(document.querySelector('#bgFollowTyping').closest('label')))problems.push('background growth control is inaccessible');
+  if(section==='bg'){
+   if(!visible(document.querySelector('#bgFollowTyping').closest('label')))problems.push('background growth control is inaccessible');
+   const control=document.querySelector('#bgMotionIndependent'),shell=control.closest('.select-shell69');
+   if(shell?.hasAttribute('data-wrapped69')&&getComputedStyle(control).webkitTextFillColor!=='rgba(0, 0, 0, 0)')problems.push('native and mirrored values both paint');
+   const tiles=[...root.querySelectorAll('.bg-thumb84')].filter(visible);
+   if(tiles.length!==12||tiles.some(t=>t.width!==240||t.height!==112))problems.push('unexpected motion sample layout');
+  }
+  if(section==='table'){
+   const align=root.querySelector('#tableAlignment48'),inspector=root.querySelector('.vp-inspector89');
+   if(align.scrollWidth>align.clientWidth+1||inspector.scrollWidth>inspector.clientWidth+1)problems.push('table inspector overflows');
+   for(const svg of align.querySelectorAll('button svg')){
+    if(!visible(svg))continue;
+    const r=svg.getBoundingClientRect(),button=svg.closest('button');
+    if(r.width!==16||r.height!==16||button.offsetWidth<32||button.offsetHeight<32)problems.push('nonstandard alignment button');
+   }
+  }
   if(section==='motion'&&!visible(document.querySelector('#typingApply')))problems.push('typing apply control is inaccessible');
   if(section==='output'&&!visible(document.querySelector('#btnBuildOutput')))problems.push('build action is inaccessible');
   return problems;
@@ -168,6 +210,7 @@ async function main(){
   await page.locator('#startupNewBrand49').click();
   await useProject(page);
   await verifyEditing(page);
+  await verifyBackgroundAppearance(page);
   await verifyOutputOptions(page);
   if(process.env.VARNA_ARTIFACTS){
    const dest=process.env.VARNA_ARTIFACTS;
@@ -188,7 +231,7 @@ async function main(){
   }
   if(process.env.VARNA_ARTIFACTS){
    const dest=process.env.VARNA_ARTIFACTS;
-   for(const [width,section] of [[320,'bg'],[1440,'motion'],[1024,'output']]){
+   for(const [width,section] of [[320,'bg'],[800,'table'],[1440,'motion'],[1024,'output']]){
     await page.setViewportSize({width,height:850});
     await page.evaluate(section=>{
      VarnaWorkspace44.size('auto');
@@ -202,13 +245,13 @@ async function main(){
     },section);
     await page.screenshot({path:path.join(dest,section+'-'+width+'.png')});
    }
-   fs.writeFileSync(path.join(dest,'chromium-600.json'),JSON.stringify(reports,null,2)+'\n');
+   fs.writeFileSync(path.join(dest,'chromium.json'),JSON.stringify(reports,null,2)+'\n');
   }
-  assert.equal(reports.length,600);
+  assert.equal(reports.length,720);
   assert.deepEqual(errors,[]);
   const failed=reports.filter(c=>c.result==='fail');
   assert.equal(failed.length,0,JSON.stringify(failed.slice(0,8)));
-  console.log('PASS 600 Chromium layout cases, plus background edit/typing interactions.');
+  console.log('PASS 720 Chromium layout cases, plus background edit/typing interactions.');
  }finally{await browser.close();}
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

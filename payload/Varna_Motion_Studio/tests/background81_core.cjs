@@ -23,9 +23,15 @@ for(const preset of catalog){
  }
 }
 assert.equal(signatures.size,144,'every offered preset must produce a distinct motion trace');
-const stored={id:3,text:'متن',anim:{mode:'native',preset:'rise',typingEnabled:true,word39:{enabled:true}},word39:{timing:[]},bg:{enabled:true,reflow67:{enabled:true}}};
-const frozen=M.staticText(stored);assert.equal(frozen.anim.preset,'none');assert.equal(frozen.anim.typingEnabled,false);assert(!frozen.word39);assert.equal(stored.anim.preset,'rise');
-stored.bg.reflow67.enabled=false;assert.deepEqual(M.staticText(stored),stored,'switching off retains the stored text animation');
+const stored={enabled:false,hex:'#29a98b',opacity:23,engine:'native',independentMotion:false,followTyping:true,cgGlass94:{enabled:true},reflow67:{enabled:true}};
+for(const {id} of M.catalog()){
+ const {motion81,motionDur,outDur,outPreset,motionDelay,...appearance}=M.applyPreset(stored,id);
+ assert.deepEqual(appearance,stored);assert.equal(motion81.preset,id);
+}
+assert.equal(M.isAnimated(M.applyPreset(stored,'expand-x:soft')),false);
+assert.equal(M.isAnimated(M.applyPreset({...stored,enabled:true,reflow67:null},'none')),false);
+assert.equal(M.isAnimated({enabled:true,motion:'pop'}),true);
+assert.equal(M.isAnimated({enabled:true,reflow67:{enabled:true}}),true);
 assert.throws(()=>M.applyPreset({},'missing'),/UNKNOWN/);
 try{require('acorn').parse(fs.readFileSync(require.resolve('../js/background-motion81-core.js'),'utf8'),{ecmaVersion:3});}catch(error){if(error.code!=='MODULE_NOT_FOUND')throw error;}
-console.log('PASS UI81 core: 144 distinct motion traces, ES3 expression parity, zero first/last boundaries, short spans, no intermediate reopening and immutable static-text policy.');
+console.log('PASS UI81 core: 144 distinct motion traces, ES3 expression parity, zero first/last boundaries, short spans, no intermediate reopening and material preservation and animated-output compatibility.');

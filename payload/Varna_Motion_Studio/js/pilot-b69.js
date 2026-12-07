@@ -117,7 +117,8 @@ function localize(){
 const selectMirrors=new Map();
 function selectedText(){if(!active)return;for(const select of all('select', $('.page.active'))){
  if(!select.getClientRects().length||select.matches('.sr-only,.tomselected')||select.closest('details:not([open])'))continue;
- let mirror=selectMirrors.get(select);if(!mirror){mirror=element('span','select-value69');mirror.dataset.userContent='true';mirror.dir='auto';mirror.setAttribute('aria-hidden','true');const wrapper=element('div','select-shell69');select.before(wrapper);const focused=document.activeElement===select;wrapper.append(select,mirror);if(focused)select.focus({preventScroll:true});selectMirrors.set(select,mirror);}
+ let mirror=selectMirrors.get(select);if(!mirror){mirror=element('span','select-value69');mirror.dataset.userContent='true';mirror.dir=select.closest('[dir]')?.dir||document.documentElement.dir;mirror.setAttribute('aria-hidden','true');const wrapper=element('div','select-shell69');select.before(wrapper);const focused=document.activeElement===select;wrapper.append(select,mirror);if(focused)select.focus({preventScroll:true});selectMirrors.set(select,mirror);}
+ mirror.dir=getComputedStyle(select).direction;
  const text=select.selectedOptions?.[0]?.textContent||'',ctx=selectedText.canvas||(selectedText.canvas=document.createElement('canvas').getContext('2d'));ctx.font=getComputedStyle(select).font;
  const clipped=ctx.measureText(text).width>select.clientWidth-34;if(select.parentElement.hasAttribute('data-wrapped69')!==clipped)select.parentElement.toggleAttribute('data-wrapped69',clipped);if(mirror.hidden!==!clipped)mirror.hidden=!clipped;if(mirror.textContent!==text)mirror.textContent=text;select.title=text;
  }}

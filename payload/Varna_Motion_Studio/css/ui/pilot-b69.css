@@ -138,8 +138,8 @@
      The select keeps its ID, native picker, keyboard and handlers; no custom option engine. */
   .select-shell69{display:grid;min-inline-size:0;inline-size:100%;}
   body:is([data-flat69],[data-flow-shell77]) [data-flat69] .select-shell69>select{grid-area:1/1;block-size:100% !important;align-self:stretch;}
-  body:is([data-flat69],[data-flow-shell77]) [data-flat69] .select-shell69[data-wrapped69]>select{color:transparent !important;appearance:none !important;}
-  body:is([data-flat69],[data-flow-shell77]) [data-flat69] .select-shell69[data-wrapped69]>select>option{color:var(--ui-color-text) !important;background:var(--ui-color-field) !important;}
+  body:is([data-flat69],[data-flow-shell77]) [data-flat69] .select-shell69[data-wrapped69]>select{color:transparent !important;-webkit-text-fill-color:transparent !important;appearance:none !important;}
+  body:is([data-flat69],[data-flow-shell77]) [data-flat69] .select-shell69[data-wrapped69]>select>option{color:var(--ui-color-text) !important;-webkit-text-fill-color:var(--ui-color-text) !important;background:var(--ui-color-field) !important;}
   .select-shell69[data-wrapped69]::after{content:'⌄';grid-area:1/1;align-self:center;justify-self:end;padding-inline:.571429rem;pointer-events:none;color:var(--ui-color-text);}
   .select-shell69>.select-value69{grid-area:1/1;pointer-events:none;align-self:center;min-width:0;padding:.428571rem;padding-inline-end:2rem;box-sizing:border-box;}
   .select-value69{display:block;overflow-wrap:anywhere;line-height:1.6;font-size:var(--ui-font-min);}

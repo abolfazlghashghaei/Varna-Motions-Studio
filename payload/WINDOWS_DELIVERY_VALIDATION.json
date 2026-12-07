@@ -37,7 +37,7 @@
     "stylesheets": 41,
     "layoutCases": 1728,
     "layoutFailures": 0,
-    "deliveryRevision": "91.3-full-review-motion-fix-r2",
+    "deliveryRevision": "91.3-full-review-motion-fix-r3",
     "deliveryKind": "complete-plugin",
     "verifiedFiles": 7932,
     "sourceRuntimeHashesVerified": true,
@@ -65,5 +65,11 @@
     "engineInventoryFixedPathsOnly": true,
     "themePalettesPreserved": true,
     "vAnticipationDuration": 0,
-    "staticallyPreservedIDs": 899
+    "staticallyPreservedIDs": 899,
+    "motionFixR3": {
+        "chromiumLayoutCases": 720,
+        "modeledOutputCases": 992,
+        "catalogPresetsChecked": 144,
+        "nativeAfterEffects2026RuntimeTested": false
+    }
 }

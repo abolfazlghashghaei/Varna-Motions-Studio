@@ -37,5 +37,24 @@ for(const opts of [{missing:true},{missingParam:true},{failSet:true}]){const f=f
  const shape=f.layers.find(l=>l.name==='__VARNA_BG__'+f.selected.name);assert(shape);assert.equal(shape.parent,f.selected);assert.equal(shape.property('ADBE Transform Group').property('ADBE Opacity').value,65);assert(shape.markerMotion);
  const helper=f.layers[f.layers.indexOf(shape)+1];assert.equal(helper.comment,'VARNA_CG_BACKDROP94:'+shape.id);helper.moveAfter(f.selected);assert.equal(f.H._cgRepair94(f.comp),1);assert.equal(f.layers[f.layers.indexOf(shape)+1],helper,'repair restores backdrop directly below its owner');cases++;
 }
+{
+ const f=fixture(),motion=require('../js/background-motion81-core');
+ f.H._typingActive=()=>false;
+ f.c.VarnaBackgroundMotion81=motion;
+ vm.runInContext(fs.readFileSync(path.join(root,'host/background81.jsx'),'utf8'),f.c);
+ const bg=motion.applyPreset({enabled:true,opacity:0,padding:12,cgGlass94:f.config(6)},'expand-x:soft');
+ for(const opacity of [0,28,65,100]){
+  bg.opacity=opacity;
+  f.c.bgJSON=JSON.stringify(bg);
+  assert(vm.runInContext('GHAFHost._applyBg(target,JSON.parse(bgJSON))',f.c));
+  const shape=f.layers.find(l=>l.name==='__VARNA_BG__'+f.selected.name);
+  f.H._backgroundMotion81(shape,bg);
+  const channel=shape.property('ADBE Transform Group').property('ADBE Opacity');
+  assert.equal(channel.value,opacity);
+  const settled=vm.runInNewContext(channel.expression,{value:channel.value,time:3,parent:shape.parent});
+  assert.equal(settled,opacity,'motion must not turn a translucent glass surface opaque');
+  shape.remove();f.H._cgRemoveHelper94(shape);cases++;
+ }
+}
 const license=fs.readFileSync(path.join(root,'assets/vendor/cgsudo08/LICENSE'),'utf8');assert(license.includes('MIT License'));
 console.log('PASS CG94: '+cases+' native-adapter cases; all 9 exact looks, stable SDK match IDs, 4-channel colors, menu offsets, brightness, relative keyframes, validation, owned helper adjacency/reuse/cleanup, foreign-effect preservation and undo boundaries. Native AE not executed.');

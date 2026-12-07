@@ -112,11 +112,20 @@
     bg=bg||{};var source=bg.motion81||{},p=find(source.preset)||find('expand-x:soft'),out=find(source.outPreset);
     return {exitMotion:out?{family:out.family,curve:out.curve,strength:out.strength}:null,family:p.family,curve:/^(smooth|linear|spring|quart|sine|back)$/.test(source.curve)?source.curve:p.curve,inDur:number(bg.motionDur,p.inDur,.03,10),outDur:number(bg.outDur,p.outDur,.03,10),delay:number(bg.motionDelay,0,0,10),strength:number(source.strength,p.strength,.1,3),loop:source.loop==null?p.loop:source.loop===true,exit:/^(none|fade|nativeMirror81|scaleOut|splitClose|slideDown|slideLeftOut|slideRightOut)$/.test(bg.outPreset)?bg.outPreset:'nativeMirror81'};
   }
-  function applyPreset(bg,id){var p=find(id);if(!p)throw Error('UNKNOWN_BACKGROUND_PRESET');var out=clone(bg||{});out.enabled=true;out.independentMotion=true;out.motion81={preset:p.id,strength:p.strength,loop:p.loop};out.motionDur=p.inDur;out.outDur=p.outDur;out.outPreset='nativeMirror81';out.motionDelay=0;return out;}
-  function staticText(group){
-    var g=clone(group),bg=g.bg||{};if(!bg.enabled||!bg.reflow67||bg.reflow67.enabled!==true)return g;
-    g.anim={mode:'simple',preset:'none',outPreset:'none',typingEnabled:false,typeSound:false,inDur:0,outDur:0,syncMode:'separate'};
-    delete g.word39;return g;
+  function applyPreset(bg,id){
+    var p=find(id);if(!p)throw Error('UNKNOWN_BACKGROUND_PRESET');
+    var out=clone(bg||{});out.motion81={preset:p.id,strength:p.strength,loop:p.loop};
+    out.motionDur=p.inDur;out.outDur=p.outDur;out.outPreset='nativeMirror81';out.motionDelay=0;
+    return out;
+  }
+  function isAnimated(bg){
+    if(!bg||!bg.enabled)return false;
+    if(bg.reflow67&&bg.reflow67.enabled===true)return true;
+    if(bg.motion81){
+      var cfg=resolve(bg);
+      return cfg.family!=='none'||(cfg.exitMotion?cfg.exitMotion.family!=='none':cfg.exit!=='none'&&cfg.exit!=='nativeMirror81');
+    }
+    return !!((bg.motion&&bg.motion!=='none')||(bg.outPreset&&bg.outPreset!=='none'&&Number(bg.outDur)>0));
   }
   function matchText(anim){
     anim=anim||{};var name=String(anim.preset||anim.nativePreset||anim.textyleIn||'').toLowerCase(),family='expand-x';
@@ -129,5 +138,5 @@
     return find(family+':'+profile);
   }
   function expression(cfg,argumentsText,stringify){return '('+evaluator81.toString()+')().sample('+stringify(cfg)+','+argumentsText+')';}
-  return {catalog:catalog,find:find,resolve:resolve,applyPreset:applyPreset,staticText:staticText,matchText:matchText,sample:engine.sample,ease:engine.ease,expression:expression};
+  return {catalog:catalog,find:find,resolve:resolve,applyPreset:applyPreset,isAnimated:isAnimated,matchText:matchText,sample:engine.sample,ease:engine.ease,expression:expression};
 });

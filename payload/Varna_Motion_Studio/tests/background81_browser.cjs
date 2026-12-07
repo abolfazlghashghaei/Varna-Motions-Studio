@@ -4,7 +4,7 @@ const {launch,measure,root}=require('./helpers/panel69.cjs');
 (async()=>{const h=await launch({cep99:true}),report={browser:h.browser.version(),nativeAdobe:false,cases:0,failures:[],errors:[]};try{
  const p=await h.browser.newPage({viewport:{width:900,height:700}});p.setDefaultTimeout(12000);p.on('pageerror',e=>report.errors.push(e.stack));await p.emulateMedia({reducedMotion:'reduce'});await p.goto(h.url);await p.waitForSelector('#brandWelcome49[open]');await p.click('#startupNewBrand49');
  await p.evaluate(()=>{
-  GHAFState.settings.livePreview=false;GHAFState.settings.caption38.auto=false;GHAFState.importManualCaptions(Array.from({length:12},(_,i)=>({text:i%2?'متن کوتاه':'این یک متن طولانی‌تر برای نمایش تغییر اندازهٔ واقعی پس‌زمینه است',start:i*2,end:i*2+2})));
+  GHAFState.settings.livePreview=false;GHAFState.settings.caption38.auto=false;GHAFState.settings.bg.enabled=true;GHAFState.importManualCaptions(Array.from({length:12},(_,i)=>({text:i%2?'متن کوتاه':'این یک متن طولانی‌تر برای نمایش تغییر اندازهٔ واقعی پس‌زمینه است',start:i*2,end:i*2+2})));
   GHAFState.settings.anim={...GHAFState.settings.anim,mode:'simple',preset:'rise',inDur:.4,outPreset:'fade',outDur:.3};VarnaActions.refresh();
   window.calls81=[];window.active81=0;window.max81=0;window.original81=['bgScope','bgMotion','bgMotionReflow67','bgMotionReflowCurve67','bgMotionDur'].map(id=>document.getElementById(id));
   GHAFBridge.available=true;window.__adobe_cep__={evalScript(script,callback){const m=script.match(/dispatch\(("(?:\\.|[^"\\])*"),("(?:\\.|[^"\\])*")\)/);if(!m){callback('null');return;}const method=JSON.parse(m[1]),payload=JSON.parse(decodeURIComponent(JSON.parse(m[2])));calls81.push({method,payload});active81++;max81=Math.max(max81,active81);let data={};
@@ -16,10 +16,10 @@ const {launch,measure,root}=require('./helpers/panel69.cjs');
  await p.locator('[data-bg-preset81="expand-x:soft"]').click();assert.equal(await p.evaluate(()=>GHAFState.settings.bg.motion81.preset),'expand-x:soft');
  const saved=await p.evaluate(()=>JSON.stringify(GHAFState.settings.anim));
  await p.locator('label').filter({has:p.locator('#bgMotionReflow67')}).click();await p.waitForFunction(()=>GHAFState.settings.bg.reflow67?.enabled===true);
- assert.equal(await p.evaluate(()=>JSON.stringify(GHAFState.settings.anim)),saved);assert(await p.evaluate(()=>GHAFState.exportGroups().every(g=>g.anim.preset==='none'&&!g.anim.typingEnabled)));
+ assert.equal(await p.evaluate(()=>JSON.stringify(GHAFState.settings.anim)),saved);assert(await p.evaluate(()=>GHAFState.exportGroups().every(g=>g.anim.preset==='rise'&&!g.anim.typingEnabled)));
  await p.locator('#bgMotionDur').fill('.52');await p.locator('#bgMotionDur').dispatchEvent('change');assert.equal(await p.evaluate(()=>GHAFState.settings.bg.motion81.preset),'expand-x:soft','ordinary timing changes preserve the new native preset');
  await p.evaluate(async()=>{document.getElementById('livePreviewMode').value='fast';await VarnaActions.previewCurrent();});
- const live=await p.evaluate(()=>calls81.filter(c=>c.method==='updateLivePreview').at(-1).payload);assert(live.groups.length<=3);assert.equal(live.reflowGroups67.length,12,'fast preview retains complete first/last geometry context');assert(live.reflowGroups67.every(g=>g.anim.preset==='none'));
+ const live=await p.evaluate(()=>calls81.filter(c=>c.method==='updateLivePreview').at(-1).payload);assert(live.groups.length<=3);assert.equal(live.reflowGroups67.length,12,'fast preview retains complete first/last geometry context');assert(live.reflowGroups67.every(g=>g.anim.preset==='rise'));
  await p.evaluate(()=>{GHAFState.settings.livePreview=false;});await p.locator('label').filter({has:p.locator('#bgMotionReflow67')}).click();assert.equal(await p.evaluate(()=>GHAFState.exportGroups()[0].anim.preset),'rise');assert.equal(await p.evaluate(()=>JSON.stringify(GHAFState.settings.anim)),saved);
  assert(await p.evaluate(()=>original81.every(n=>n===document.getElementById(n.id))),'original controls retain identity');
  const refresh=await p.evaluate(()=>calls81.find(c=>c.method==='refreshCaptionStyles'));assert.equal(refresh.payload.allGroups67.length,12);assert.equal(await p.evaluate(()=>max81),1,'host work stays serialized');
