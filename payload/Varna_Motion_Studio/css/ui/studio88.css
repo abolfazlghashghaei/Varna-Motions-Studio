@@ -363,7 +363,7 @@ html[data-ui88] body[data-flow-shell77] .panel-live-message {
     display: none !important;
   }
   html[data-ui88] body[data-flow-shell77] .app-shell[data-quick87] #page-text[data-text-mode80=wide] .text-workbench80 {
-    grid-template-columns: minmax(12rem,.65fr) minmax(0,1fr) !important;
+    grid-template-columns: var(--caption-pane-width,38%) 12px minmax(0,1fr) !important;
   }
   html[data-ui88] body[data-flow-shell77] .app-shell[data-quick87] #page-text[data-text-mode80=wide] .text-editor80 {
     grid-template-columns: minmax(0,1fr) !important;

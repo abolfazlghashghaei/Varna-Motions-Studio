@@ -399,3 +399,23 @@ html[data-ui91] .studio-brand-art87 #varnaGlyphs48 { display:block; width:100%; 
     min-inline-size:0;
   }
 }
+
+@layer varna-compact91 {
+  html[data-ui91] body[data-flow-shell77] .motion-columns {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));
+    align-items:start;
+    gap:12px;
+    min-inline-size:0;
+  }
+  html[data-ui91] body[data-flow-shell77] .motion-columns > :is(.motion-column,.motion-phase-pane) {
+    display:grid;
+    min-inline-size:0;
+    gap:8px;
+  }
+  html[data-ui91] body[data-flow-shell77] .motion-columns .motion-target-row {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,176px),1fr));
+    gap:6px;
+  }
+}

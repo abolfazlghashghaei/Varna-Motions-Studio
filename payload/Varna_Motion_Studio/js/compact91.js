@@ -235,7 +235,11 @@
   precision.classList.add('line-panel91','task-detail');
   precision.dataset.controlGroup='motion-precision';
   label($('summary',precision),'زمان و شدت دقیق','Precise timing & strength');
-  $('.motion-target-row',simple)?.after(precision);
+  const targetRow=$('.motion-target-row',simple),motionLibrary=id('motionIntroLibrary');
+  const motionColumns=create('div','motion-columns'),motionControls=create('div','motion-column');
+  feel.before(motionColumns);
+  motionControls.append(feel,targetRow,precision);
+  motionColumns.append(motionControls,motionLibrary);
   markFields(detailed);
   cleanChildren(feel,'small');
   hide(id('motionSyncHint'));hide(id('motionTargetHint'));
@@ -407,6 +411,11 @@
   fold('backdrop-resize','زمان و منحنی تغییر اندازه','Resize timing & curve',resizeTuning,resizeTuning);
   // Expose the earlier custom/legacy disclosure within Background Animation.
   $('.bg-advanced81',bgAnimation)?.removeAttribute('data-hidden91');
+  const motionGroups=all(':scope > .bg-motion-group81',bgAnimation);
+  const backdropColumns=create('div','motion-columns'),backgroundControls=create('div','motion-column');
+  motionGroups[0].before(backdropColumns);
+  backgroundControls.append(...motionGroups.slice(1),$('.bg-advanced81',bgAnimation));
+  backdropColumns.append(motionGroups[0],backgroundControls);
 
   // Keep X/Y and width/height immediately editable beside the preview.
   const transformFields=$('.vp-fields89',inspector);

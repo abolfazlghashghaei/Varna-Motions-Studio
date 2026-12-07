@@ -1080,7 +1080,6 @@
 
   let scheduled = 0, syncCount78=0, route78='', language78='';
   const motion78=w.matchMedia('(prefers-reduced-motion: reduce)');
-  const compactHeader86=w.matchMedia('(max-width: 480px)');
   let routeAnimations78=[];
   function animateRoute78(page) {
     routeAnimations78.forEach(a=>a.cancel()); routeAnimations78=[];
@@ -1093,10 +1092,10 @@
     scheduled = 0; syncCount78++;
     const current = w.VarnaUI.current(), info = pages[current]; if (!info) return;
     attr(shell, 'data-workspace86', current);
-    const compactHeader83=compactHeader86.matches||shell.dataset.panelShort71==='true';
+    const compactHeader83=shell.hasAttribute('data-header-tight89')||shell.dataset.panelShort71==='true';
     const headerParent = compactHeader83 ? $('#headerOptions .header-options-panel') : $('.topbar');
     for (const n of [language, undo]) if (n && n.parentElement !== headerParent) headerParent.append(n);
-    const refreshParent83=shell.dataset.panelMicro69==='true'?previewSettings83:previewHeader83;
+    const refreshParent83=shell.hasAttribute('data-header-tight89')?previewSettings83:previewHeader83;
     if(previewRefresh83.parentElement!==refreshParent83)refreshParent83.insertBefore(previewRefresh83,refreshParent83===previewHeader83?$('#headerOptions'):null);
     // Only stale navigation classes are cleared; conditionally hidden controls remain hidden.
     const active = $('#page-' + current);
@@ -1136,7 +1135,6 @@
     renderDock(); queueRail79(); actionState(); paletteState();
   }
   function schedule() { if (!scheduled) scheduled = requestAnimationFrame(sync); }
-  compactHeader86.addEventListener('change', schedule);
   document.addEventListener('varna:page', event => { quickProject.routeChanged(event.detail.name); schedule(); });
   document.addEventListener('varna:language52', schedule);
   document.addEventListener('varna:project-restored88', () => quickProject.routeChanged(''));
@@ -1145,7 +1143,7 @@
   // mutate their own DOM; those updates must not rebuild the rail every frame.
   for(const info of Object.values(pages))if(info[5]){const n=document.getElementById(info[5]);if(n)new MutationObserver(actionState).observe(n,{attributes:true,attributeFilter:['disabled']});}
   for(const id of ['modelStatus','sentenceStatus66','motionDraftStatus','templateStatus38','bgEngineStatus','sfxAnalysisDetail','cueStatus50','brandSummary','localAIStatus','translateStatus','brainStatus','resourceSummary','output35Status']){const n=document.getElementById(id);if(n)new MutationObserver(actionState).observe(n,{childList:true,characterData:true,subtree:true});}
-  new MutationObserver(schedule).observe(shell, {attributes:true, attributeFilter:['data-panel-short71']});
+  new MutationObserver(schedule).observe(shell, {attributes:true, attributeFilter:['data-panel-short71','data-header-tight89']});
   // Keep footer progress/disabled labels synchronized without polling or rebuilding fields.
   document.addEventListener('varna:progress', actionState);
   applyBlur(); displayPalette(); renderOrder(); renderDock(); w.VarnaPilot69.sync(); sync();

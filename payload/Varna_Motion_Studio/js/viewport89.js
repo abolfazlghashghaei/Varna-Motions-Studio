@@ -24,6 +24,69 @@
     apply();document.addEventListener('varna:language52',apply);
   }
   function live(element){element.setAttribute('role','status');return element;}
+  function resizePane(divider,{key,axis='x',limits,initial,reverse=()=>false,apply}){
+    divider.tabIndex=0;
+    divider.setAttribute('role','separator');
+    divider.setAttribute('aria-orientation',axis==='x'?'vertical':'horizontal');
+    let preferred=null,current=0,drag=null;
+    const storageKey='VARNA_PANE_SIZE_'+key;
+    try{
+      const saved=Number(localStorage.getItem(storageKey));
+      if(saved>0&&Number.isFinite(saved))preferred=saved;
+    }catch(_){}
+    function remember(){
+      if(preferred==null)return;
+      try{localStorage.setItem(storageKey,String(preferred));}catch(_){}
+    }
+    function refresh(){
+      const [min,max]=limits();
+      current=M.clamp(preferred??initial(),min,max);
+      for(const [name,value] of [['min',min],['max',max],['now',current]]){
+        const attr='aria-value'+name;
+        if(divider.getAttribute(attr)!==String(value))divider.setAttribute(attr,String(value));
+      }
+      divider.setAttribute('aria-valuetext',tr(current+' پیکسل',current+' pixels'));
+      apply(current);
+    }
+    const position=axis==='x'?event=>event.clientX:event=>event.clientY;
+    const directions=axis==='x'?{ArrowLeft:-1,ArrowRight:1}:{ArrowUp:-1,ArrowDown:1};
+    divider.addEventListener('keydown',event=>{
+      const delta=directions[event.key];
+      if(!delta&&event.key!=='Home'&&event.key!=='End')return;
+      event.preventDefault();
+      const bounds=limits();
+      preferred=event.key==='Home'?bounds[0]:event.key==='End'?bounds[1]:
+        M.clamp(current+delta*(reverse()?-1:1)*(event.shiftKey?24:12),...bounds);
+      refresh();
+      remember();
+    });
+    divider.addEventListener('pointerdown',event=>{
+      if(event.button!==0||drag)return;
+      event.preventDefault();
+      divider.focus({preventScroll:true});
+      drag={id:event.pointerId,start:position(event),size:current,preferred,direction:reverse()?-1:1};
+      divider.setPointerCapture(event.pointerId);
+      divider.dataset.dragging='';
+    });
+    divider.addEventListener('pointermove',event=>{
+      if(drag?.id!==event.pointerId)return;
+      preferred=Math.round(M.clamp(drag.size+(position(event)-drag.start)*drag.direction,...limits()));
+      refresh();
+    });
+    divider.addEventListener('pointercancel',event=>{
+      if(drag?.id!==event.pointerId)return;
+      preferred=drag.preferred;
+      refresh();
+      drag=null;
+    });
+    divider.addEventListener('lostpointercapture',()=>{
+      if(drag)remember();
+      drag=null;
+      delete divider.dataset.dragging;
+    });
+    return refresh;
+  }
+
   function limited(n,fallback=0){return Number.isFinite(n)?n:fallback;}
   const shell=$('.app-shell');
   const bridgeLabel=live(node('span','vp-connection89'));
@@ -151,32 +214,106 @@
       if(initial){commit({...initial});guides=[];queue();v.fit();}
     });
     const separator=node('div','vp-resizer89');
-    separator.setAttribute('role','separator');
-    separator.setAttribute('aria-label',tr('عرض تنظیمات','Inspector width'));
-    separator.setAttribute('aria-orientation','vertical');
-    separator.tabIndex=0;
-    const setInspectorWidth=width=>{
-      const next=M.clamp(width,220,340);
-      tableLayer.style.setProperty('--vp-inspector-width',next+'px');
-      separator.setAttribute('aria-valuenow',String(next));
-    };
-    setInspectorWidth(255);
-    separator.setAttribute('aria-valuemin','220');
-    separator.setAttribute('aria-valuemax','340');
-    separator.onkeydown=event=>{
-      if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
-      event.preventDefault();setInspectorWidth(+separator.getAttribute('aria-valuenow')+(event.key==='ArrowLeft'?-12:12));
-    };
-    separator.onpointerdown=event=>{
-      if(event.button!==0)return;
-      separator.setPointerCapture(event.pointerId);
-      const start=event.clientX, width=+separator.getAttribute('aria-valuenow');
-      const rtl=getComputedStyle(tableLayer).direction==='rtl';
-      separator.onpointermove=next=>setInspectorWidth(width+(next.clientX-start)*(rtl?1:-1));
-      separator.onlostpointercapture=()=>{separator.onpointermove=null;};
-    };
+    const minimumInspector=220,minimumPreview=306,dividerSpace=20;
+    inspector.id='tableProperties89';
+    nameFor(separator,'عرض ویژگی‌های جدول','Table properties width');
+    separator.setAttribute('aria-controls',inspector.id);
+    const refreshWidth=resizePane(separator,{
+      key:'table-properties',
+      limits:()=>[minimumInspector,Math.max(minimumInspector,Math.min(340,tableLayer.clientWidth-minimumPreview-dividerSpace))],
+      initial:()=>255,
+      reverse:()=>getComputedStyle(tableLayer).direction!=='rtl',
+      apply:width=>{
+        const value=width+'px';
+        if(tableLayer.style.getPropertyValue('--vp-inspector-width')!==value)tableLayer.style.setProperty('--vp-inspector-width',value);
+      }
+    });
+    const heightHandle=node('div','vp-resizer89 vp-height-resizer');
+    nameFor(heightHandle,'ارتفاع پیش‌نمایش جدول','Table preview height');
+    v.surface.id='tableCanvas89';
+    heightHandle.setAttribute('aria-controls',v.surface.id);
+    v.surface.after(heightHandle);
+    const workspace=$('#workspace');
+    const refreshHeight=resizePane(heightHandle,{
+      key:'table-preview',
+      axis:'y',
+      limits:()=>[112,Math.max(112,Math.min(600,workspace.clientHeight-70))],
+      initial:()=>Math.max(112,Math.min(360,Math.round(workspace.clientHeight*.49))),
+      apply:height=>{
+        const value=height+'px';
+        if(v.surface.style.height!==value)v.surface.style.height=value;
+      }
+    });
     actions.append(aspect,reset);inspector.append(fields,actions);
-    tableLayer.append(v.view,separator,inspector);
+    const propertyDrawer=node('dialog','vp-properties-drawer');
+    propertyDrawer.id='tablePropertiesDrawer89';
+    nameFor(propertyDrawer,'ویژگی‌های جدول','Table properties');
+    const drawerHeader=node('div','vp-properties-head');
+    const closeProperties=control('بستن','Close',()=>propertyDrawer.close());
+    drawerHeader.append(closeProperties);
+    propertyDrawer.append(drawerHeader);
+    const propertiesToggle=control('ویژگی‌های جدول','Properties',openProperties,'vp-button89 vp-properties-open');
+    propertiesToggle.setAttribute('aria-haspopup','dialog');
+    propertiesToggle.setAttribute('aria-controls',propertyDrawer.id);
+    propertiesToggle.setAttribute('aria-expanded','false');
+    v.bar.append(propertiesToggle);
+    tableLayer.append(v.view,separator,inspector,propertyDrawer);
+    let restoreInspectorOpen=true;
+    function openProperties(){
+      if(tableLayer.hasAttribute('data-split89')||propertyDrawer.open)return;
+      restoreInspectorOpen=inspector.open;
+      inspector.open=true;
+      inspector.removeAttribute('data-hidden91');
+      propertyDrawer.append(inspector);
+      propertyDrawer.returnValue='';
+      propertyDrawer.showModal();
+      propertiesToggle.setAttribute('aria-expanded','true');
+    }
+    function restoreProperties(){
+      separator.after(inspector);
+      inspector.open=restoreInspectorOpen;
+      inspector.toggleAttribute('data-hidden91',!tableLayer.hasAttribute('data-split89'));
+      propertiesToggle.setAttribute('aria-expanded','false');
+    }
+    propertyDrawer.addEventListener('cancel',e=>{e.preventDefault();propertyDrawer.close();});
+    propertyDrawer.addEventListener('keydown',event=>{
+      if(event.key!=='Escape')return;
+      event.stopPropagation();
+      event.preventDefault();
+      propertyDrawer.close();
+    });
+    propertyDrawer.addEventListener('close',()=>{
+      if(propertyDrawer.contains(inspector))restoreProperties();
+      if(propertyDrawer.returnValue!=='layout'&&w.VarnaUI.current()==='table')propertiesToggle.focus({preventScroll:true});
+    });
+    document.addEventListener('varna:page',event=>{
+      if(event.detail.name==='table')fitPanes();
+      else if(propertyDrawer.open)propertyDrawer.close();
+    });
+    const revealProperties=w.VarnaUI.reveal;
+    w.VarnaUI.reveal=function(target){
+      if(target&&inspector.contains(target)&&w.VarnaUI.current()==='table')openProperties();
+      return revealProperties.apply(this,arguments);
+    };
+    function fitPanes(){
+      if(!tableLayer.clientWidth)return;
+      const split=tableLayer.clientWidth>=560;
+      tableLayer.toggleAttribute('data-split89',split);
+      inspector.toggleAttribute('data-hidden91',!split&&!propertyDrawer.open);
+      propertiesToggle.toggleAttribute('data-hidden91',split);
+      if(split&&propertyDrawer.open){
+        const focused=inspector.contains(document.activeElement)?document.activeElement:null;
+        propertyDrawer.close('layout');
+        restoreProperties();
+        focused?.focus({preventScroll:true});
+      }
+      refreshWidth();
+      refreshHeight();
+    }
+    const paneSize=new ResizeObserver(fitPanes);
+    paneSize.observe(tableLayer,{box:'border-box'});
+    paneSize.observe(workspace,{box:'border-box'});
+    fitPanes();
     inspector.addEventListener('toggle',()=>tableLayer.toggleAttribute('data-inspector-collapsed89',!inspector.open));
     const report=live(node('output','vp-transform-status89'));
     const compTime=node('output','vp-time89');compTime.dir='ltr';v.foot.append(compTime);
@@ -474,9 +611,13 @@
     v.layout(()=>{
       const size=v.surface.clientWidth+'x'+v.surface.clientHeight;
       if(size!==lastSize&&v.surface.clientWidth>16&&v.surface.clientHeight>16&&!editing){
-        lastSize=size;w.VarnaTable50.render();
-      }
-      queue();
+        lastSize=size;
+        w.VarnaTable50.render();
+        // Keep the transform overlay aligned with the newly fitted stage in
+        // the same paint, especially while dragging a pane divider.
+        if(pending)cancelAnimationFrame(pending);
+        draw();
+      }else queue();
     });
     v.qualityChanged(quality=>{if(pen){pen.getCanvas().setPixelRatio(quality==='full'?Math.min(2,devicePixelRatio||1):1);queue();}});
     document.addEventListener('varna:tablerender89',queue);
@@ -795,6 +936,28 @@
   const monitor=wordMonitor();
   const table=transformTable();
   w.VarnaViewport89={table,open:monitor.open};
+  const captionWorkbench=$('#page-text .text-workbench80');
+  if(captionWorkbench){
+    const captions=$('.text-library80',captionWorkbench),editor=$('.text-editor80',captionWorkbench);
+    const divider=node('div','caption-divider vp-resizer89');
+    captions.id='captionPane89';
+    divider.setAttribute('aria-controls',captions.id);
+    nameFor(divider,'عرض فهرست زیرنویس‌ها','Caption list width');
+    editor.before(divider);
+    const refreshCaptionWidth=resizePane(divider,{
+      key:'caption-list',
+      limits:()=>[184,Math.max(184,Math.min(420,captionWorkbench.clientWidth-320))],
+      initial:()=>Math.round(captionWorkbench.clientWidth*.38),
+      apply:width=>{
+        const value=width+'px';
+        if(captionWorkbench.style.getPropertyValue('--caption-pane-width')!==value)
+          captionWorkbench.style.setProperty('--caption-pane-width',value);
+      }
+    });
+    new ResizeObserver(refreshCaptionWidth).observe(captionWorkbench);
+    refreshCaptionWidth();
+  }
+
 
   const navigation=node('nav','vp-workspaces89');
   nameFor(navigation,'فضاهای کاری','Workspaces');
@@ -818,13 +981,47 @@
     document.addEventListener('varna:page',active);active();
   }
   shell.append(navigation);
+  const dock=$('.flat-nav69',shell), sectionNav=$('.studio-context87',shell);
+  const regions=[
+    [appHeader,'top'],[dock,'nav69'],[sectionNav,'context87'],
+    [$('#workspace',shell),'work'],[$('.flat-actions69',shell),'action69'],[navigation,'group89']
+  ];
+  for(const [element,area] of regions)element.style.setProperty('grid-area',area,'important');
+
+  // Define the named areas and their tracks together. Previously a fallback
+  // grid could keep the new group element but omit its area and create a
+  // second implicit column, taking nearly half the width from the workspace.
+  let shellLayout='';
   function classify(){
     const width=shell.clientWidth,height=shell.clientHeight;
-    shell.dataset.viewportBand89=width<400?'compact':width<700?'standard':'expanded';
-    shell.dataset.viewportShort89=String(height<470);
+    const band=width<400?'compact':width<700?'standard':'expanded';
+    const short=height<470;
+    const quick=shell.hasAttribute('data-quick87');
+    const groups=!quick&&width>=360&&height>=380;
+    const sidebar=groups&&band==='expanded';
+    const bottom=shell.dataset.dock86==='bottom';
+    shell.dataset.viewportBand89=band;
+    shell.dataset.viewportShort89=String(short);
+    shell.toggleAttribute('data-header-tight89',width<650||short);
+    navigation.hidden=!groups;
+    const rows=[['top','auto']];
+    if(groups&&!sidebar)rows.push(['group89','auto']);
+    if(!quick&&!bottom)rows.push(['nav69','auto']);
+    rows.push(['context87','auto'],['work','minmax(0,1fr)'],['action69','auto']);
+    if(!quick&&bottom)rows.push(['nav69','auto']);
+    const tracks=rows.map(([area,size])=>{
+      const name=sidebar?(area==='top'?'top top':'group89 '+area):area;
+      return '"'+name+'" '+size;
+    }).join(' ');
+    const template=tracks+' / '+(sidebar?'52px ':'')+'minmax(0,1fr)';
+    if(shellLayout!==template){
+      shellLayout=template;
+      shell.style.setProperty('grid-template',template,'important');
+    }
   }
   classify();
   if(w.ResizeObserver)new ResizeObserver(classify).observe(shell);else w.addEventListener('resize',classify);
+  new MutationObserver(classify).observe(shell,{attributes:true,attributeFilter:['data-dock86','data-quick87']});
   const themes=$('#uiTheme');
   const theme=control('◐','◐',()=>{
     themes.value=(document.body.dataset.theme==='light'||document.body.dataset.theme==='silver')?'dark':'light';
@@ -833,7 +1030,13 @@
   });
   nameFor(theme,'جابه‌جایی تم روشن و تیره','Toggle light and dark theme');
   theme.classList.add('vp-theme89');
-  context.append(theme);
+  const headerSettings=$('#headerOptions .header-options-panel');
+  function placeTheme(){
+    const parent=shell.clientWidth<440?headerSettings:context;
+    if(theme.parentElement!==parent)parent.append(theme);
+  }
+  new ResizeObserver(placeTheme).observe(shell);
+  placeTheme();
   const openMonitor=control('پیش‌نمایش و پخش','Preview & play',monitor.open,'studio-route-edit88');
   openMonitor.setAttribute('aria-haspopup','dialog');
   $('.studio-route-actions88')?.append(openMonitor);

@@ -4,8 +4,8 @@
     "platform": "Windows",
     "sourceCommit": "1466e81aaaf9cdd512a7eaf7329b0eeaffd121f2",
     "evidenceCommit": "e986625c9e680443fd6cb9c45f4f17e5da6610b7",
-    "manifestFiles": 7933,
-    "sourceManifestFiles": 3504,
+    "manifestFiles": 7934,
+    "sourceManifestFiles": 3505,
     "excludedMacOnlyFile": "assets/vendor/Railcut/Railcut/bin/mac/ffmpeg",
     "nativeWindowsInstallerTested": false,
     "nativeCEPTested": false,
@@ -37,9 +37,9 @@
     "stylesheets": 41,
     "layoutCases": 1728,
     "layoutFailures": 0,
-    "deliveryRevision": "91.3-full-review-motion-fix-r8",
+    "deliveryRevision": "91.3-full-review-motion-fix-r9",
     "deliveryKind": "complete-plugin",
-    "verifiedFiles": 7933,
+    "verifiedFiles": 7934,
     "sourceRuntimeHashesVerified": true,
     "nativeAdobeTested": false,
     "originalInteractiveV": true,
@@ -105,6 +105,18 @@
             420,
             752,
             1280
+        ],
+        "nativeAfterEffects2026RuntimeTested": false
+    },
+    "responsiveR9": {
+        "reference": "Varna AR Studio supplied source and running editor",
+        "reproducedPanelWidth": 616,
+        "previousWorkspaceWidth": 297,
+        "recoveredWorkspaceWidth": 616,
+        "splitters": [
+            "table-properties",
+            "table-preview",
+            "caption-list"
         ],
         "nativeAfterEffects2026RuntimeTested": false
     }
