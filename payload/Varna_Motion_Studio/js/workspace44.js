@@ -90,13 +90,23 @@ function sync(){
  controls.disabled=!enabled;controls.hidden=!enabled;note.hidden=enabled;
  const projectOff=S.projectBrain?.quickKeywordsOff88===true;
  const message=projectOff?'تأکید واژه‌ها برای این پروژه خاموش است. برای پیش‌نمایش و خروجی بعدی، همین‌جا می‌توانی روشنش کنی.':'خاموش: انتخاب‌های قبلی محفوظ‌اند. برای تغییر لایه‌های موجود، ظاهر خروجی را به‌روزرسانی کن.';
- if(note.textContent!==message)note.textContent=message;$('#keywordState44').textContent=enabled?'روشن':'خاموش';card.dataset.featureEnabled44=String(enabled);
+ if(note.textContent!==message)note.textContent=message;const keywordState=$('#keywordState44'),keywordLabel=enabled?'روشن':'خاموش';if(keywordState.textContent!==keywordLabel)keywordState.textContent=keywordLabel;card.dataset.featureEnabled44=String(enabled);
  const preflight=$('#outputAnalyze41');if(preflight){preflight.disabled=!enabled;preflight.closest('label')?.classList.toggle('feature-muted44',!enabled);preflight.title=enabled?'':'کلمات مهم از کلید اصلی خاموش شده است.';}
  if(lastEnabled!==enabled){if(!enabled)w.VarnaHighlightUI38.cancel();lastEnabled=enabled;w.VarnaStudio37.render();}
- for(const {toggle,groups,state}of dependencies){state.textContent=toggle.checked?'روشن':'خاموش';for(const group of groups){group.disabled=!toggle.checked;group.classList.toggle('feature-muted44',!toggle.checked);}}
+ for(const {toggle,groups,state}of dependencies){const current=toggle.checked?'روشن':'خاموش';if(state.textContent!==current)state.textContent=current;for(const group of groups){group.disabled=!toggle.checked;group.classList.toggle('feature-muted44',!toggle.checked);}}
  $('#uiSpacing44').value=document.body.dataset.density==='comfortable'?'comfortable':'compact';
 }
-document.addEventListener('varna:keywords88',sync);document.addEventListener('change',sync);document.addEventListener('varna:page',sync);setInterval(()=>{if(!document.hidden)sync();},500);
+let pending=false;
+function queueSync(){
+ if(pending)return;
+ pending=true;
+ Promise.resolve().then(()=>{pending=false;sync();});
+}
+document.addEventListener('varna:keywords88',queueSync);
+document.addEventListener('change',queueSync);
+document.addEventListener('varna:page',queueSync);
+document.addEventListener('varna:bg67',queueSync);
+w.addEventListener('varna:caption-render56',queueSync);
 size(saved.size,false);sync();
 w.VarnaWorkspace44={size:(v)=>size(v,true),sync,preference:()=>saved.size};
 })(window);

@@ -86,11 +86,23 @@ materialLabel(optics.lastElementChild,'ترکیب با AE Glass','Combine with A
 materialLabel(opticsSummary,'تنظیمات AE Glass','AE Glass settings');
 optics.classList.add('bg-optics81');
 const nativeDefault=bg=>['solid','liquid','textGlow'].includes(bg.style||'solid')&&!bg.cgGlass94?.enabled;
+const styleWithOptics=node('div','bg-style-with-optics');
+let opticsCard=null;
 function syncOptics(bg=current()){
  const plain=nativeDefault(bg);
  const card=plain&&styleCards.find(el=>el.dataset.bgPreset===bg.preset);
- if(card&&!card.hidden){if(card.nextElementSibling!==optics)card.after(optics);}
- else if(styleGrid.nextElementSibling!==optics)styleGrid.after(optics);
+ const next=card&&!card.hidden?card:null;
+ if(opticsCard!==next){
+  if(opticsCard)styleWithOptics.before(opticsCard);
+  if(next){
+   next.before(styleWithOptics);
+   styleWithOptics.append(next,optics);
+  }else{
+   styleWithOptics.remove();
+  }
+  opticsCard=next;
+ }
+ if(!next&&styleGrid.nextElementSibling!==optics)styleGrid.after(optics);
  optics.hidden=!plain||card?.hidden===true;
 }
 async function selectModel(){
@@ -119,7 +131,14 @@ async function selectModel(){
  finally{model.disabled=false;w.VarnaActions.refresh();}
 }
 model.addEventListener('change',selectModel);
-$('.bg-category-tabs').addEventListener('click',()=>syncOptics());
+const styleCategory=$('#bgStyleCategory');
+materialLabel(styleCategory.labels[0].querySelector('span'),'دستهٔ استایل','Style category');
+const styleCategories=[
+ ['همه','All styles'],['شیشه','Glass'],['رنگ ساده','Solid'],['تحریری','Editorial'],
+ ['پخش','Broadcast'],['مینیمال','Minimal'],['درخشان','Glow'],['ذخیره‌شده‌ها','Saved']
+];
+for(const [i,option]of [...styleCategory.options].entries())materialLabel(option,...styleCategories[i]);
+styleCategory.addEventListener('change',()=>syncOptics());
 document.addEventListener('varna:bg67',e=>syncOptics(e.detail));
 syncOptics();
 

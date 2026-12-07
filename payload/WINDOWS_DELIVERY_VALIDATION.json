@@ -37,7 +37,7 @@
     "stylesheets": 41,
     "layoutCases": 1728,
     "layoutFailures": 0,
-    "deliveryRevision": "91.3-full-review-motion-fix-r6",
+    "deliveryRevision": "91.3-full-review-motion-fix-r7",
     "deliveryKind": "complete-plugin",
     "verifiedFiles": 7932,
     "sourceRuntimeHashesVerified": true,
@@ -84,6 +84,13 @@
         "parallelTimelineCalls": 8,
         "actualTimelineReads": 1,
         "invalidMarkerHostChecks": 0,
+        "nativeAfterEffects2026RuntimeTested": false
+    },
+    "workspaceR7": {
+        "navigationBars": 1,
+        "visibleDestinations": 27,
+        "appearancePresets": 35,
+        "offscreenCaptionPickersEventDriven": true,
         "nativeAfterEffects2026RuntimeTested": false
     }
 }

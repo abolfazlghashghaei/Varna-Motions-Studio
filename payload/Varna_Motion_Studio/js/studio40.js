@@ -6,8 +6,37 @@ function tab(value){mode=value;for(const b of tabs.children){const selected=b.da
 function show(page){if(pages[page])for(const card of pages[page].querySelectorAll('article.card'))card.classList.remove('workflow-tab-hidden');if(page==='kinetic')tab(mode);}
 const open=w.VarnaUI.open,reveal=w.VarnaUI.reveal,oldTab=w.VarnaUI.tab;w.VarnaUI.open=function(page){open(page);show(page);};w.VarnaUI.tab=function(page,key){if(page==='kinetic'&&['scene','line'].includes(key)){tab(key);return;}if(page==='sfx'&&key==='music')return w.VarnaUI.open('music');oldTab(page,key);show(w.VarnaUI.current());};w.VarnaUI.reveal=function(el){const owner=el?.closest('.studio40-page');if(owner){w.VarnaUI.open(owner.id.slice(5));if(el.closest('#wordMotion39'))tab('line');else if(el.closest('#kineticStudio40'))tab('scene');for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;el.closest('article.card')?.classList.remove('workflow-tab-hidden');return;}return reveal(el);};
 for(const page of Object.keys(pages)){const bar=document.createElement('div');bar.className='context40';bar.innerHTML='<label class="control"><span>کپشن فعلی</span><select id="captionPicker40-'+page+'"></select></label><small></small><button type="button" class="btn secondary">ویرایش متن و زمان</button>';pages[page].querySelector('.page-head').after(bar);bar.querySelector('select').onchange=e=>{S.select(+e.target.value);w.VarnaActions.refresh();sync(true);};bar.querySelector('button').onclick=()=>{w.VarnaUI.open('text');w.VarnaUI.tab('text','edit');};}
-let last='';function sync(force){const g=S.current(),sig=JSON.stringify([S.selectedId,S.groups.map(x=>[x.id,S.text(x),S.groupStart(x),S.groupEnd(x),S.animFor(x).kinetic40,S.animFor(x).template38?.id])]);if(!force&&sig===last)return;last=sig;for(const page of Object.keys(pages)){const select=$('#captionPicker40-'+page);if(!select)continue;const value=String(g?.id||'');if(document.activeElement!==select){select.replaceChildren();S.groups.forEach((x,i)=>{const o=document.createElement('option');o.value=x.id;o.textContent=(i+1)+'. '+S.text(x).slice(0,65);select.append(o);});select.value=value;}select.disabled=!g;pages[page].querySelector('.context40 small').textContent=g?S.groupStart(g).toFixed(2)+'–'+S.groupEnd(g).toFixed(2)+' ثانیه · '+(S.animFor(g).kinetic40?'صحنهٔ تایپوگرافی':S.animFor(g).template38?'قالب کامل':'متن قابل ویرایش'):'ابتدا متن وارد کن یا نمونه بساز.';}w.VarnaScene40?.sync(force);}
-document.addEventListener('varna:page',e=>{show(e.detail.name);sync();});setInterval(()=>{if(!document.hidden)sync();},500);
+const last=new Map(), ownsPage=page=>Object.prototype.hasOwnProperty.call(pages,page);
+function sync(force){
+ const route=w.VarnaUI.current(),targets=force?Object.keys(pages):[route].filter(key=>ownsPage(key));
+ if(!targets.length)return;
+ const g=S.current(),anim=g?S.animFor(g):null,value=String(g?.id||'');
+ const items=S.groups.map(x=>[x.id,S.text(x).slice(0,65)]);
+ const status=g?S.groupStart(g).toFixed(2)+'–'+S.groupEnd(g).toFixed(2)+' ثانیه · '+(anim.kinetic40?'صحنهٔ تایپوگرافی':anim.template38?'قالب کامل':'متن قابل ویرایش'):'ابتدا متن وارد کن یا نمونه بساز.';
+ const signature=JSON.stringify([value,status,items]);
+ for(const page of targets){
+  const select=$('#captionPicker40-'+page);
+  if(!force&&last.get(page)===signature)continue;
+  if(document.activeElement!==select){
+   select.replaceChildren(...items.map(([id,text],index)=>new Option((index+1)+'. '+text,id)));
+   select.value=value;
+   last.set(page,signature);
+  }
+  select.disabled=!g;
+  pages[page].querySelector('.context40 small').textContent=status;
+ }
+ if(force||route==='kinetic')w.VarnaScene40?.sync(force);
+}
+let pending=0;
+function queueSync(){
+ if(pending||document.hidden||!ownsPage(w.VarnaUI.current()))return;
+ pending=requestAnimationFrame(()=>{pending=0;sync();});
+}
+for(const page of Object.keys(pages))$('#captionPicker40-'+page).addEventListener('blur',queueSync);
+document.addEventListener('varna:page',e=>{show(e.detail.name);queueSync();});
+w.addEventListener('varna:caption-render56',queueSync);
+document.addEventListener('visibilitychange',queueSync);
+
 const templateScope=document.createElement('label');templateScope.className='control';templateScope.innerHTML='<span>اعمال قالب به</span><select id="templateScope40"><option value="selected">همین کپشن</option><option value="all">همهٔ کپشن‌ها</option></select>';$('#templateRender39').closest('label').before(templateScope);
 // Explicit named color bindings; preserve every source role by default.
 const roles=document.createElement('div');roles.id='templateColorBindings40';$('#templateEmphasisColor38').closest('label').after(roles);let selected=new Set(),entryKey='';const id=p=>JSON.stringify([p.layerPath,p.effectIndex,p.path]);function palette(){const entry=w.VarnaTemplates38.selected();if(!entry)return;const key=entry.id+'|'+w.VarnaTemplates38.revision();if(entryKey!==key){entryKey=key;selected.clear();const saved=w.VarnaTemplates38.loadedSettings();if(saved?.id===entry.id&&saved.colorPolicy40==='override')for(const p of saved.emphasisTargets40||[])selected.add(id(p));}roles.replaceChildren();roles.hidden=!$('#templateEmphasisColor38').checked||$('#templateRender39').value!=='original';for(const p of w.VarnaTemplates38.parameters().filter(x=>x.kind==='color')){const label=document.createElement('label');label.className='template-role40';const check=document.createElement('input');check.type='checkbox';check.checked=selected.has(id(p));check.onchange=()=>check.checked?selected.add(id(p)):selected.delete(id(p));const dot=document.createElement('i');dot.style.background='rgb('+p.value.slice(0,3).map(v=>Math.round(v*255)).join(',')+')';const text=document.createElement('span');text.textContent=p.group+' / '+p.effectName+(p.name&&p.name!==p.effectName?' / '+p.name:'');label.append(check,dot,text);roles.append(label);}if(!roles.children.length)roles.textContent='نقش رنگ قابل اتصال پیدا نشد.';}

@@ -37263,8 +37263,8 @@
     },
     {
       "path": "css/ui/compact91.css",
-      "bytes": 16371,
-      "sha256": "e1f5150349fcb179665d39fcc0f0478dcb1ef8150ee2af8367e2d9f8064ffdf8"
+      "bytes": 18681,
+      "sha256": "fada3f73c7ad696379bd3460d237f9853edfce2ed62611ab760d8a07ea1f4ca4"
     },
     {
       "path": "css/ui/context90.css",
@@ -37353,8 +37353,8 @@
     },
     {
       "path": "css/ui/viewport89.css",
-      "bytes": 21635,
-      "sha256": "f45b3c3bc388cd77b11395249ed30a04b804dff50259902696a05d0a5a450d17"
+      "bytes": 17895,
+      "sha256": "092d66485923a71d8f0eb843c4f0880d80115d69c7ab5337c83596fbdf56e132"
     },
     {
       "path": "css/upgrades27.css",
@@ -37883,8 +37883,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 199988,
-      "sha256": "7f2a1ecfa69058dee69bdfd8fc5f62bfcf8d1a652c795204f493d3add05b710a"
+      "bytes": 199915,
+      "sha256": "b89c77e636bf2b6f4a7e69d00bee8edc866f9b7d6a038c6b410215de8d3fc7f1"
     },
     {
       "path": "integrations/INSTALL_CROSS_HOST_WINDOWS.ps1",
@@ -37958,8 +37958,8 @@
     },
     {
       "path": "js/app.js",
-      "bytes": 302470,
-      "sha256": "a5fa73f9788e8d0bba7cbc30ef6663e8fb11ee80d216a8ef6500a1ef9786da97"
+      "bytes": 302668,
+      "sha256": "28ea3b4224608baef5420e80d76feae4f8cfa54a23b4a3e3047cb3cfab028e27"
     },
     {
       "path": "js/appearance-state.js",
@@ -37988,8 +37988,8 @@
     },
     {
       "path": "js/background-workspace81.js",
-      "bytes": 20133,
-      "sha256": "d830cd79764ad778aa123407b2c4ce7394957fab57c4c669326dc6f13ceb893b"
+      "bytes": 20892,
+      "sha256": "d04bd6bd06aba7a4e351a6d7e9365513e9b8d5045a16f3891073db28f229f110"
     },
     {
       "path": "js/brand-assets27.js",
@@ -38103,8 +38103,8 @@
     },
     {
       "path": "js/flow77.js",
-      "bytes": 79927,
-      "sha256": "da2b6027de5665c8b60c107c7904536613410f40bd76bdd52b56cfca9594eac4"
+      "bytes": 78289,
+      "sha256": "32e693992cfdd2ffa7cc00883db15af36ec6ee48e4c37a2d992bc56c44c8b972"
     },
     {
       "path": "js/fonts29.js",
@@ -38158,8 +38158,8 @@
     },
     {
       "path": "js/library-destinations84.js",
-      "bytes": 8197,
-      "sha256": "5436909810d16506e4324bc425bcd5300ffa3ea77593b27acc3568ef6504ad2b"
+      "bytes": 8202,
+      "sha256": "dafcb579c745026568560d37e793c9df3ffa85bb6d470ea2f1227b8598110671"
     },
     {
       "path": "js/library-preview84-node.js",
@@ -38188,8 +38188,8 @@
     },
     {
       "path": "js/numeric37.js",
-      "bytes": 9806,
-      "sha256": "2e247adb7e3710ebdc6b178a53de1d73031920c3087fb1000c20aab514bd6109"
+      "bytes": 10182,
+      "sha256": "465c333fd2308b589498d0e492f682996eb36db2838e227242898deb5b83ab3b"
     },
     {
       "path": "js/output35.js",
@@ -38358,13 +38358,13 @@
     },
     {
       "path": "js/studio39.js",
-      "bytes": 12895,
-      "sha256": "16fba814ba3c6456e555aa2c6af088eec48796a69bc8ed2b9df1931dcacd13f1"
+      "bytes": 13570,
+      "sha256": "513769c4bbba71f2642aa51bf924b51871d15354752da3def00c980e557f5e79"
     },
     {
       "path": "js/studio40.js",
-      "bytes": 11105,
-      "sha256": "c4a15cd2db5497de84a3b847837ff95b347cfd77fb698995ca3f02410fabcf5e"
+      "bytes": 11625,
+      "sha256": "850e607192a7fb5ad65d5f13032a35f47a7c208e9c517f052f183ea36f1b6269"
     },
     {
       "path": "js/studio49.js",
@@ -38498,8 +38498,8 @@
     },
     {
       "path": "js/viewport89.js",
-      "bytes": 47823,
-      "sha256": "950204e7505afb9cdabf72356acd0fded3fe454f18b2dc051e7857ea4aaa9533"
+      "bytes": 46629,
+      "sha256": "60e8e43c41798e91e97a7cd8ed289577a38ec1d5ce44b858636e65c980557d83"
     },
     {
       "path": "js/word-motion39.js",
@@ -38508,8 +38508,8 @@
     },
     {
       "path": "js/workbench66.js",
-      "bytes": 9261,
-      "sha256": "1ed276fd6b900bdb138ff83bd33cdd4f4784b5327791c2e56e79109fd12da95b"
+      "bytes": 8928,
+      "sha256": "5f80b51ad9250f58d91a3e6de5d79a7b1aaa6f66ca18c5558fedaf25752244ce"
     },
     {
       "path": "js/workflow24.js",
@@ -38523,8 +38523,8 @@
     },
     {
       "path": "js/workspace44.js",
-      "bytes": 12828,
-      "sha256": "9bd230e49172413b89d2b13beae624a26035738e3c25446fdd5bb6951c781815"
+      "bytes": 13187,
+      "sha256": "471636d8160625143b3e13e6e91d47b5a9ad9bc7d6465ac98b26d7a7fa125d1b"
     },
     {
       "path": "js/workspace67.js",

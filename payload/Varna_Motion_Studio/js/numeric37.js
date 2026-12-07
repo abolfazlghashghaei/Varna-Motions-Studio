@@ -10,7 +10,7 @@ function snap(el,n){if(el.step==='any')return value(el,n);const unit=step(el),ba
 function blocked(el){return el.disabled||el.readOnly||el.matches(':disabled');}
 function emit(el,type){el.dispatchEvent(new Event(type,{bubbles:true}));}
 function rangeBounds(el){const n=Number(el.value)||0;let lo=el.min===''?Math.min(0,n<0?n*2:0):Number(el.min),hi=el.max===''?Math.max(100,Math.abs(n)*2,lo+100):Number(el.max);if(!(hi>lo))hi=lo+step(el);return [lo,hi];}
-function sync(el){const f=fields.get(el);if(!f)return;const disabled=blocked(el);f.handle.disabled=disabled;if(f.number!==el){f.number.disabled=disabled;f.number.readOnly=!!el.readOnly;f.number.min=el.min;f.number.max=el.max;f.number.step=el.step||'1';if(document.activeElement!==f.number)f.number.value=el.value;}
+function sync(el){const f=fields.get(el);if(!f)return;f.sourceValue=el.value;const disabled=blocked(el);f.handle.disabled=disabled;if(f.number!==el){f.number.disabled=disabled;f.number.readOnly=!!el.readOnly;f.number.min=el.min;f.number.max=el.max;f.number.step=el.step||'1';if(document.activeElement!==f.number)f.number.value=el.value;}
  if(f.slider!==el){f.slider.disabled=disabled;if(!active||active.el!==el){const b=rangeBounds(el);f.slider.min=b[0];f.slider.max=b[1];f.slider.step=el.step==='any'?'any':String(step(el));}f.slider.value=el.value===''?f.slider.min:el.value;}
  f.box.classList.toggle('numeric37-disabled',disabled);f.box.classList.toggle('numeric37-empty',el.value==='');
  const lo=Number(f.slider.min),hi=Number(f.slider.max),percent=hi>lo?Math.max(0,Math.min(100,(Number(f.slider.value)-lo)/(hi-lo)*100)):0;f.slider.style.setProperty('--numeric-progress',percent+'%');
@@ -47,12 +47,21 @@ function enhance(el){if(fields.has(el)){sources.add(el);sync(el);return;}if(el.d
  if(number!==el){number.addEventListener('input',()=>{if(number.value!==''&&Number.isFinite(+number.value)&&!blocked(el)){f.cancelledSlider=false;set(el,+number.value);}});number.addEventListener('change',()=>{if(blocked(el))return;if(number.value!==''&&Number.isFinite(+number.value))set(el,+number.value);number.value=el.value;emit(el,'change');});}
  el.addEventListener('input',()=>sync(el));el.addEventListener('change',()=>{if(el.value!==''&&Number.isFinite(+el.value))el.value=snap(el,+el.value);sync(el);},true);
  el.addEventListener('focus',()=>sync(el));
+ if(number!==el)number.addEventListener('blur',()=>sync(el));
 }
 function scan(root){if(root.matches?.('input[type=number],input[type=range]'))enhance(root);root.querySelectorAll('input[type=number],input[type=range]').forEach(enhance);}
-function refresh(){for(const el of sources){if(!el.isConnected){sources.delete(el);continue;}if(el.offsetParent!==null)sync(el);}}
+function refresh(){
+ if(document.hidden)return;
+ for(const el of sources){
+  if(!el.isConnected){sources.delete(el);continue;}
+  // Existing editors can assign .value silently. Only changed sources need a
+  // visibility check, which can otherwise force layout while the panel is idle.
+  if(el.value!==fields.get(el).sourceValue&&el.offsetParent!==null)sync(el);
+ }
+}
 // Capture Escape before workspace navigation so cancellation stays in the current page.
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active){e.preventDefault();e.stopImmediatePropagation();finish(false);}},true);w.addEventListener('blur',()=>finish(true));
 scan(document);new MutationObserver(records=>{for(const r of records){if(r.type==='attributes'){if(fields.has(r.target))sync(r.target);else r.target.querySelectorAll('input[data-numeric37]').forEach(sync);continue;}for(const node of r.addedNodes)if(node.nodeType===1)scan(node);}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','readonly','min','max','step','value']});
 // Existing controllers restore .value directly without events; mirror visible controls only.
-w.setInterval(refresh,250);document.addEventListener('varna:page',refresh);w.VarnaNumeric37={scan,step,value,refresh};
+w.setInterval(refresh,250);document.addEventListener('varna:page',refresh);document.addEventListener('visibilitychange',refresh);w.VarnaNumeric37={scan,step,value,refresh};
 })(window);
