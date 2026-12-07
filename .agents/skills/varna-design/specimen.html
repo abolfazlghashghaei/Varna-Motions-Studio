@@ -47,8 +47,7 @@ header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space
 h1, h2, p { margin:0 }
 h1 { font-size:clamp(24px, 4vw, 32px); line-height:1.25 }
 h2 { font-size:18px }
-.toolbar, .materials { display:flex; flex-wrap:wrap; gap:8px }
-.materials > button { flex:1 1 124px }
+.toolbar { display:flex; flex-wrap:wrap; gap:8px }
 .panel { display:grid; gap:16px; padding:16px; background:var(--surface); border:1px solid var(--border); border-radius:12px }
 .editor { display:grid; gap:16px; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) }
 .preview { display:grid; place-items:center; min-block-size:220px; padding:16px; border-radius:8px; background:var(--field); border:1px solid var(--border) }
@@ -89,16 +88,13 @@ output { min-block-size:1.6em }
 <main>
 <section class="panel" aria-labelledby="sample-title">
 <h2 id="sample-title" data-copy="title">کنترل‌های متریال</h2>
-<div class="materials" role="group" aria-labelledby="sample-title">
-<button type="button" data-material="default" aria-pressed="true">Default Background</button>
-<button type="button" data-material="glass" aria-pressed="false">Glass</button>
-<button type="button" data-material="shape" aria-pressed="false">Glass Shape</button>
-<button type="button" data-material="glow" aria-pressed="false">Glass Glow</button>
-</div>
+<label class="field"><span data-copy="model">مدل بک‌گراند</span>
+<select id="model"><option value="default">Default Background</option><option value="glass">Glass</option><option value="shape">Glass Shape</option><option value="glow">Glass Glow</option></select>
+</label>
 <div class="editor">
 <div class="preview"><div class="swatch" id="preview" data-material="default">Default Background</div></div>
 <div class="fields">
-<label class="switch-label" id="overlay-row"><input id="overlay" type="checkbox" /><span data-copy="overlay">ترکیب با Glassary</span></label>
+<label class="switch-label" id="overlay-row"><input id="overlay" type="checkbox" /><span data-copy="overlay">ترکیب با AE Glass</span></label>
 <details>
 <summary data-copy="advanced">تنظیمات پیشرفته</summary>
 <label class="field"><span data-copy="radius">شعاع کادر · px</span><input id="radius" type="number" required dir="ltr" min="0" max="40" value="12" step="1" /></label>
@@ -115,44 +111,40 @@ output { min-block-size:1.6em }
 <script>
 const root=document.documentElement;
 const copy={
- fa:{title:'کنترل‌های متریال',overlay:'ترکیب با Glassary',advanced:'تنظیمات پیشرفته',radius:'شعاع کادر · px',apply:'اعمال پیش‌نمایش',undo:'بازگشت',applied:'پیش‌نمایش به‌روز شد.',restored:'تنظیم قبلی برگشت.',light:'پوستهٔ روشن',dark:'پوستهٔ تیره'},
- en:{title:'Material controls',overlay:'Combine with Glassary',advanced:'Advanced settings',radius:'Corner radius · px',apply:'Apply preview',undo:'Undo',applied:'Preview updated.',restored:'Previous settings restored.',light:'Light theme',dark:'Dark theme'}
+ fa:{title:'کنترل‌های متریال',model:'مدل بک‌گراند',overlay:'ترکیب با AE Glass',advanced:'تنظیمات پیشرفته',radius:'شعاع کادر · px',apply:'اعمال پیش‌نمایش',undo:'بازگشت',applied:'پیش‌نمایش به‌روز شد.',restored:'تنظیم قبلی برگشت.',light:'پوستهٔ روشن',dark:'پوستهٔ تیره'},
+ en:{title:'Material controls',model:'Background model',overlay:'Combine with AE Glass',advanced:'Advanced settings',radius:'Corner radius · px',apply:'Apply preview',undo:'Undo',applied:'Preview updated.',restored:'Previous settings restored.',light:'Light theme',dark:'Dark theme'}
 };
 const theme=document.getElementById('theme'),language=document.getElementById('language'),overlay=document.getElementById('overlay'),overlayRow=document.getElementById('overlay-row');
 const radius=document.getElementById('radius'),preview=document.getElementById('preview'),undo=document.getElementById('undo'),status=document.getElementById('status');
-const buttons=[...document.querySelectorAll('button[data-material]')];
-let chosen=buttons[0],applied={button:chosen,overlay:false,radius:12},previous=null;
+const model=document.getElementById('model');
+let applied={material:model.value,overlay:false,radius:12},previous=null;
 function translate(){
  const words=copy[root.lang];
  for(const item of document.querySelectorAll('[data-copy]'))item.textContent=words[item.dataset.copy]||'';
  theme.textContent=root.dataset.theme==='dark'?words.light:words.dark;
  language.textContent=root.lang==='fa'?'English':'فارسی';
 }
-function choose(button){
- chosen=button;
- for(const entry of buttons)entry.setAttribute('aria-pressed',String(entry===chosen));
- overlayRow.hidden=chosen.dataset.material==='shape';
-}
+function syncOverlay(){overlayRow.hidden=model.value!=='default';}
 function show(){
- preview.dataset.material=applied.button.dataset.material;
+ preview.dataset.material=applied.material;
  preview.toggleAttribute('data-overlay',applied.overlay);
  preview.style.borderRadius=applied.radius+'px';
- preview.textContent=applied.button.textContent;
+ preview.textContent=model.querySelector('option[value="'+applied.material+'"]').textContent;
  undo.disabled=previous===null;
 }
-for(const button of buttons)button.addEventListener('click',()=>choose(button));
+model.addEventListener('change',syncOverlay);
 theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';translate();});
 language.addEventListener('click',()=>{root.lang=root.lang==='fa'?'en':'fa';root.dir=root.lang==='fa'?'rtl':'ltr';status.textContent='';translate();});
 document.getElementById('apply').addEventListener('click',()=>{
  if(!radius.reportValidity())return;
  previous=applied;
- applied={button:chosen,overlay:!overlayRow.hidden&&overlay.checked,radius:radius.valueAsNumber};
+ applied={material:model.value,overlay:!overlayRow.hidden&&overlay.checked,radius:radius.valueAsNumber};
  show();status.textContent=copy[root.lang].applied;
 });
 undo.addEventListener('click',()=>{
  if(!previous)return;
  applied=previous;previous=null;
- choose(applied.button);overlay.checked=applied.overlay;radius.value=applied.radius;
+ model.value=applied.material;syncOverlay();overlay.checked=applied.overlay;radius.value=applied.radius;
  document.getElementById('apply').focus();
  show();status.textContent=copy[root.lang].restored;
 });

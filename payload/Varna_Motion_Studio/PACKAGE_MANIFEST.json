@@ -37263,8 +37263,8 @@
     },
     {
       "path": "css/ui/compact91.css",
-      "bytes": 17596,
-      "sha256": "05276289e17de7a7c01eeb372b9371b2957fbc203d03181e26a3b4034dc6d68a"
+      "bytes": 16371,
+      "sha256": "e1f5150349fcb179665d39fcc0f0478dcb1ef8150ee2af8367e2d9f8064ffdf8"
     },
     {
       "path": "css/ui/context90.css",
@@ -37793,8 +37793,8 @@
     },
     {
       "path": "host/ghaf_host.jsx",
-      "bytes": 454206,
-      "sha256": "7ae30910007027b7ab9141298f13d1bc4f8a06f9ab6e7ec42b9f464c10a43b78"
+      "bytes": 453776,
+      "sha256": "d9f9440832df52c5efdf5c779e037da619fe8cc5d8f611c806334825644df516"
     },
     {
       "path": "host/graphics52.jsx",
@@ -37838,8 +37838,8 @@
     },
     {
       "path": "host/reflow67.jsx",
-      "bytes": 8361,
-      "sha256": "e2360c8bbe751cd5d96fccb00b0d579503e41e3185d8643fd069327d9f7d58af"
+      "bytes": 8339,
+      "sha256": "418dd0240e219bb4db5120120d4d37ddf3283a0808243eb54adaf782815320f0"
     },
     {
       "path": "host/social26.jsx",
@@ -37883,8 +37883,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 200034,
-      "sha256": "d3b2ad9747ba7e9a98a29e2049021584a64fdbc1b15991392a5964bb5bf1a0e7"
+      "bytes": 199988,
+      "sha256": "7f2a1ecfa69058dee69bdfd8fc5f62bfcf8d1a652c795204f493d3add05b710a"
     },
     {
       "path": "integrations/INSTALL_CROSS_HOST_WINDOWS.ps1",
@@ -37958,13 +37958,13 @@
     },
     {
       "path": "js/app.js",
-      "bytes": 300333,
-      "sha256": "cad3a16619a93f8d37f45d68d8396d579b718e764b20786402994bb47881c0f2"
+      "bytes": 300515,
+      "sha256": "7a864bfcb3cb326fc5ef6b352704963fb9bdd27d258f017357a3ec8001f9ad21"
     },
     {
       "path": "js/appearance-state.js",
-      "bytes": 8585,
-      "sha256": "0e683b9bd10f2af3fbdcd91b959f0728c0c4d7bc774ce735f34f47fb8f2376f8"
+      "bytes": 7854,
+      "sha256": "4eb61429b8816c93f8139aadbdc83bb0248f0ba2fa24862da0f0dcb12b8b5cdc"
     },
     {
       "path": "js/appearance25.js",
@@ -37988,8 +37988,8 @@
     },
     {
       "path": "js/background-workspace81.js",
-      "bytes": 24215,
-      "sha256": "ec95239ce5d86457823f5212b9e9c4e4e80ccd11267738f3f1d44c1b100978af"
+      "bytes": 20133,
+      "sha256": "d830cd79764ad778aa123407b2c4ce7394957fab57c4c669326dc6f13ceb893b"
     },
     {
       "path": "js/brand-assets27.js",
@@ -38009,7 +38009,7 @@
     {
       "path": "js/cep-bridge.js",
       "bytes": 9929,
-      "sha256": "773bc2c772d5333606e94548a2129ac623e8834e28eaf93a347a0c95ffbef8b1"
+      "sha256": "95cc5cf1b90d3525037d570f4b8aa05264a92a09ab8b98efef4072e2947a85e0"
     },
     {
       "path": "js/cep70.js",
@@ -38228,8 +38228,8 @@
     },
     {
       "path": "js/production47.js",
-      "bytes": 21151,
-      "sha256": "c13b4aab8337dda72631445a424e1add6bcfc79aca43db3fc3efc28f359f01ac"
+      "bytes": 21180,
+      "sha256": "95c999d3ea2bfdeb2b6b4780e8aa49f44a66e5b4d08adde6e321c021579a6c38"
     },
     {
       "path": "js/production50.js",
@@ -38493,8 +38493,8 @@
     },
     {
       "path": "js/vendor-tools.js",
-      "bytes": 20121,
-      "sha256": "31c23f9904a0751c59467f17bee2c6116923102b3042ecbd61854d7147e07240"
+      "bytes": 20175,
+      "sha256": "53479ddafb4ef98cc8910f2216d277ab0f3cb599931596bcd7c3655a1748705f"
     },
     {
       "path": "js/viewport89.js",
@@ -38684,7 +38684,7 @@
     {
       "path": "tests/liquid48_host.cjs",
       "bytes": 4381,
-      "sha256": "abea1fdda1fbe1fb7b93be0a0ca4845c5ea4da72d1044dc042890915c932face"
+      "sha256": "92c2ae1e02b4bc4e16508e97ec948dff985e2969fd1da76eaba6ade0b32a2ad4"
     },
     {
       "path": "tests/local_ai.cjs",
@@ -38899,7 +38899,7 @@
     {
       "path": "tests/rc24_host.cjs",
       "bytes": 8496,
-      "sha256": "0fb6944c1e9651667b6d3bd53fc2500869fac9ee9bf084e320c0b5672ed5289b"
+      "sha256": "737ac0996d99e73621c9e46586f52a4de05edc2d105a47800707990c5d34b4b7"
     },
     {
       "path": "tests/rc24_ui.cjs",
@@ -39124,7 +39124,7 @@
     {
       "path": "tests/rc45_host.cjs",
       "bytes": 5231,
-      "sha256": "937c9fd37012dd09dd858fe9a3018d9ca714cfbb8a2c4857f55263a581865bd0"
+      "sha256": "42fae2e94d26a32662c8710858898002813f7dcd63c48a6f4ccfc9388cefa8fd"
     },
     {
       "path": "tests/rc46_host.cjs",
@@ -39208,8 +39208,8 @@
     },
     {
       "path": "tests/reflow67_host.cjs",
-      "bytes": 8138,
-      "sha256": "43ff9eeb087520fa5f9b1c57e403daab9663d3d1aaf965037106a501db947d73"
+      "bytes": 7838,
+      "sha256": "8b3331e31707616dc4996e6e5a6b6442b6ff0da513ae81a88c1205382a89df7d"
     },
     {
       "path": "tests/regression_43.cjs",
@@ -39254,7 +39254,7 @@
     {
       "path": "tests/studio51_host.cjs",
       "bytes": 3523,
-      "sha256": "223ba9a18044630f0ffb1de6bbf790695ad89350a7db39e8f090f9a1ad8feb33"
+      "sha256": "04334e28e7481c32be196abbd5434cfdeef3d682379cb335c72c7d3afc15ab37"
     },
     {
       "path": "tests/studio51_server.cjs",
@@ -39558,8 +39558,8 @@
     },
     {
       "path": "tests/workbench66_browser.cjs",
-      "bytes": 7259,
-      "sha256": "745e9339047c514dbcb59cab7b4f75d3e208a3ed81a35ba2b0838edee518aaae"
+      "bytes": 7270,
+      "sha256": "0c62aff697c8faa5ac21e946ab2c34618fadf83a2c3dc8f5a1ad652b3efbddb5"
     },
     {
       "path": "tests/workspace67_browser.cjs",

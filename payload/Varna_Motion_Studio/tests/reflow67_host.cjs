@@ -10,39 +10,36 @@ const before=c._layers.slice();r=call('buildOutput',{compId:c.id,groups:[{...gro
 r=call('updateLivePreview',{compId:c.id,groups,focusViewer:false});assert(r.ok,r.error);const live=c._layers.filter(l=>String(l.comment).includes('VARNA_LIVE_OWNER')),liveCarrier=live.find(l=>l.name.startsWith('__VARNA_BG_ANCHOR__'));assert(liveCarrier&&!liveCarrier.enabled);const roots=live.filter(l=>l.name.startsWith('__VARNA_LIVE_CAP_'));r=call('updateLivePreview',{compId:c.id,groups,focusViewer:false});assert(r.ok,r.error);assert(roots.every(l=>c._layers.includes(l)),'unchanged caption roots remain reusable');assert(!c._layers.includes(liveCarrier),'shared geometry is refreshed without stacking old planes');r=call('removeLivePreview',{compId:c.id});assert(r.ok,r.error);assert(!c._layers.some(l=>String(l.comment).includes('VARNA_LIVE_OWNER')));
 const stage=call('beginOutputSession',{compId:c.id,expected:2,clearOld:true,reflowGroups67:groups});assert(stage.ok,stage.error);const staged=H._outputSession.created.slice();assert(staged.length);r=call('abortOutputSession',{token:stage.data.token});assert(r.ok,r.error);assert(staged.every(l=>!c._layers.includes(l)));assert(before.every(l=>c._layers.includes(l)),'aborting staged geometry keeps previous output');
 const refreshed=groups.map(g=>({...g,style:{...g.style,size:50}}));r=call('refreshCaptionStyles',{groups:[refreshed[0]],allGroups67:refreshed});assert(r.ok,r.error);assert.equal(layers().length,2);assert.notEqual(carrier(),ref);const off=groups.map(g=>({...g,bg:{...g.bg,reflow67:{enabled:false}}}));r=call('refreshCaptionStyles',{groups:off,allGroups67:off});assert(r.ok,r.error);assert.equal(layers().length,0,'switching off restores per-caption backgrounds');
-// Use the real native placement and ownership code with modeled vendor effects.
-const beforeMaterials=H._layerSet(c);
-const convertGlassary=H._convertGlassaryShape,applyAEGlass=H._applyAEGlass,aeGlassInfo=H._aeGlassInfo;
-H._convertGlassaryShape=shape=>shape.property('ADBE Effect Parade').addProperty('Glassary');
+// Production shape placement with modeled vendor effects.
+const beforeMaterials=H._layerSet(c),nativeGlass=H._applyAEGlass,detector=H._aeGlassInfo;
+function hasNamedEffect(layer,name){
+ const effects=layer.property('ADBE Effect Parade');
+ return Array.from({length:effects.numProperties},(_,i)=>effects.property(i+1)).some(effect=>effect.name===name);
+}
 H._applyAEGlass=shape=>shape.property('ADBE Effect Parade').addProperty('AE Glass');
 H._aeGlassInfo=()=>({available:true,matchName:'AE Glass'});
-const effects=[{effect:'glassary',parameters:[]}],cosmic=[{effect:'cosmic',parameters:[]}];
 try{
- for(const [style,items,shared] of [
-  ['solid',effects,false],['liquid',effects,false],['aeGlass',effects,false],
-  ['textGlow',effects,false],['textGlow',effects,true],['aeGlass',cosmic,false],
-  ['aeGlass',[...cosmic,...effects],false]
- ]){
-  const cue={...groups[0],bg:{...bg,style,opacity:27,glassBlur:5,lensing:0,edgeWave:0,vendorMode:'combined',vendorEffects:items,reflow67:{...bg.reflow67,enabled:shared}}};
-  const existing=H._layerSet(c);
-  const output=call('buildOutput',{compId:c.id,groups:[cue],mode:'separateFirst',strict:true});
+ for(const [style,shared] of [['solid',false],['liquid',false],['textGlow',false],['textGlow',true]]){
+  const cue={...groups[0],bg:{...bg,style,aeOptics:true,opacity:27,glassBlur:5,lensing:0,edgeWave:0,reflow67:{...bg.reflow67,enabled:shared}}};
+  const existing=H._layerSet(c),output=call('buildOutput',{compId:c.id,groups:[cue],mode:'separateFirst',strict:true});
   assert(output.ok,output.error);
   const added=H._newLayers(c,existing);
-  const surface=added.find(l=>/^__GHAF_NATIVE_BG__(?:GHAF_CAP_|__VARNA_BG_ANCHOR__)/.test(l.name));
-  assert(surface,'the material has one main surface');
+  assert.equal(added.filter(l=>hasNamedEffect(l,'AE Glass')).length,1);
+  assert.equal(added.filter(l=>l.name.includes('VENDOR_OPTICS_')).length,0);
   if(style==='textGlow'){
-   const fill=surface.property('ADBE Root Vectors Group').property(1).property('ADBE Vectors Group').property(2);
-   assert.equal(fill.property('ADBE Vector Fill Opacity').value,0,'the halo adds no fill beneath Glassary');
    const text=added.find(l=>/^VARNA_CAPTION_ID/.test(l.comment));
-   assert(text.property('ADBE Effect Parade').property('VARNA Background Text Glow'),'the text halo remains visible');
+   assert(hasNamedEffect(text,'VARNA Background Text Glow'),'the text halo remains visible');
   }
-  assert.equal(added.filter(l=>l.name.includes('VENDOR_OPTICS_')).length,items.filter(x=>x.effect==='glassary').length);
-  assert.equal(added.filter(l=>l.name.includes('COSMIC_COLOR_')).length,items.filter(x=>x.effect==='cosmic').length);
   H._deleteLayers(added);
  }
+ const cue={...groups[0],bg:{...bg,style:'aeGlass',vendorMode:'combined',vendorEffects:[{effect:'cosmic',parameters:[]}],reflow67:{enabled:false}}};
+ const output=call('buildOutput',{compId:c.id,groups:[cue],mode:'separateFirst',strict:true});
+ assert(output.ok,output.error);
+ const added=H._newLayers(c,beforeMaterials);
+ assert.equal(added.filter(l=>hasNamedEffect(l,'AE Glass')).length,1);
+ assert.equal(added.filter(l=>l.name.includes('COSMIC_COLOR_')).length,1);
 }finally{
- H._deleteLayers(H._newLayers(c,beforeMaterials));
- H._convertGlassaryShape=convertGlassary;H._applyAEGlass=applyAEGlass;H._aeGlassInfo=aeGlassInfo;
+ H._deleteLayers(H._newLayers(c,beforeMaterials));H._applyAEGlass=nativeGlass;H._aeGlassInfo=detector;
 }
 const run=C.runs([{order:0,id:1,start:0,end:1,signature:'x',bounds:[600,100,500,300],config:bg.reflow67},{order:1,id:2,start:1,end:2,signature:'x',bounds:[300,100,500,300],config:bg.reflow67}])[0];assert.equal(C.at(run,2)[0],300);assert(C.at(run,1.12)[0]<600);for(let t=0;t<2;t+=.01){const exact=C.at(run,t),expression=JSON.parse(JSON.stringify(vm.runInNewContext(C.expression(run,JSON.stringify),{time:t})));assert.deepEqual(expression,exact);}
 (async()=>{const commands=[];await O.build({call:async(method,p)=>{commands.push({method,p});return method==='beginOutputSession'?{token:'test'}:method==='buildOutput'?{created:1}:{created:2};},yield:async()=>{}},{id:c.id},groups,'separateFirst',false,true);assert.equal(commands[0].p.reflowGroups67.length,2);console.log('PASS67 reflow: native text measurement, one changing surface, fixed corner radius, shared expression math, staging/abort preservation, preview reuse/cleanup, selected refresh with complete graph and switch-off restoration (modeled AE).');})().catch(e=>{console.error(e);process.exitCode=1;});

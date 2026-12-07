@@ -37,7 +37,7 @@
     "stylesheets": 41,
     "layoutCases": 1728,
     "layoutFailures": 0,
-    "deliveryRevision": "91.3-full-review-motion-fix-r4",
+    "deliveryRevision": "91.3-full-review-motion-fix-r5",
     "deliveryKind": "complete-plugin",
     "verifiedFiles": 7932,
     "sourceRuntimeHashesVerified": true,
@@ -72,15 +72,11 @@
         "catalogPresetsChecked": 144,
         "nativeAfterEffects2026RuntimeTested": false
     },
-    "materialAndDesignR4": {
+    "materialAndDesignR5": {
         "appearancePresets": 35,
         "styleFamilies": 4,
-        "routeLayoutCases": 324,
-        "routeLayoutFailures": 0,
-        "routes": 27,
-        "withoutEngineRoutes": 26,
-        "smokeGlassaryActionsBefore": 5,
-        "smokeGlassaryActionsAfter": 2,
+        "modelPickers": 1,
+        "appearanceBlend": "AE Glass",
         "nativeAfterEffects2026RuntimeTested": false
     }
 }

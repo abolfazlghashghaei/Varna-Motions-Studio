@@ -74,118 +74,56 @@ page.append(common,tabs,look,motion);page.dataset.bgWorkspace81='true';
 // reserve rows after the real timing controls move to the Animation workspace.
 for(const n of look.querySelectorAll('.form-grid'))if(!n.children.length)n.hidden=true;
 function current(){return $('#bgScope').value==='selected'&&S.current()?S.bgFor(S.current()):S.settings.bg;}
-const styles=$('.bg-style-browser'),styleGrid=$('#bgStyleGallery'),styleCards=[...styleGrid.querySelectorAll('[data-bg-preset]')];
-const materials=node('div','bg-materials81'),editor=node('section','bg-material-editor81'),status=node('output');
-status.id='materialStatus66';status.setAttribute('role','status');
-const library=$('.bg-category-tabs'),savedStyles=$('#savedBgStyles'),styleActions=$('#btnSaveBgStyle').closest('.action-inline');
-const cosmetics=$('#aeGlassControls'),extraOptics=$('#bgAEOptics').closest('label');
-materialLabel(cosmetics.querySelector('summary'),'تنظیمات AE Glass','AE Glass settings');
-const glassaryInput=node('input');glassaryInput.type='checkbox';glassaryInput.id='bgGlassaryOverlay81';
-const glassaryToggle=node('label','switch-row');
-glassaryToggle.append(glassaryInput,node('span','switch'),materialLabel(node('span'),'ترکیب با Glassary','Combine with Glassary'));
-const cosmicOpacity=node('input');cosmicOpacity.type='range';cosmicOpacity.min='0';cosmicOpacity.max='100';
-const opacityLabel=node('label','control');
-opacityLabel.append(materialLabel(node('span'),'شدت Cosmic · ٪','Cosmic intensity · %'),cosmicOpacity);
-const effectControls=node('div','bg-material-fields81');
-const blendStyle=node('select'),blendLabel=node('label','control');
-const blendBlank=label(node('option'),'انتخاب استایل','Choose a style');
-blendBlank.value='';blendStyle.append(blendBlank);
-for(const card of styleCards){
- const o=node('option');o.value=card.dataset.bgPreset;o.textContent=card.querySelector('b').textContent;blendStyle.append(o);
+const model=$('#bgModelHead'),modelLabel=model.closest('label');
+const optics=$('#bgAEOptics').closest('label'),opticsSummary=$('#aeGlassControls summary');
+const styleGrid=$('#bgStyleGallery'),styleCards=[...styleGrid.querySelectorAll('[data-bg-preset]')];
+const modelStatus=node('output');modelStatus.id='bgModelStatus';modelStatus.setAttribute('role','status');
+common.prepend(modelLabel);
+common.append(modelStatus);
+const names=[['بک‌گراند دیفالت','Default Background'],['گلس','Glass'],['گلس شیپ','Glass Shape'],['گلس گلو','Glass Glow']];
+for(const [i,option] of [...model.options].entries())materialLabel(option,...names[i]);
+materialLabel(optics.lastElementChild,'ترکیب با AE Glass','Combine with AE Glass');
+materialLabel(opticsSummary,'تنظیمات AE Glass','AE Glass settings');
+optics.classList.add('bg-optics81');
+const nativeDefault=bg=>['solid','liquid','textGlow'].includes(bg.style||'solid')&&!bg.cgGlass94?.enabled;
+function syncOptics(bg=current()){
+ const plain=nativeDefault(bg);
+ const card=plain&&styleCards.find(el=>el.dataset.bgPreset===bg.preset);
+ if(card&&!card.hidden){if(card.nextElementSibling!==optics)card.after(optics);}
+ else if(styleGrid.nextElementSibling!==optics)styleGrid.after(optics);
+ optics.hidden=!plain||card?.hidden===true;
 }
-blendLabel.append(materialLabel(node('span'),'استایل پایه برای ترکیب با Glassary','Base style for the Glassary blend'),blendStyle);
-effectControls.append(glassaryToggle,opacityLabel,blendLabel);
-const editorTitle=node('strong','bg-material-title81');editor.append(editorTitle,effectControls,cosmetics);
-styles.prepend(materials,status);
-const choices=[['default','بک‌گراند دیفالت','Default Background','materialDefault81'],
- ['glass','گلس','Glass','materialGlass66'],['shape','گلس شیپ','Glass Shape','materialShape81'],
- ['glow','گلس گلو','Glass Glow','materialCombined66']];
-const buttons=new Map();
-let visibleMaterial=null,busy=false;
-for(const [kind,fa,english,id] of choices){
- const b=button(fa,english,()=>chooseMaterial(kind),'btn secondary');b.id=id;buttons.set(kind,b);materials.append(b);
-}
-materials.setAttribute('role','group');materials.setAttribute('aria-label','Background materials');
-const kindOf=bg=>bg.style==='glassary'&&bg.vendorMode!=='combined'?'shape':bg.style==='aeGlass'?(bg.vendorMode==='combined'&&bg.vendorEffects?.some(item=>item.effect==='cosmic')?'glow':'glass'):'default';
-function renderMaterial(bg=current()){
- const applied=kindOf(bg),shown=visibleMaterial||applied,showLibrary=shown==='default';
- for(const [kind,b] of buttons)b.setAttribute('aria-pressed',String(kind===shown));
- for(const part of [library,styleGrid,styleActions])part.hidden=!showLibrary;
- // The category picker continues to own the Saved filter when the default library is open.
- if(!showLibrary)savedStyles.hidden=true;
- else savedStyles.hidden=!['all','saved'].includes(library.querySelector('.active')?.dataset.bgCat||'all');
- const card=showLibrary&&applied==='default'?styleCards.find(el=>el.dataset.bgPreset===bg.preset):null;
- if(card&&!card.hidden){if(card.nextElementSibling!==editor)card.after(editor);}
- else if(styleGrid.nextElementSibling!==editor)styleGrid.after(editor);
- editor.hidden=shown!==applied||card?.hidden===true;
- editorTitle.hidden=!card&&showLibrary;
- editorTitle.textContent=card?card.querySelector('b').textContent:(showLibrary?(en()?'Current background':'پس‌زمینهٔ فعلی'):buttons.get(shown).textContent);
- glassaryToggle.hidden=applied==='shape';
- glassaryInput.checked=applied!=='shape'&&bg.vendorMode==='combined'&&!!bg.vendorEffects?.some(item=>item.effect==='glassary');
- opacityLabel.hidden=applied!=='glow';
- blendLabel.hidden=applied!=='shape';
- cosmicOpacity.value=bg.vendorBlendOpacity??70;
- const optics=applied==='glass'||applied==='glow';
- if(cosmetics.dataset.materialOpen81!==String(optics)){cosmetics.dataset.materialOpen81=String(optics);cosmetics.open=optics;}
- extraOptics.hidden=optics;
-
-}
-async function inspectMaterial(kind){
- const bridge=w.GHAFBridge;
- if(kind==='glass'||kind==='glow'){
-  if(bridge.available&&(await bridge.call('glassEffectStatus',{})).available===false)
-   throw Error(en()?'AE Glass is unavailable in After Effects.':'افکت AE Glass در افتر شناسایی نشد.');
+async function selectModel(){
+ const kind=model.value,scope=scopeControl.value,selected=S.current()?.id,bridge=w.GHAFBridge;
+ modelStatus.textContent='';
+ if(kind==='liquid'){
+  w.VarnaActions.applyBgPreset('apple-liquid');w.VarnaActions.refresh();
+  w.VarnaReflowUI67?.queueOutput(scope);
+  return;
  }
- if(kind==='shape'||kind==='glow'){
-  try{await bridge.call('vendorEffectSchema',{effect:kind==='shape'?'glassary':'cosmic',target:'background',preferSelection:false});}
-  catch(e){if(!/\bNO_COMP\b/.test(e.message))throw e;}
- }
-}
-async function changeMaterial(update,inspect){
- if(busy)return;
- const target=$('#bgScope').value,selected=S.current()?.id;
- busy=true;status.textContent=inspect?(en()?'Checking effect…':'در حال بررسی افکت…'):'';
- for(const b of buttons.values())b.disabled=true;
- glassaryInput.disabled=true;
+ model.disabled=true;
  try{
-  if(inspect)await inspect();
-  status.textContent='';
-  if($('#bgScope').value!==target||(target==='selected'&&S.current()?.id!==selected))return;
-  update(target);
-  w.VarnaActions.refresh();
-  w.VarnaReflowUI67?.queueOutput(target);
- }catch(e){status.textContent=e.message;renderMaterial();}
- finally{
-  busy=false;
-  for(const b of buttons.values())b.disabled=false;
-  glassaryInput.disabled=false;
- }
+  if(kind==='aeGlass'||kind==='glassGlow'){
+   if(bridge.available&&(await bridge.call('glassEffectStatus',{})).available===false)
+    throw Error(en()?'AE Glass is unavailable in After Effects.':'افکت AE Glass در افتر شناسایی نشد.');
+  }
+  if(kind==='glassary'||kind==='glassGlow'){
+   const effect=kind==='glassary'?'glassary':'cosmic';
+   try{await bridge.call('vendorEffectSchema',{effect,target:'background',preferSelection:false});}
+   catch(e){if(!/\bNO_COMP\b/.test(e.message))throw e;}
+  }
+  if(scopeControl.value!==scope||(scope==='selected'&&S.current()?.id!==selected))return;
+  S.setBackdropMaterial(scope,kind);
+  w.VarnaReflowUI67?.queueOutput(scope);
+ }catch(e){modelStatus.textContent=e.message;}
+ finally{model.disabled=false;w.VarnaActions.refresh();}
 }
-function chooseMaterial(kind){
- if(kind==='default'){
-  visibleMaterial='default';status.textContent='';renderMaterial();return;
- }
- changeMaterial(scope=>{visibleMaterial=null;S.setBackdropMaterial(scope,kind);},()=>inspectMaterial(kind));
-}
-glassaryInput.addEventListener('change',()=>{
- const enabled=glassaryInput.checked;
- changeMaterial(scope=>S.setBackdropGlassary(scope,enabled),enabled?()=>inspectMaterial('shape'):null);
-});
-blendStyle.addEventListener('change',()=>{
- const preset=blendStyle.value;if(!preset)return;
- blendStyle.value='';
- changeMaterial(()=>{visibleMaterial=null;w.VarnaActions.applyBgPreset(preset,true);});
-});
-cosmicOpacity.addEventListener('change',()=>changeMaterial(scope=>{
- S.editBg(scope,bg=>{if(kindOf(bg)==='glow')bg.vendorBlendOpacity=Number(cosmicOpacity.value);return bg;});
-}));
-library.addEventListener('click',()=>renderMaterial());
-styleGrid.addEventListener('click',e=>{if(e.target.closest('[data-bg-preset]'))visibleMaterial=null;});
-scopeControl.addEventListener('change',()=>{visibleMaterial=null;renderMaterial();});
-document.addEventListener('varna:bg67',e=>renderMaterial(e.detail));
-renderMaterial();
+model.addEventListener('change',selectModel);
+$('.bg-category-tabs').addEventListener('click',()=>syncOptics());
+document.addEventListener('varna:bg67',e=>syncOptics(e.detail));
+syncOptics();
 
-function choose(value){tab=value==='motion'?'motion':'look';look.hidden=tab!=='look';motion.hidden=tab!=='motion';for(const [name,button] of tabPairs){button.setAttribute('aria-selected',String(tab===name));button.tabIndex=tab===name?0:-1;}try{localStorage.setItem('VARNA_BG_TAB81',tab);}catch(_){}document.dispatchEvent(new CustomEvent('varna:workspacepage67'));if(tab==='motion')w.VarnaReflowUI67?.animate();}
+function choose(value){tab=value==='motion'?'motion':'look';look.hidden=tab!=='look';motion.hidden=tab!=='motion';modelLabel.hidden=tab!=='look';for(const [name,button] of tabPairs){button.setAttribute('aria-selected',String(tab===name));button.tabIndex=tab===name?0:-1;}try{localStorage.setItem('VARNA_BG_TAB81',tab);}catch(_){}document.dispatchEvent(new CustomEvent('varna:workspacepage67'));if(tab==='motion')w.VarnaReflowUI67?.animate();}
 const thumbPalettes={
  reveal:['#77e4c4','#2b6b64'],scale:['#d4b8ff','#6154a9'],slide:['#8cc9ff','#365a9e'],
  rotate:['#ffd4a2','#9d6049'],elastic:['#ffaaca','#8f4e74'],ambient:['#c9ee99','#527646']
@@ -311,7 +249,7 @@ function applySaved(){const p=saved()[+savedSelect.value];if(p)commit(bg=>Object
 function deleteSaved(){const list=saved();if(!list[+savedSelect.value])return;list.splice(+savedSelect.value,1);try{localStorage.setItem(savedKey,JSON.stringify(list));savedChoices();}catch(e){$('#bgMotionReflowStatus67').textContent=e.message;}}
 const reveal=w.VarnaUI.reveal;w.VarnaUI.reveal=function(n){if(n&&page.contains(n)){if(motion.contains(n))choose('motion');else if(look.contains(n))choose('look');}return reveal(n);};
 document.addEventListener('varna:bg67',e=>sync(e.detail));
-document.addEventListener('varna:language52',()=>{for(const [n,fa,english]of labels)n.textContent=en()?english:fa;renderGallery();renderMaterial();});
+document.addEventListener('varna:language52',()=>{for(const [n,fa,english]of labels)n.textContent=en()?english:fa;renderGallery();syncOptics();});
 document.addEventListener('varna:page',()=>{if(w.VarnaUI.current()==='bg')sync();});
 let initial='look';try{initial=localStorage.getItem('VARNA_BG_TAB81')||'look';}catch(_){}choose(initial);setPhase84('in');sync();savedChoices();
 w.VarnaBackgroundWorkspace81={choose,apply,sync,current,tab:()=>tab};

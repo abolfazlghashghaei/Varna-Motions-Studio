@@ -11,35 +11,18 @@ S.setAppearanceEffect=function(effect,target,parameters,scope,options={}){if(!['
 S.removeAppearanceEffect=function(effect,target,scope){const gs=targets(scope),key=target==='text'?'style':'bg';function clear(cfg){cfg=copy(cfg);cfg.vendorEffects=(cfg.vendorEffects||[]).filter(e=>e.effect!==effect);if(target==='background'&&(cfg.style===effect||effect==='foil82'&&cfg.vendorBase&&!cfg.vendorEffects.length)){Object.assign(cfg,cfg.vendorBase||{style:'liquid',opacity:9,gradientEnabled:true,glassBlur:28});cfg.vendorMode='standalone';}return cfg;}S.pushUndo();const before=gs.map(g=>[g,target==='text'?S.styleFor(g):S.bgFor(g)]);if(scope!=='selected')S.settings[key]=clear(S.settings[key]);for(const[g,cfg]of before)g[key+'Override']=clear(cfg);S.saveSettings();};
 S.setBackdropMaterial=function(scope,kind){
  S.editBg(scope,bg=>{
+  const effect=kind==='glassary'?'glassary':kind==='glassGlow'?'cosmic':null;
   const previous=bg.vendorEffects||[];
-  const setting=effect=>previous.find(item=>item.effect===effect)||{effect,parameters:[]};
-  const overlay=bg.vendorMode==='combined'&&previous.some(item=>item.effect==='glassary');
-  bg.style=kind==='shape'?'glassary':'aeGlass';
+  bg.style=kind==='glassary'?'glassary':'aeGlass';
   bg.enabled=true;bg.engine='native';bg.preset='';
   bg.aeOptics=false;
   if(bg.cgGlass94?.enabled)bg.cgGlass94.enabled=false;
-  if(kind==='shape'){
+  bg.vendorEffects=effect?[previous.find(item=>item.effect===effect)||{effect,parameters:[]}]:[];
+  bg.vendorMode=kind==='glassGlow'?'combined':'standalone';
+  if(kind==='glassary'){
    bg.hex='#FFFFFF';bg.opacity=100;bg.gradientEnabled=false;bg.glassBlur=0;
-   bg.vendorMode='standalone';bg.vendorEffects=[setting('glassary')];
-  }else{
-   bg.vendorEffects=kind==='glow'?[setting('cosmic')]:[];
-   if(overlay)bg.vendorEffects.push(setting('glassary'));
-   bg.vendorMode=bg.vendorEffects.length?'combined':'standalone';
-   bg.vendorBlendOpacity=bg.vendorBlendOpacity??70;
   }
-  return bg;
- });
-};
-S.setBackdropGlassary=function(scope,enabled){
- S.editBg(scope,bg=>{
-  if(bg.style==='glassary'&&bg.vendorMode!=='combined')return bg;
-  const previous=bg.vendorEffects||[],glassary=previous.find(item=>item.effect==='glassary');
-  bg.vendorEffects=previous.filter(item=>item.effect!=='glassary');
-  if(enabled){
-   bg.vendorEffects.push(glassary||{effect:'glassary',parameters:[]});
-   bg.enabled=true;bg.engine='native';
-  }
-  if(bg.vendorMode==='combined'||enabled)bg.vendorMode=bg.vendorEffects.length?'combined':'standalone';
+  if(kind==='glassGlow')bg.vendorBlendOpacity=bg.vendorBlendOpacity??70;
   return bg;
  });
 };

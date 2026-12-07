@@ -17,6 +17,6 @@
 
 ## Applied example in Varna Motion Studio
 
-Start inside Background Appearance with effect controls on their default values. To use Smoke plus Glassary, the earlier flow used the Smoke card, the separate effects section, an effect choice, the combination mode, and Apply. The revised flow uses the Smoke card and the inline Glassary switch. Glass Glow has a named action for the AE Glass and Cosmic recipe. The Glass Shape area also offers a base style picker. The retained effects section still contains detailed vendor controls.
+Start inside Background Appearance in the desired caption scope. Choose the Smoke preset and enable AE Glass from the switch directly beneath that card. Count these as two actions and record any earlier navigation separately. The existing background model picker has one entry for each recipe. Glass uses AE Glass, Glass Shape uses standalone Glassary, and Glass Glow uses AE Glass with Cosmic.
 
-Record the counts as **5 → 2** for the Smoke path using the stated starting preferences. Repeat with saved preferences, another caption selected, failed effect detection, and the same scope before making broader claims. Validate that the recipe retains the base style, shape geometry, text motion, and existing output when a dependency is unavailable.
+Check the same path for a solid and a translucent backdrop, another caption selected, failed effect detection, and the same scope before making broader claims. Validate that the recipe retains the base style, shape geometry, text motion, and existing output when a dependency is unavailable.
