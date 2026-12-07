@@ -37263,8 +37263,8 @@
     },
     {
       "path": "css/ui/compact91.css",
-      "bytes": 18681,
-      "sha256": "fada3f73c7ad696379bd3460d237f9853edfce2ed62611ab760d8a07ea1f4ca4"
+      "bytes": 18257,
+      "sha256": "2e32c60b6340453e68af63d47783e7c4210cd2925305d0bb356c5075fe0dc5a2"
     },
     {
       "path": "css/ui/context90.css",
@@ -37353,8 +37353,8 @@
     },
     {
       "path": "css/ui/viewport89.css",
-      "bytes": 17895,
-      "sha256": "092d66485923a71d8f0eb843c4f0880d80115d69c7ab5337c83596fbdf56e132"
+      "bytes": 21635,
+      "sha256": "f45b3c3bc388cd77b11395249ed30a04b804dff50259902696a05d0a5a450d17"
     },
     {
       "path": "css/upgrades27.css",
@@ -37883,8 +37883,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 199915,
-      "sha256": "b89c77e636bf2b6f4a7e69d00bee8edc866f9b7d6a038c6b410215de8d3fc7f1"
+      "bytes": 199988,
+      "sha256": "7f2a1ecfa69058dee69bdfd8fc5f62bfcf8d1a652c795204f493d3add05b710a"
     },
     {
       "path": "integrations/INSTALL_CROSS_HOST_WINDOWS.ps1",
@@ -37958,8 +37958,8 @@
     },
     {
       "path": "js/app.js",
-      "bytes": 302668,
-      "sha256": "28ea3b4224608baef5420e80d76feae4f8cfa54a23b4a3e3047cb3cfab028e27"
+      "bytes": 302718,
+      "sha256": "1ca83a6ea13248131f0680030dbc1037957f23c38903971d9b72c4db83135087"
     },
     {
       "path": "js/appearance-state.js",
@@ -37988,8 +37988,8 @@
     },
     {
       "path": "js/background-workspace81.js",
-      "bytes": 20892,
-      "sha256": "d04bd6bd06aba7a4e351a6d7e9365513e9b8d5045a16f3891073db28f229f110"
+      "bytes": 20400,
+      "sha256": "0d8c5eca4974b2c62a6e22e61898c4a57e1f7bf8979bae266ee3c3f6043ff875"
     },
     {
       "path": "js/brand-assets27.js",
@@ -38038,13 +38038,13 @@
     },
     {
       "path": "js/compact91.js",
-      "bytes": 23044,
-      "sha256": "83ae9ef8b6b44ac9bc29b7f85154e864192c17ddfed1889b6f517366a5393d33"
+      "bytes": 31729,
+      "sha256": "85f82fb193287ccf9cee295a50ae1e8c8f50db929d93ab3745152c8c690cb0eb"
     },
     {
       "path": "js/context90.js",
-      "bytes": 8292,
-      "sha256": "2bd5be3236e5682356020c4e9d1288c83033b803b88812e2ebb57c7855827505"
+      "bytes": 8313,
+      "sha256": "50bbf65c5ee65c08a179b20c3a0b9f9f71efe5835c5ea0d9ff5520c0ef31dd8d"
     },
     {
       "path": "js/correction-local56.js",
@@ -38103,8 +38103,8 @@
     },
     {
       "path": "js/flow77.js",
-      "bytes": 78289,
-      "sha256": "32e693992cfdd2ffa7cc00883db15af36ec6ee48e4c37a2d992bc56c44c8b972"
+      "bytes": 79958,
+      "sha256": "0b2899b59dde6df6dc976c52c74307a18ab36f025f66abc2f598195dee96db59"
     },
     {
       "path": "js/fonts29.js",
@@ -38158,8 +38158,8 @@
     },
     {
       "path": "js/library-destinations84.js",
-      "bytes": 8202,
-      "sha256": "dafcb579c745026568560d37e793c9df3ffa85bb6d470ea2f1227b8598110671"
+      "bytes": 8197,
+      "sha256": "5436909810d16506e4324bc425bcd5300ffa3ea77593b27acc3568ef6504ad2b"
     },
     {
       "path": "js/library-preview84-node.js",
@@ -38498,8 +38498,8 @@
     },
     {
       "path": "js/viewport89.js",
-      "bytes": 46629,
-      "sha256": "60e8e43c41798e91e97a7cd8ed289577a38ec1d5ce44b858636e65c980557d83"
+      "bytes": 47823,
+      "sha256": "950204e7505afb9cdabf72356acd0fded3fe454f18b2dc051e7857ea4aaa9533"
     },
     {
       "path": "js/word-motion39.js",
@@ -38508,8 +38508,8 @@
     },
     {
       "path": "js/workbench66.js",
-      "bytes": 8928,
-      "sha256": "5f80b51ad9250f58d91a3e6de5d79a7b1aaa6f66ca18c5558fedaf25752244ce"
+      "bytes": 9261,
+      "sha256": "1ed276fd6b900bdb138ff83bd33cdd4f4784b5327791c2e56e79109fd12da95b"
     },
     {
       "path": "js/workflow24.js",
@@ -39508,13 +39508,18 @@
     },
     {
       "path": "tests/ui91_motion_stress_browser.cjs",
-      "bytes": 13915,
-      "sha256": "bc1e7a539eb8bfec7923bd3162eb23a04b4ae76ddcd2fe535bdfab5a14f9f16b"
+      "bytes": 14016,
+      "sha256": "95b0a09904981b9e87d5bc6eefd2f94dca57cc03bb18131807a10e2098f2c482"
     },
     {
       "path": "tests/ui91_motion_stress_host.cjs",
       "bytes": 11652,
       "sha256": "cb31bec188ca87ae356290c7d7cdcd669bb754421070de27c4d44cbcf6a39f68"
+    },
+    {
+      "path": "tests/ui91_priority_browser.cjs",
+      "bytes": 7463,
+      "sha256": "9f8a8ce15388072aef2a42d08865acd0a588087cb9ab3b254e0b874c596bc138"
     },
     {
       "path": "tests/ui91_profile_browser.cjs",

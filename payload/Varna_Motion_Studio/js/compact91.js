@@ -231,7 +231,11 @@
   hide($('#motionShowcase small',simple));
   cleanChildren(simple,'.preset small');
   const detailed=['animIn','animOffset','animOut','animStrength'];
-  const precision=field('animIn').closest('details');moveFields(feel,detailed);hide(precision);
+  const precision=field('animIn').closest('details');
+  precision.classList.add('line-panel91','task-detail');
+  precision.dataset.controlGroup='motion-precision';
+  label($('summary',precision),'زمان و شدت دقیق','Precise timing & strength');
+  $('.motion-target-row',simple)?.after(precision);
   markFields(detailed);
   cleanChildren(feel,'small');
   hide(id('motionSyncHint'));hide(id('motionTargetHint'));
@@ -333,8 +337,8 @@
 
   const outputOptions=disclosure('تنظیمات پیشرفتهٔ خروجی','Advanced output settings');
   outputOptions.id='outputOptions91';
-  field('outputPerformance41').before(outputOptions);
-  moveFields(outputOptions,['outputPerformance41','outputAnalyze41','jsonComment']);
+  field('outputPerformance41').after(outputOptions);
+  moveFields(outputOptions,['outputAnalyze41','jsonComment']);
   const diagnostics=id('checkOutput'),check=id('btnCheckOutput'),diagnosticsCard=diagnostics?.closest('article');
   if(diagnostics&&check&&diagnosticsCard){
     outputOptions.append(check,diagnostics);
@@ -349,6 +353,141 @@
   }
   outputMode.addEventListener('change',showMarkerOptions);
   showMarkerOptions();
+
+  // Keep the most-used controls in their original task. These groups account
+  // for every moved control without changing input identity, units or bounds.
+  function fold(key,fa,english,anchor,...controls){
+    const units=[...new Set(controls.filter(Boolean))];
+    if(!anchor||!units.length)return;
+    const groups=units.map(unit=>unit.parentElement);
+    const panel=disclosure(fa,english);
+    panel.classList.add('task-detail');
+    panel.dataset.controlGroup=key;
+    const content=create('div','task-detail-fields');
+    anchor.before(panel);
+    panel.append(content);
+    content.append(...units);
+    for(const group of new Set(groups)){
+      if(!group.childElementCount&&group.matches('.form-grid,.action-inline'))hide(group);
+    }
+    return panel;
+  }
+
+  // Audio source and language are required. Timeline import is its own path.
+  const sourceCard=id('transcriptionSource').closest('article');
+  const timelineImport=$('.timeline-text-import',sourceCard);
+  fold('timeline-import','وارد کردن متن از Timeline','Import text from Timeline',timelineImport,timelineImport)
+    ?.classList.add('task-detail-wide');
+  const speechPaths=field('whisperPath').parentElement;
+  field('language').parentElement.after(field('modelSelect').parentElement);
+  const speechTools=id('btnCheckTools').closest('.action-inline');
+  fold('speech-engine','مسیر فایل‌ها و بررسی موتور','Engine paths & checks',speechPaths,
+    speechPaths,speechTools,id('btnAudioResources'))?.classList.add('task-detail-wide');
+  const speechTuning=$('#speechPause91').closest('.speech-segmentation91');
+  fold('speech-segmentation','جداسازی گفتار','Speech segmentation',speechTuning,speechTuning)
+    ?.classList.add('task-detail-wide');
+
+  // Timing at the playhead stays near the active caption. Sentence segmentation
+  // and typography metrics remain independent of positioning and alignment.
+  const sentenceMetrics=field('sentenceWords66').parentElement;
+  fold('sentence-tuning','تعداد واژه و مکث بین جمله‌ها','Words per sentence & pause',
+    sentenceMetrics,sentenceMetrics);
+  const fontMetrics=field('tracking').parentElement;
+  fold('text-spacing','فاصلهٔ حروف و خطوط','Letter & line spacing',
+    fontMetrics.nextElementSibling||$('.text-glow-controls',id('textFontCard')),field('tracking'),field('leading'));
+  const glow=$('.text-glow-controls',id('textFontCard'));
+  fold('text-glow','درخشش متن','Text glow',glow,glow)?.classList.add('task-detail-wide');
+
+  // Keep every preset and the active appearance options. Offsets and engine
+  // selection affect placement/implementation and are used less often.
+  const bgOffset=field('bgOffsetX');
+  fold('backdrop-placement','جای کادر و موتور ساخت','Backdrop position & engine',
+    bgOffset,bgOffset,field('bgOffsetY'),field('bgEngine'));
+  const resizeTuning=field('bgMotionReflowDuration67').parentElement;
+  fold('backdrop-resize','زمان و منحنی تغییر اندازه','Resize timing & curve',resizeTuning,resizeTuning);
+  // Expose the earlier custom/legacy disclosure within Background Animation.
+  $('.bg-advanced81',bgAnimation)?.removeAttribute('data-hidden91');
+
+  // Keep X/Y and width/height immediately editable beside the preview.
+  const transformFields=$('.vp-fields89',inspector);
+  const alternativeTransforms=all(':scope > .vp-field89',transformFields).slice(4);
+  fold('table-transform','چرخش، مقیاس، شفافیت و محور','Rotation, scale, opacity & anchor',
+    alternativeTransforms[0],...alternativeTransforms)?.classList.add('task-detail-wide');
+
+  // Exporting a file is a first-level output path alongside building layers.
+  // Leave SRT and VTT actions together and preserve existing file options.
+  const subtitleSection=id('btnExportSrt').closest('details.flat-section69');
+  const outputSection=outputMode.closest('details.flat-section69');
+  const brandShortcut=$('#page-output [data-launch="brand"]')?.closest('.action-inline');
+  const outputStatus=id('output35Status');
+  if(brandShortcut&&outputStatus){
+    outputStatus.after(brandShortcut);
+    fold('output-brand','اعمال برند ذخیره‌شده','Apply a saved brand',
+      brandShortcut,brandShortcut)?.classList.add('task-detail-wide');
+  }
+  if(subtitleSection&&outputSection){
+    outputSection.after(subtitleSection);
+    subtitleSection.dataset.focusPanel78='main';
+  }
+
+  const audioSeed=field('audioSeed50'),audioSeedRow=audioSeed?.parentElement;
+  if(audioSeedRow)fold('sound-generation','بذر و دقت تولید صدا','Generation seed & detail',
+    audioSeedRow,audioSeedRow)?.classList.add('task-detail-wide');
+  const sfxLearning=field('sfxLearnChoices');
+  if(sfxLearning)fold('sfx-history','یادگیری انتخاب صداها','Learn sound choices',
+    sfxLearning,sfxLearning,id('btnResetSfxLearning'));
+
+  const customTheme=field('themeBase50').parentElement;
+  fold('theme-custom','رنگ‌های دستی و ماتی رابط','Custom colors & panel opacity',
+    customTheme,field('themeBase50'),field('themeEnd50'),field('themeAccent50'),field('themeGlass50'),id('themeReset50'));
+  const resourceAdvanced=$('#page-resources .advanced-settings');
+  if(resourceAdvanced)moveFields(resourceAdvanced,['resourceThreads','localGPU','localContext']);
+
+  const aeVision=id('btnCheckVision')?.closest('.sfx-vision-box');
+  if(aeVision)fold('sfx-vision','بررسی صحنه با مدل تصویری','Analyze scenes with a vision model',
+    aeVision,aeVision)?.classList.add('task-detail-wide');
+
+  const keywordFrequency=field('highlightFrequency37');
+  if(keywordFrequency)fold('keyword-tuning','اندازه و تعداد کلمات مهم','Keyword weight & frequency',
+    keywordFrequency,field('highlightScale37'),keywordFrequency);
+  const modelCheck=id('btnDetectLm');
+  if(modelCheck)fold('correction-engine','بررسی مدل اصلاح','Check correction model',modelCheck.closest('.action-inline')||modelCheck,modelCheck);
+  const translateCheck=id('btnTranslateCheckLm');
+  const translationActions=translateCheck?.closest('.action-inline');
+  if(translationActions)fold('translation-engine','بررسی مدل ترجمه','Check translation model',translationActions,translateCheck);
+  const brandDelete=id('brandDelete');
+  if(brandDelete)fold('brand-library','مدیریت برند ذخیره‌شده','Manage saved brand',brandDelete.closest('.action-inline'),brandDelete);
+  const templateFont=field('templatePanelFont38');
+  if(templateFont)fold('template-font','قلم جایگزین قالب','Template font override',templateFont,templateFont);
+  const transformShape=field('shapeRepeat50');
+  if(transformShape)fold('shape-repetition','تأخیر و تکرار تغییر اندازه','Resize delay & repetition',
+    transformShape,field('shapeDelay50'),transformShape,field('shapeYoyo50'));
+  const safeFrame=id('safeWidth')?.closest('article');
+  const savedGeometry=id('safeImportGeometry')?.closest('.action-inline');
+  if(savedGeometry?.closest('article')===safeFrame)fold('safe-geometry','خواندن و بازیابی ابعاد قاب','Load & restore frame dimensions',
+    savedGeometry,savedGeometry)?.classList.add('task-detail-wide');
+
+  // A persistent footer already delegates these commands to the original
+  // implementation. Keep the command available if that delegate is absent.
+  const mirrors=['btnTranscribe','btnAnalyzeSfx','cueGenerate50','btnBuildOutput'].map(id).filter(Boolean);
+  const footer=$('.flat-actions69');
+  function syncMirrors(){
+    const target=$('[data-proxy77][data-target77]',footer)?.dataset.target77;
+    for(const action of mirrors)action.toggleAttribute('data-footer-mirror',action.id===target);
+  }
+  new MutationObserver(syncMirrors).observe(footer,{childList:true,subtree:true,attributes:true,attributeFilter:['data-target77']});
+  syncMirrors();
+
+  // An always-open auto-generated section label often repeats the heading of
+  // its only card. Retain the actual card heading and any attached status.
+  for(const section of all('details.flat-section69')){
+    const title=$(':scope > summary[role=heading]',section);
+    const heading=$(':scope > article.card > .card-title b',section);
+    const textOf=node=>node.textContent.replace(/\s+/g,' ').trim();
+    if(title&&heading&&textOf(title)===textOf(heading)&&!title.querySelector('button,input,select,a')){
+      title.dataset.repeatedHeading='';
+    }
+  }
 
   document.addEventListener('varna:language52',()=>labels.forEach(update=>update()));
   // UI92: a value already supports typing, dragging and keyboard edits. Hide

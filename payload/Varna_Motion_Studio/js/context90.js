@@ -21,7 +21,7 @@
   function targetFor(route,group){
     const page=$('#page-'+route);
     if(!page)return null;
-    return group.targets.map(selector=>$(selector,page)).find(node=>node&&!node.closest('[hidden],.hidden,[data-hidden91],[data-qp-omit87]'))||null;
+    return group.targets.map(selector=>$(selector,page)).find(node=>node&&!node.closest('[hidden],.hidden,[data-hidden91],[data-footer-mirror],[data-qp-omit87]'))||null;
   }
   function reveal(target){
     w.VarnaUI.reveal(target);

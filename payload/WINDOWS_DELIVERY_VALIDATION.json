@@ -4,8 +4,8 @@
     "platform": "Windows",
     "sourceCommit": "1466e81aaaf9cdd512a7eaf7329b0eeaffd121f2",
     "evidenceCommit": "e986625c9e680443fd6cb9c45f4f17e5da6610b7",
-    "manifestFiles": 7932,
-    "sourceManifestFiles": 3503,
+    "manifestFiles": 7933,
+    "sourceManifestFiles": 3504,
     "excludedMacOnlyFile": "assets/vendor/Railcut/Railcut/bin/mac/ffmpeg",
     "nativeWindowsInstallerTested": false,
     "nativeCEPTested": false,
@@ -37,9 +37,9 @@
     "stylesheets": 41,
     "layoutCases": 1728,
     "layoutFailures": 0,
-    "deliveryRevision": "91.3-full-review-motion-fix-r7",
+    "deliveryRevision": "91.3-full-review-motion-fix-r8",
     "deliveryKind": "complete-plugin",
-    "verifiedFiles": 7932,
+    "verifiedFiles": 7933,
     "sourceRuntimeHashesVerified": true,
     "nativeAdobeTested": false,
     "originalInteractiveV": true,
@@ -91,6 +91,21 @@
         "visibleDestinations": 27,
         "appearancePresets": 35,
         "offscreenCaptionPickersEventDriven": true,
+        "nativeAfterEffects2026RuntimeTested": false
+    },
+    "controlPriorityR8": {
+        "beforeLayout": "R6",
+        "visibleDestinations": 27,
+        "controlRecords": 2413,
+        "existingNamedControlsRetained": 847,
+        "footerDuplicates": 4,
+        "testedWidths": [
+            240,
+            320,
+            420,
+            752,
+            1280
+        ],
         "nativeAfterEffects2026RuntimeTested": false
     }
 }

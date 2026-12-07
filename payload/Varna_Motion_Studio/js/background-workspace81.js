@@ -131,14 +131,7 @@ async function selectModel(){
  finally{model.disabled=false;w.VarnaActions.refresh();}
 }
 model.addEventListener('change',selectModel);
-const styleCategory=$('#bgStyleCategory');
-materialLabel(styleCategory.labels[0].querySelector('span'),'دستهٔ استایل','Style category');
-const styleCategories=[
- ['همه','All styles'],['شیشه','Glass'],['رنگ ساده','Solid'],['تحریری','Editorial'],
- ['پخش','Broadcast'],['مینیمال','Minimal'],['درخشان','Glow'],['ذخیره‌شده‌ها','Saved']
-];
-for(const [i,option]of [...styleCategory.options].entries())materialLabel(option,...styleCategories[i]);
-styleCategory.addEventListener('change',()=>syncOptics());
+$('.bg-category-tabs').addEventListener('click',()=>syncOptics());
 document.addEventListener('varna:bg67',e=>syncOptics(e.detail));
 syncOptics();
 

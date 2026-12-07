@@ -219,8 +219,10 @@
   wordmark.dir = 'ltr'; logo.append(wordmark); logo.onclick = () => openWorkspace('home');
   $('.topbar').prepend(logo);
   const moreLabel79=$('.flat-nav-label69',more);moreLabel79.removeAttribute('data-label-fa69');moreLabel79.removeAttribute('data-label-en69');label(moreLabel79,'ابزارها','Tools');
-  const collapse = button('نمایش نام ابزارها', 'Show tab names', 'layout-template', () => { prefs.collapsed = !prefs.collapsed; save(); renderDock(); });
-  collapse.dataset.collapse77 = 'true';
+  const customize = button('میانبرهای من', 'My shortcuts', 'star', () => openCatalog(true), 'flow-dock-option77');
+  customize.dataset.customize77 = 'true';
+  const collapse = button('نمایش نام ابزارها', 'Show tab names', 'layout-template', () => { prefs.collapsed = !prefs.collapsed; save(); renderDock(); }, 'flow-dock-option77');
+  collapse.dataset.collapse77 = 'true'; nav.append(customize, collapse);
   function attr(node, name, value) { value=String(value); if(node.getAttribute(name)!==value)node.setAttribute(name,value); }
   let dockKey78='', railFrame79=0;
   function fitRail79() {
@@ -228,7 +230,7 @@
     const unit = parseFloat(getComputedStyle(document.documentElement).fontSize);
     const slot = en() ? 7 : 6;
     const available = nav.clientWidth || shell.clientWidth;
-    const enough = available >= Math.max(500, (prefs.pins.length + 2) * slot * unit);
+    const enough = available >= Math.max(510, (prefs.pins.length + 3) * slot * unit);
     attr(shell, 'data-rail-mode79', !prefs.collapsed && enough ? 'labels' : 'icons');
   }
   function queueRail79(){if(!railFrame79)railFrame79=requestAnimationFrame(()=>fitRail79());}
@@ -248,6 +250,7 @@
     attr(nav,'aria-label',text('میانبرهای فضای کار','Workspace shortcuts'));
     attr(more,'title',text('همهٔ ابزارها','All tools'));attr(more,'aria-label',more.title);
     attr(logo,'aria-label',text('خانهٔ وارنا موشن استودیو','Varna Motion Studio home'));
+    attr(customize,'title',text('چیدمان و میانبرهای من','Arrange my shortcuts'));attr(customize,'aria-label',customize.title);
     attr(collapse, 'aria-pressed', !prefs.collapsed);
     collapse.title = text('نمایش نام ابزارها', 'Show tab names');
     attr(collapse, 'aria-label', collapse.title);
@@ -269,7 +272,7 @@
     const orderKey = prefs.pins.join('|');
     if (nav.dataset.order77 !== orderKey) {
       for (const name of ['home', ...prefs.pins]) if (navigationButtons.has(name)) nav.append(navigationButtons.get(name));
-      nav.append(more); nav.dataset.order77 = orderKey;
+      nav.append(more, customize, collapse); nav.dataset.order77 = orderKey;
     }
     queueRail79();
     for (const b of all('[data-pin77]')) {
@@ -292,7 +295,7 @@
   const catalogNotice = element('p', 'hint'); catalogNotice.setAttribute('role', 'status');
   const catalogSearch = element('input'); catalogSearch.type = 'search'; catalogSearch.dataset.catalogSearch77 = 'true';
   const catalogGrid = $('.flat-chooser-grid69', chooser);
-  chooser.insertBefore(catalogSearch, catalogGrid); chooser.append(catalogNotice);
+  catalogHead.append(catalogSearch); chooser.append(catalogNotice);
   const catalogEmpty = label(element('p', 'catalog-empty'), 'ابزاری پیدا نشد. نام دیگری بنویس یا جست‌وجو را پاک کن.', 'No tools found. Try another name or clear the search.');
   catalogEmpty.setAttribute('role', 'status'); catalogEmpty.hidden = true; catalogGrid.after(catalogEmpty);
   const config = element('details', 'flow-dock-config77');
@@ -307,8 +310,7 @@
     prefs.pins = ['audio', 'text', 'motion', 'bg', 'table']; prefs.dock = 'top'; prefs.collapsed = false;
     save(); renderDock(); renderOrder();
   }); resetDock.dataset.resetDock77 = 'true';
-  sides.append(collapse);
-  config.append(sides, resetDock, order); catalogSearch.after(config);
+  config.append(sides, resetDock, order); catalogHead.after(config);
   let draggedPin = '';
   function renderOrder(focusName, focusDelta) {
     order.replaceChildren();
@@ -389,9 +391,11 @@
   function openCatalog(arrange = false, opener = document.activeElement) {
     catalogNotice.textContent = ''; config.open = arrange; catalogSearch.value = ''; catalogSearch.oninput(); renderOrder();
     if (!chooser.open) { catalogOpener = opener; chooser.returnValue = ''; chooser.showModal(); }
-    if (arrange) config.querySelector('summary').focus(); else catalogSearch.focus();
+    chooser.scrollTop = 0;
+    if (arrange) config.querySelector('summary').focus(); else catalogSearch.focus({preventScroll: true});
   }
   more.onclick = () => openCatalog(false, more);
+  customize.onclick = () => openCatalog(true, customize);
   oldClose.onclick = () => chooser.close();
   chooser.addEventListener('keydown', event => {
     if (event.key === 'Escape') { event.stopPropagation(); event.preventDefault(); chooser.close(); }
@@ -408,12 +412,11 @@
   // The prototype's undo and search now invoke the actual panel, not a demo history.
   const undo = button('واگردانی ویرایش', 'Undo edit', 'undo-edit', () => {
     if (w.GHAFState.undo()) w.VarnaActions.refresh();
-  }, 'btn secondary flow-header-button77');
+  }, 'flow-header-button77');
   undo.dataset.undo77 = 'true';
-  const headerPanel = $('#headerOptions .header-options-panel');
-  const undoLabel = label(element('span'), 'واگردانی ویرایش', 'Undo edit');
-  undo.append(undoLabel);
-  headerPanel.append(undo);
+  const language = $('button[data-language52]', $('#headerOptions'));
+  if (language) { language.classList.add('flow-language77'); $('.topbar').append(language); }
+  $('.topbar').append(undo);
   const headerSummary = $('#headerOptions>summary');
   headerSummary.replaceChildren(icon('sliders-horizontal')); headerSummary.title = text('ظاهر و کنترل‌های افتر', 'Appearance & After Effects controls');
   const searchButton = $('#studio30Search');
@@ -509,11 +512,29 @@
   launch.append(launchCopy, brandArt);
   home.prepend(launch);
 
-  $('.launcher-grid', home).remove();
+  const grid = $('.launcher-grid', home);
+  grid.replaceChildren();
+  for (const [fa, english, routes] of workspaceGroups) {
+    const group = element('section', 'studio-directory87');
+    const list = element('div', 'studio-directory-list87');
+    group.append(label(element('h2'), fa, english), list);
+    for (const route of routes) {
+      if (!pages[route]) continue;
+      const [faName, englishName, glyph] = pages[route];
+      const b = button(faName, englishName, glyph, () => openWorkspace(route), 'studio-directory-link87');
+      b.dataset.task77 = route;
+      list.append(b);
+    }
+    if (list.childElementCount) grid.append(group);
+  }
 
   const homeContext = element('p', 'home-host-status');
   homeContext.setAttribute('role', 'status');
   actions.append(homeContext);
+  const quickShortcut = button('Quick Start', 'Quick Start', 'quick-project', () => quickProject.start(), 'studio-quick-link87');
+  quickShortcut.setAttribute('aria-label', 'Quick Start');
+  logo.after(quickShortcut);
+
   const toolLibrary = element('section', 'flow-tool-library77');
   toolLibrary.append(label(element('h2'), 'یک ابزار انتخاب کن', 'Choose a tool'));
   const toolGrid = element('div', 'flow-button-row77');
@@ -537,12 +558,11 @@
   // UI83: preview power, refresh and settings share the non-scrolling header.
   const previewHeader83=element('div','preview-header83'),previewRefresh83=$('#btnRefreshPreview'),previewMode83=$('#livePreviewMode').closest('label');
   previewHeader83.setAttribute('role','group');previewHeader83.setAttribute('aria-label',text('پیش‌نمایش و تنظیمات','Preview & settings'));
-  previewRefresh83.classList.remove('quick-btn');previewRefresh83.classList.add('btn','secondary','preview-refresh83');
+  previewRefresh83.classList.remove('quick-btn');previewRefresh83.classList.add('preview-refresh83');
   previewRefresh83.replaceChildren(icon('rotate-ccw'));previewRefresh83.title=text('به‌روزرسانی پیش‌نمایش','Refresh preview');previewRefresh83.setAttribute('aria-label',previewRefresh83.title);
-  const previewSettings83=element('section','preview-settings83');previewRefresh83.append(label(element('span'), 'به‌روزرسانی پیش‌نمایش', 'Refresh preview'));
-  previewSettings83.append(label(element('b'),'تنظیم پیش‌نمایش','Preview settings'),previewMode83,previewRefresh83);
+  const previewSettings83=element('section','preview-settings83');previewSettings83.append(label(element('b'),'تنظیم پیش‌نمایش','Preview settings'),previewMode83);
   $('#headerOptions .header-options-panel').prepend(previewSettings83);
-  $('#headerOptions').before(previewHeader83);previewHeader83.append(previewToggle82,$('#headerOptions'));
+  $('#headerOptions').before(previewHeader83);previewHeader83.append(previewToggle82,previewRefresh83,$('#headerOptions'));
   function previewState82() {
     const enabled=previewInput82.checked, title=text('پیش‌نمایش زندهٔ افتر؛ '+(enabled?'روشن است، برای خاموش‌کردن بزن':'خاموش است، برای روشن‌کردن بزن'),'Live AE preview; '+(enabled?'on, click to turn off':'off, click to turn on'));
     attr(previewToggle82,'title',title); attr(previewInput82,'aria-label',text('پیش‌نمایش زندهٔ افتر','Live AE preview'));
@@ -705,10 +725,9 @@
   routeEdit.setAttribute('aria-haspopup','dialog');
   const routeCount = element('output','studio-route-count88');
   const routeActions = element('div', 'studio-route-actions88');
-  const routeOptions = element('details', 'studio-route-options');
-  routeOptions.append(label(element('summary'), 'تنظیمات مسیر', 'Workflow options'), routeActions, routeCount);
-  routeActions.append(routeChoose, routeEdit);
-  launchCopy.append(routeOptions);
+  quickHome.before(routeActions);
+  routeActions.append(routeChoose, quickHome, routeEdit);
+  launchCopy.append(routeCount);
 
   function renderRouteChoice() {
     routeChoose.setAttribute('aria-label', text('مسیر Quick Start','Quick Start workflow'));
@@ -720,7 +739,7 @@
     routeChoose.value = routeSettings.selected;
     launchCopy.dir = en() ? 'ltr' : 'rtl';
     const size = activeStages(currentRoute()).length;
-    quickHome.disabled = !size;
+    quickHome.disabled = quickShortcut.disabled = !size;
     routeCount.textContent = size ? size + text(' مرحلهٔ فعال', ' active stages') :
       text('برای شروع، یک مرحله فعال کن.', 'Enable a stage to start.');
   }
@@ -1061,6 +1080,7 @@
 
   let scheduled = 0, syncCount78=0, route78='', language78='';
   const motion78=w.matchMedia('(prefers-reduced-motion: reduce)');
+  const compactHeader86=w.matchMedia('(max-width: 480px)');
   let routeAnimations78=[];
   function animateRoute78(page) {
     routeAnimations78.forEach(a=>a.cancel()); routeAnimations78=[];
@@ -1073,6 +1093,11 @@
     scheduled = 0; syncCount78++;
     const current = w.VarnaUI.current(), info = pages[current]; if (!info) return;
     attr(shell, 'data-workspace86', current);
+    const compactHeader83=compactHeader86.matches||shell.dataset.panelShort71==='true';
+    const headerParent = compactHeader83 ? $('#headerOptions .header-options-panel') : $('.topbar');
+    for (const n of [language, undo]) if (n && n.parentElement !== headerParent) headerParent.append(n);
+    const refreshParent83=shell.dataset.panelMicro69==='true'?previewSettings83:previewHeader83;
+    if(previewRefresh83.parentElement!==refreshParent83)refreshParent83.insertBefore(previewRefresh83,refreshParent83===previewHeader83?$('#headerOptions'):null);
     // Only stale navigation classes are cleared; conditionally hidden controls remain hidden.
     const active = $('#page-' + current);
     all('.production-hidden47,.workspace-paged67,.table-paged-out66', active).forEach(n => n.classList.remove('production-hidden47', 'workspace-paged67', 'table-paged-out66'));
@@ -1111,6 +1136,7 @@
     renderDock(); queueRail79(); actionState(); paletteState();
   }
   function schedule() { if (!scheduled) scheduled = requestAnimationFrame(sync); }
+  compactHeader86.addEventListener('change', schedule);
   document.addEventListener('varna:page', event => { quickProject.routeChanged(event.detail.name); schedule(); });
   document.addEventListener('varna:language52', schedule);
   document.addEventListener('varna:project-restored88', () => quickProject.routeChanged(''));

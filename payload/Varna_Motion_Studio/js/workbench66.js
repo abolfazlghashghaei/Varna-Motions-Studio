@@ -31,6 +31,7 @@ syncSentence66();$('#sentenceEnabled66').onchange=e=>apply(e.target.checked,fals
 document.addEventListener('varna:page',e=>{if(e.detail.name==='table')w.VarnaTable50.refreshTimeline();syncSentence66();});
 // Composition changes and focus events refresh dimensions before requesting an AE preview.
 w.addEventListener('focus',()=>{if(w.VarnaUI.current()==='table')w.VarnaTable50.refreshTimeline();});
+for(const tab of document.querySelectorAll('.bg-category-tabs [data-bg-cat]')){const title={all:'همه',glass:'شیشه',solid:'رنگ ساده',editorial:'تحریری',broadcast:'پخش',minimal:'مینیمال',neon:'درخشان',saved:'شخصی'}[tab.dataset.bgCat];if(title){tab.title=tab.textContent;tab.textContent=title;}}
 $('#sceneWords48')&&$('#kineticStudio40 .card-title')?.append($('#sceneWords48'));
 
 })(window);

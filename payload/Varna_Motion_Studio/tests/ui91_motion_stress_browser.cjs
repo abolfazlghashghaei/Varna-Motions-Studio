@@ -193,7 +193,10 @@ async function verifyLayout(page,width,size,theme,section){
    }
   }
   if(section==='motion'&&!visible(document.querySelector('#typingApply')))problems.push('typing apply control is inaccessible');
-  if(section==='output'&&!visible(document.querySelector('#btnBuildOutput')))problems.push('build action is inaccessible');
+  if(section==='output'&&!visible(document.querySelector('#btnBuildOutput'))&&
+     !visible(document.querySelector('.flat-actions69 [data-target77="btnBuildOutput"]'))){
+   problems.push('build action is inaccessible');
+  }
   return problems;
  },{size,section});
  reports.push({suite:'chromium',id:reports.length+1,width,size,theme,section,result:faults.length?'fail':'pass',ms:Math.round(performance.now()-started),faults});

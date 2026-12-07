@@ -796,6 +796,28 @@
   const table=transformTable();
   w.VarnaViewport89={table,open:monitor.open};
 
+  const navigation=node('nav','vp-workspaces89');
+  nameFor(navigation,'فضاهای کاری','Workspaces');
+  const workspaceLinks=[
+    ['home','خانه','Home','house',['home']],
+    ['table','ویرایش','Edit','scan',['table','motion','kinetic','easing49','bg','safe']],
+    ['ai','هوش مصنوعی','AI','wand-sparkles',['ai','translate','keywords']],
+    ['text','زیرنویس','Captions','captions',['text','audio']],
+    ['templates','دارایی‌ها','Assets','library-big',['templates','brand','tools','sfx','music','output']],
+    ['settings','تنظیمات','Settings','settings-2',['settings','resources']]
+  ];
+  for(const [route,fa,english,icon,routes] of workspaceLinks){
+    const button=control(fa,english,()=>w.VarnaUI.open(route),'vp-workspace89');
+    const marker=node('span','vp-icon89');marker.setAttribute('aria-hidden','true');
+    marker.dataset.icon89=icon;
+    const name=node('span','',tr(fa,english));button.replaceChildren(marker,name);
+    button.title=tr(fa,english);nameFor(button,fa,english);
+    document.addEventListener('varna:language52',()=>{name.textContent=tr(fa,english);button.replaceChildren(marker,name);});
+    navigation.append(button);
+    const active=()=>{if(routes.includes(w.VarnaUI.current()))button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');};
+    document.addEventListener('varna:page',active);active();
+  }
+  shell.append(navigation);
   function classify(){
     const width=shell.clientWidth,height=shell.clientHeight;
     shell.dataset.viewportBand89=width<400?'compact':width<700?'standard':'expanded';
@@ -811,10 +833,8 @@
   });
   nameFor(theme,'جابه‌جایی تم روشن و تیره','Toggle light and dark theme');
   theme.classList.add('vp-theme89');
-  theme.replaceChildren(node('span','',tr('تم روشن / تیره','Light / dark theme')));
-  document.addEventListener('varna:language52',()=>{theme.firstChild.textContent=tr('تم روشن / تیره','Light / dark theme');});
-  $('#headerOptions .header-options-panel').append(theme);
-  const openMonitor=control('پخش کلمات','Word playback',monitor.open,'studio-route-edit88');
+  context.append(theme);
+  const openMonitor=control('پیش‌نمایش و پخش','Preview & play',monitor.open,'studio-route-edit88');
   openMonitor.setAttribute('aria-haspopup','dialog');
   $('.studio-route-actions88')?.append(openMonitor);
   const lastKey='VARNA_LAST_VIEW89';

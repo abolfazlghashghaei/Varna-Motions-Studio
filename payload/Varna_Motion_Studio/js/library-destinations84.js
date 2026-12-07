@@ -37,7 +37,7 @@ document.addEventListener('varna:page',e=>{if(e.detail.name!=='tools'){root.quer
 const captureBack=e=>{if(UI.current()!=='tools'||document.querySelector('dialog[open]'))return;if(H.active()){e.preventDefault();e.stopImmediatePropagation();catalog();}else if(destination){e.preventDefault();e.stopImmediatePropagation();catalog(null);}};$('#workspaceBack').addEventListener('click',captureBack,true);
 w.VarnaDestinations84={open,catalog,route,title,definitions:()=>definitions.map(x=>x.slice(0,4))};
 for(const d of definitions)w.VarnaFlow77.registerDestination84('library-'+d[0],[d[1],d[2],d[3],t('اول پیش‌نمایش؛ ورود فایل اصلی فقط با اعمال.','Preview first; original files enter only on Apply.'),'Preview first; original files enter only on Apply.',null]);
-const home=element('details','library-home84'),heading=element('summary'),homeGrid=element('div','feature-deck83');heading.textContent=t('قالب‌ها، موشن و افکت‌های آماده','Templates, motion & effects');homeGrid.append(...definitions.map(card));home.append(heading,homeGrid);$('#page-home').append(home);
+const home=element('section','library-home84'),heading=element('h2'),homeGrid=element('div','feature-deck83');heading.textContent=t('قالب‌ها، موشن و افکت‌های آماده','Templates, motion & effects');homeGrid.append(...definitions.map(card));home.append(heading,homeGrid);$('#page-home').append(home);
 P.selectItem=async item=>{await P.selectAsset(item.asset,item.key);};
 document.addEventListener('varna:language52',()=>{heading.textContent=t('قالب‌ها، موشن و افکت‌های آماده','Templates, motion & effects');homeGrid.replaceChildren(...definitions.map(card));if(UI.current()==='tools'&&!H.active())catalog();});
 })(window);
