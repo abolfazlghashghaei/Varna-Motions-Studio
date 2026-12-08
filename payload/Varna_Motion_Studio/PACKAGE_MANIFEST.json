@@ -37273,8 +37273,8 @@
     },
     {
       "path": "css/ui/flow77.css",
-      "bytes": 61863,
-      "sha256": "d64e05c642239d13f33693bdd727cb8021773e146e3c557070618d0f50b0f2ba"
+      "bytes": 62034,
+      "sha256": "22c0eab15cd6cad6046f442e46b21677f816ee6f6bcd5796b19dcae45bf0e571"
     },
     {
       "path": "css/ui/pilot-b69.css",
@@ -38028,8 +38028,8 @@
     },
     {
       "path": "js/cg-glass94.js",
-      "bytes": 20587,
-      "sha256": "eabb9c72a3efb1ec6ec27b8d1c3f42a69af4ea6ddda25abe3232106fe93bfa84"
+      "bytes": 20691,
+      "sha256": "2a5651cfc0a79764bcfbb83678205a3d3a78f3810c08aaafcb95719c9f199440"
     },
     {
       "path": "js/commands54.js",
@@ -38633,8 +38633,8 @@
     },
     {
       "path": "tests/helpers/panel69.cjs",
-      "bytes": 8417,
-      "sha256": "4f61a72dc3ce29e203bfcd0065ed3f5b3d70bddfe6eb04ce2f862ba2247062e5"
+      "bytes": 8490,
+      "sha256": "016e64fe44f28af411a298eb77611fa87a3b0571f30cc9efcebcb027376ab3e2"
     },
     {
       "path": "tests/host.cjs",
@@ -39503,8 +39503,8 @@
     },
     {
       "path": "tests/ui91_caption_scroll_browser.cjs",
-      "bytes": 5952,
-      "sha256": "0a61e369a2c71d16e6fced7bc7d827ddd173e60b43209ca759490262f4a4802e"
+      "bytes": 8341,
+      "sha256": "720f7ba81449574f794ee7f3e0d7d2cb8a39a11a110d6d1509a0d3ce2d4ec657"
     },
     {
       "path": "tests/ui91_compact_controls_browser.cjs",

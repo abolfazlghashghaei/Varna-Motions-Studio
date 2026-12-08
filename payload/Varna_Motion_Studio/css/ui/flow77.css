@@ -60,7 +60,7 @@ html[data-ui77] {
   body[data-flow-shell77] [data-flow77] .flow-section77>[data-flow-card77] {padding:.142857rem 0 0 !important;}
   body[data-flow-shell77] .flow-section77>[data-flow-card77]>.card-title {display:none !important;}
   body[data-flow-shell77] [data-flow77] :is(.card,.caption-list-card,.bg-style-browser,.bg-style-gallery) {max-height:none !important;}
-  body[data-flow-shell77] [data-flow77] .caption-list {max-height:none !important;overflow:visible !important;}
+  body[data-flow-shell77] [data-flow77] .caption-list:not(#captionList) {max-height:none !important;overflow:visible !important;}
   body[data-flow-shell77] [data-flow77] .caption-play {min-width:var(--ui-hit-size) !important;flex:none !important;}
   /* Gallery-backed legacy selects are state adapters, not a second visible picker.
      Old important min-heights would expand their clipped one-pixel rectangles. */
@@ -307,20 +307,19 @@ html[data-ui77] {
   /* UI80: a master/detail text workspace. These important rules override the
      retained legacy fixed-height cards, global span rules and split-view grid.
      Only this page owns independent scrolling; the actual live controls remain. */
-  body[data-text-edit80] #workspace {overflow:hidden !important;}
+  body[data-text-edit80] #workspace {overflow:hidden !important;overflow:clip !important;}
   body[data-flow-shell77] #page-text[data-text-workspace80] {height:100% !important;min-height:0 !important;display:none !important;}
   body[data-flow-shell77] #page-text[data-text-workspace80].active {display:block !important;}
-  .text-workbench80 {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.45fr);height:100%;min-height:0;min-width:0;gap:.5rem;direction:ltr;}
+  .text-workbench80 {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.45fr);grid-template-rows:minmax(0,1fr);height:100%;min-height:0;min-width:0;gap:.5rem;direction:ltr;}
   .text-library80,.text-editor80 {min-width:0;min-height:0;}
   .text-editor80 {display:grid;grid-template-rows:auto minmax(0,1fr);gap:.6rem;}
   html[dir=rtl] :is(.text-library80,.text-editor-head80,.text-inspector80) {direction:rtl;}
   html[dir=ltr] :is(.text-library80,.text-editor-head80,.text-inspector80) {direction:ltr;}
   body[data-flow-shell77] .text-editor80>article.card {display:contents !important;}
-  body[data-flow-shell77] .text-library80 .caption-list-card {display:flex !important;flex-direction:column;gap:.5rem;height:100% !important;min-height:0 !important;padding:.15rem !important;}
+  body[data-flow-shell77] .text-library80 .caption-list-card {box-sizing:border-box;display:flex !important;flex-direction:column;gap:.5rem;height:100% !important;min-height:0 !important;padding:.15rem !important;}
   body[data-flow-shell77] .text-library80 .caption-list-card>.card-title {display:flex !important;flex-wrap:wrap;flex:none;gap:.4rem;margin:0 !important;}
   body[data-flow-shell77] .text-library80 .caption-list-card .caption-follow-head {display:flex;flex-wrap:wrap;gap:.4rem;}
   body[data-flow-shell77] .text-library80 .caption-search {margin:0 !important;flex:none;}
-  body[data-flow-shell77] .text-library80 #captionList {flex:1;min-height:0 !important;height:auto !important;overflow:auto !important;display:flex !important;flex-direction:column;gap:.5rem;padding:.15rem;overscroll-behavior:contain;scrollbar-gutter:stable;}
   .text-editor-head80 {min-width:0;padding:.6rem;border:1px solid var(--flow-edge78,var(--ui-color-border));border-radius:var(--flow-radius77);background:var(--flow-card78,var(--ui-color-surface));display:grid;gap:.4rem;}
   .text-editor-bar80 {display:flex;align-items:center;gap:.4rem;min-width:0;}
   .text-counter80 {margin-inline-end:auto;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;min-width:0;}
@@ -567,10 +566,20 @@ html[data-ui85] .pane-fullscreen84>.pane84 .pane-body84 {overflow:auto;}
 html[data-ui85] .pane84 .pane-head84>button:not(.pane-action84) {flex:0 1 auto;padding-inline:.285714rem;}
 html[data-ui85] .pane84 .pane-head84 h2 {flex-basis:7rem;}
 
-/* The caption editor owns the remaining space inside its card. */
-#page-text[data-text-workspace80] #captionList {
+/* The caption card assigns its remaining height to a native scrollport. */
+#page-text[data-text-workspace80] .text-library80 #captionList {
+  display: flex !important;
+  flex-direction: column;
+  flex: 1 1 0px;
+  min-height: 0 !important;
   max-height: none !important;
+  overflow: hidden auto !important;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  gap: .5rem;
+  padding: .15rem;
 }
+#page-text[data-text-workspace80] #captionList > .caption-entry { flex: none; }
 #page-text[data-text-workspace80] #captionList:focus-visible {
   outline: 1px solid var(--studio-focus);
   outline-offset: -1px;

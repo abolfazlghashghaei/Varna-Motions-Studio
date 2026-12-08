@@ -37,7 +37,7 @@
     "stylesheets": 41,
     "layoutCases": 1728,
     "layoutFailures": 0,
-    "deliveryRevision": "91.3-full-review-motion-fix-r11",
+    "deliveryRevision": "91.3-full-review-motion-fix-r12",
     "deliveryKind": "complete-plugin",
     "verifiedFiles": 7936,
     "sourceRuntimeHashesVerified": true,
@@ -130,6 +130,11 @@
     "compactControlsR11": {
         "scrollbarPx": 6,
         "numericFieldUsesFullWidth": true,
+        "nativeAfterEffects2026RuntimeTested": false
+    },
+    "captionScrollR12": {
+        "boundedCaptionPane": true,
+        "scrollbarPx": 6,
         "nativeAfterEffects2026RuntimeTested": false
     }
 }

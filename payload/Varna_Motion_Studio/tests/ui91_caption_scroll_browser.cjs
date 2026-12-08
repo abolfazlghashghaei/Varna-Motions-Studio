@@ -16,7 +16,7 @@ async function scroll(loc, delta) {
 }
 
 async function run() {
-  const fixture = await launch();
+  const fixture = await launch({showScrollbars: true});
   const page = await fixture.browser.newPage({viewport: {width: 714, height: 620}});
   page.setDefaultTimeout(45000);
   const errors = [];
@@ -108,9 +108,53 @@ async function run() {
     await page.addStyleTag({content: 'body.workbench66 .page:not(#page-table) .caption-list { max-height:150px !important; }'});
     await settle(page);
     assert(await list.evaluate(node => node.clientHeight > 200));
+    await page.setViewportSize({width: 700, height: 711});
+    await page.evaluate(() => {
+      VarnaI18n52.set('fa');
+      document.getElementById('playheadFollowCaptions').checked = false;
+      GHAFState.importManualCaptions(Array.from({length: 25}, (_, i) => ({
+        text: 'متن نمونه ' + (i + 1), start: i * 1.9, end: 58.158
+      })));
+      VarnaActions.refresh();
+    });
+    await settle(page);
+    assert.equal(await list.locator('.caption-row').count(), 25);
+    assert(await inspector.locator('#cg-text94').isVisible());
+    await page.locator('[data-task90="glass94"]:visible').click();
+    await settle(page);
+    assert.equal(await page.locator('#workspace').evaluate(node => node.scrollTop), 0);
+    await list.focus();
+    await page.keyboard.press('Home');
+    await page.waitForFunction(() => document.getElementById('captionList').scrollTop === 0);
+    const scrollbar = await list.evaluate(node => {
+      const rect = node.getBoundingClientRect();
+      const card = node.closest('.caption-list-card').getBoundingClientRect();
+      const footer = document.querySelector('.flat-actions69').getBoundingClientRect();
+      return {x: rect.left + 3, top: rect.top, bottom: rect.bottom, cardBottom: card.bottom,
+        footerTop: footer.top, gutter: node.offsetWidth - node.clientWidth,
+        thumbHeight: Math.max(12, node.clientHeight ** 2 / node.scrollHeight)};
+    });
+    assert.equal(scrollbar.gutter, 6);
+    assert(scrollbar.bottom <= scrollbar.cardBottom && scrollbar.bottom < scrollbar.footerTop);
+    await page.mouse.move(scrollbar.x, scrollbar.top + scrollbar.thumbHeight / 2);
+    await page.mouse.down();
+    await page.mouse.move(scrollbar.x, scrollbar.bottom - 1, {steps: 12});
+    await page.mouse.up();
+    await page.waitForFunction(() => {
+      const node = document.getElementById('captionList');
+      return node.scrollTop + node.clientHeight >= node.scrollHeight - 3;
+    }, null, {timeout: 5000});
+    assert.equal(await page.locator('#workspace').evaluate(node => node.scrollTop), 0);
+    if (evidence) {
+      fs.mkdirSync(evidence, {recursive: true});
+      await page.screenshot({path: path.join(evidence, 'last-caption-' + fixture.profile + '.png')});
+    }
+    await last.click();
+    assert.match(await page.locator('#reviewText').inputValue(), /25$/);
     assert.deepEqual(errors, []);
     report.staleHeightRuleRecovered = true;
-    console.log(`PASS caption scrolling: 71 captions, ${report.layouts.length} layouts, native 6 px scrollbars, independent wheel and keyboard, legacy cap recovery.`);
+    report.lastCaptionByScrollbarDrag = true;
+    console.log(`PASS caption scrolling: 25 and 71 captions, ${report.layouts.length} layouts, native 6 px drag, independent wheel and keyboard, legacy cap recovery.`);
   } finally {
     if (evidence) {
       fs.mkdirSync(evidence, {recursive: true});

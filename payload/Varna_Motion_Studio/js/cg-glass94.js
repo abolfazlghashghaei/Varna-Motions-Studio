@@ -72,7 +72,12 @@
   actions.append(apply,keyframe,selected,btn('اصلاح اتصال شیشه به پس‌زمینه','Repair backdrop connection',async()=>{try{await w.GHAFBridge.call('repairCGGlass94',{});status.textContent=t('اتصال شیشه به پس‌زمینه اصلاح شد.','Backdrop connection repaired.');}catch(e){status.textContent=e.message;}}),btn('بررسی نصب افکت','Check effect',async()=>{try{const info=await w.GHAFBridge.call('cgGlassStatus94',{});status.textContent=info.alpha&&info.brightness?t('هر دو افکت در افتر شناسایی شدند.','Both effects were detected in AE.'):t('افکت نصب نیست؛ نصب‌کنندهٔ وارنا را اجرا و افتر را دوباره باز کن.','Install the bundled effects and restart After Effects.');}catch(e){status.textContent=e.message;}}),btn('پیش‌نمایش در افتر','Preview in AE',()=>{try{save(kind,cfg);w.VarnaActions.previewCurrent().catch(e=>status.textContent=e.message);}catch(e){status.textContent=e.message;}}));
   card.append(gallery,output,text(el('small','cg-note94'),'نمونهٔ ثابت اپتیک؛ ماسک روشنایی، موج و ادغام حروف را در پیش‌نمایش افتر ببین.','Static optical sample. Verify brightness masks, wobble and liquid letters in AE preview.'),previewState,controls,advanced,actions,status);sync();queuePreview();loaded.set(kind,{card,refresh(){cfg=read(kind).cfg;sync();queuePreview();},config:()=>clone(cfg)});return card;
  }
- for(const kind of ['text','bg']){const card=panel(kind);$('#page-'+kind).append(card);w.VarnaUISchema90[kind].splice(1,0,{id:'glass94',fa:'شیشهٔ زنده',en:'Live glass',targets:['#'+card.id]});}
+ for(const kind of ['text','bg']){
+  const card=panel(kind),page=$('#page-'+kind);
+  const owner=kind==='text'?page.querySelector('.text-inspector80'):page;
+  (owner||page).append(card);
+  w.VarnaUISchema90[kind].splice(1,0,{id:'glass94',fa:'شیشهٔ زنده',en:'Live glass',targets:['#'+card.id]});
+ }
  const settings=el('section','cg-ui-settings94'),uiLabel=el('label','switch-row'),uiOn=el('input');uiOn.type='checkbox';uiLabel.append(uiOn,el('span','switch'),text(el('span'),'شیشهٔ CGSudo در رابط','CGSudo glass interface'));const uiLook=el('select');uiLook.setAttribute('aria-label',t('استایل شیشهٔ رابط','Interface glass look'));D.looks.forEach((l,i)=>{const o=text(el('option'),faLooks[i],l.name);o.value=i;uiLook.append(o);});settings.append(uiLabel,uiLook);$('#headerOptions .header-options-panel').append(settings);
  const uiCanvas=el('canvas','cg-ui-canvas94');uiCanvas.width=360;uiCanvas.height=220;uiCanvas.setAttribute('aria-hidden','true');document.body.append(uiCanvas);let pref={enabled:false,look:0};try{pref={...pref,...JSON.parse(localStorage.getItem('VARNA_CG_UI94')||'{}')};}catch(e){}uiOn.checked=!!pref.enabled;uiLook.value=Math.max(0,Math.min(8,+pref.look||0));
  let uiTimer=0,uiEpoch=0;
