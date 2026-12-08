@@ -567,42 +567,55 @@ html[data-ui85] .pane-fullscreen84>.pane84 .pane-body84 {overflow:auto;}
 html[data-ui85] .pane84 .pane-head84>button:not(.pane-action84) {flex:0 1 auto;padding-inline:.285714rem;}
 html[data-ui85] .pane84 .pane-head84 h2 {flex-basis:7rem;}
 
-/* The caption editor owns the remaining space inside its card. Keep this
-   limit reset with the scrollbar rules outside the presentation layer so
-   earlier non-layered CEP sizing rules cannot bring the fixed list cap back. */
+/* The caption editor owns the remaining space inside its card. */
 #page-text[data-text-workspace80] #captionList {
   max-height: none !important;
-}
-#page-text[data-text-workspace80] :is(#captionList,.text-inspector80,.text-inspector-dialog80) {
-  scrollbar-width: auto;
-  scrollbar-color: auto;
-}
-#page-text[data-text-workspace80] :is(#captionList,.text-inspector80,.text-inspector-dialog80)::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-#page-text[data-text-workspace80] :is(#captionList,.text-inspector80,.text-inspector-dialog80)::-webkit-scrollbar-track {
-  background: transparent;
-}
-#page-text[data-text-workspace80] :is(#captionList,.text-inspector80,.text-inspector-dialog80)::-webkit-scrollbar-thumb {
-  background: var(--studio-control-edge);
-  border-radius: 6px;
-}
-#page-text[data-text-workspace80] :is(#captionList,.text-inspector80,.text-inspector-dialog80)::-webkit-scrollbar-thumb:hover,
-#page-text[data-text-workspace80] :is(#captionList,.text-inspector80,.text-inspector-dialog80)::-webkit-scrollbar-thumb:active {
-  background: var(--studio-mark);
-}
-#page-text[data-text-workspace80] :is(#captionList,.text-inspector80,.text-inspector-dialog80)::-webkit-scrollbar-button {
-  display: none;
 }
 #page-text[data-text-workspace80] #captionList:focus-visible {
   outline: 1px solid var(--studio-focus);
   outline-offset: -1px;
 }
+
+/* Use the same native scrollbar in the workspace, nested panes, and dialogs.
+   Chromium ignores scrollbar pseudo-elements if either standard property is non-auto. */
+html[data-ui77] {
+  --panel-scrollbar-size: 6px;
+}
+@supports selector(::-webkit-scrollbar) {
+  html[data-ui77], html[data-ui77] * {
+    scrollbar-width: auto !important;
+    scrollbar-color: auto !important;
+  }
+  html[data-ui77]::-webkit-scrollbar, html[data-ui77] ::-webkit-scrollbar {
+    width: var(--panel-scrollbar-size);
+    height: var(--panel-scrollbar-size);
+  }
+  html[data-ui77]::-webkit-scrollbar-track, html[data-ui77] ::-webkit-scrollbar-track,
+  html[data-ui77]::-webkit-scrollbar-corner, html[data-ui77] ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  html[data-ui77]::-webkit-scrollbar-thumb, html[data-ui77] ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-system-thumb, var(--ui-color-border));
+    border-radius: var(--panel-scrollbar-size);
+  }
+  html[data-ui77]::-webkit-scrollbar-thumb:hover, html[data-ui77] ::-webkit-scrollbar-thumb:hover,
+  html[data-ui77]::-webkit-scrollbar-thumb:active, html[data-ui77] ::-webkit-scrollbar-thumb:active {
+    background: var(--scrollbar-system-active, var(--ui-color-accent));
+  }
+  html[data-ui77]::-webkit-scrollbar-button, html[data-ui77] ::-webkit-scrollbar-button {
+    display: none;
+  }
+}
 @supports not selector(::-webkit-scrollbar) {
-  #page-text[data-text-workspace80] :is(#captionList,.text-inspector80,.text-inspector-dialog80) {
-    scrollbar-width: thin;
-    scrollbar-color: var(--studio-control-edge) transparent;
+  html[data-ui77], html[data-ui77] * {
+    scrollbar-width: thin !important;
+    scrollbar-color: var(--scrollbar-system-thumb, var(--ui-color-border)) transparent !important;
+  }
+}
+@media (forced-colors: active) {
+  html[data-ui77] {
+    --scrollbar-system-thumb: CanvasText;
+    --scrollbar-system-active: Highlight;
   }
 }
 

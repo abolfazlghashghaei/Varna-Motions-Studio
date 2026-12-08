@@ -27,13 +27,6 @@
   }
   function hide(node){if(node)node.dataset.hidden91='';}
   function field(name){return id(name)?.closest('label,.control');}
-  function markFields(names){
-    for(const name of names){
-      const node=id(name)?.closest('.numeric37');
-      if(node)node.dataset.numericCompact91='';
-      else if(id(name))id(name).dataset.compactField91='';
-    }
-  }
   function moveFields(target,names){
     for(const name of names){
       const node=field(name);
@@ -67,7 +60,6 @@
   // Four Bézier values are scrubbable. The graph still supports pointer and keyboard editing.
   const curveNames=['curveX149','curveY149','curveX249','curveY249'];
   const shapeNames=['shapeFromWidth50','shapeFromHeight50','shapeWidth50','shapeHeight50','shapeDuration50','shapeDelay50','shapeRepeat50'];
-  markFields([...curveNames,...shapeNames]);
   const graph=id('curveEditor49');
   const shape=id('shapeMotion50');
   const curveCard=graph.closest('article');
@@ -230,7 +222,6 @@
   hide($(':scope > .section-note',simple));
   hide($('#motionShowcase small',simple));
   cleanChildren(simple,'.preset small');
-  const detailed=['animIn','animOffset','animOut','animStrength'];
   const precision=field('animIn').closest('details');
   precision.classList.add('line-panel91','task-detail');
   precision.dataset.controlGroup='motion-precision';
@@ -240,7 +231,6 @@
   feel.before(motionColumns);
   motionControls.append(feel,targetRow,precision);
   motionColumns.append(motionControls,motionLibrary);
-  markFields(detailed);
   cleanChildren(feel,'small');
   hide(id('motionSyncHint'));hide(id('motionTargetHint'));
   label($('span',field('animSpeedPreset')),'سرعت','Speed');
@@ -305,7 +295,6 @@
   moveFields(appearance,['bgEngine']);
   field('bgEngine')?.removeAttribute('data-hidden91');
   cleanChildren(bgAnimation,':scope > h2, .bg-description81, .bg-advanced81');
-  for(const node of all('#page-bg .numeric37'))node.dataset.numericCompact91='';
   for(const node of all('#page-bg .gradient-handle-editor'))hide(node);
   // Fold glass-only optical controls while leaving the same common settings visible.
   const glass=id('aeGlassControls');if(glass)glass.open=false;
@@ -315,8 +304,6 @@
   const oldAlign=align.parentElement;
   $('.vp-fields89',inspector).before(align);hide(oldAlign);
   label($('strong span',align),'تراز در کامپوزیشن','Align to composition');
-  const alignmentMargin=$('.context-margin90 .numeric37',align);
-  if(alignmentMargin)alignmentMargin.dataset.numericCompact91='';
   const tableTimeline=id('tablePreviewTime').closest('.table-timeline');
   id('tableFollowPlayhead').checked=false;
   hide($('.vp-time89',id('tableViewport89')));
@@ -337,7 +324,6 @@
   hide($('#tableSelectedLabel',tableEditor.closest('article')));
   if(aeOptions){aeOptions.append(tableTimeline);label($('summary',aeOptions),'فریم و زمان‌بندی','Frame and timeline');}
   label(tableEditor,'ویرایش خانه‌های جدول','Edit table cells','aria-label');
-  for(const node of all('#page-table .numeric37'))node.dataset.numericCompact91='';
 
   const outputOptions=disclosure('تنظیمات پیشرفتهٔ خروجی','Advanced output settings');
   outputOptions.id='outputOptions91';
@@ -499,32 +485,17 @@
   }
 
   document.addEventListener('varna:language52',()=>labels.forEach(update=>update()));
-  // UI92: a value already supports typing, dragging and keyboard edits. Hide
-  // redundant arrow grips/range mirrors, retaining real geometry/time/gradient
-  // handles. Original input nodes, IDs and listeners are never removed.
-  function compactNumbers92(root){
-    if(root.matches?.('.numeric37'))root.dataset.numericCompact91='';
-    for(const group of all('.numeric37',root))group.dataset.numericCompact91='';
-  }
-  compactNumbers92(document);
-  new MutationObserver(records=>{
-    for(const record of records)for(const node of record.addedNodes){
-      if(node.nodeType===1)compactNumbers92(node);
-    }
-  }).observe(document.getElementById('workspace'),{childList:true,subtree:true});
-
-  // Deep links to a native range must reveal a real, keyboard-focusable slider.
-  // Normal navigation keeps the supplied compact numeric presentation.
+  // Deep links can reveal the original slider or grip when they target it.
   const reveal91=w.VarnaUI.reveal,expandedRanges91=new Set();
   w.VarnaUI.reveal=function(target){
-    if(target?.matches('input[type=range],.numeric37-handle')){
-      const group=target.closest('[data-numeric-compact91]');
-      if(group){group.removeAttribute('data-numeric-compact91');expandedRanges91.add(group);}
+    if(target?.matches('.numeric37-slider,.numeric37-handle')){
+      const group=target.closest('.numeric37');
+      if(group){group.dataset.numericExpanded91='';expandedRanges91.add(group);}
     }
     return reveal91.apply(this,arguments);
   };
   document.addEventListener('varna:page',()=>{
-    for(const group of expandedRanges91)group.dataset.numericCompact91='';
+    for(const group of expandedRanges91)delete group.dataset.numericExpanded91;
     expandedRanges91.clear();
   });
   // Attribute equivalents keep contextual selectors usable in Chromium 99 CEP.

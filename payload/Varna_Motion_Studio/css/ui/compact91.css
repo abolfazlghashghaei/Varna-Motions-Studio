@@ -4,17 +4,22 @@
     --compact-gap91:4px;
     --compact-field91:32px;
   }
-  html[data-ui91] body[data-flow-shell77] [data-numeric-compact91].numeric37 {
+  /* The editable value owns the whole field unless a link explicitly opens the slider. */
+  html[data-ui91] .numeric37:not([data-numeric-expanded91]) {
     display:grid !important; grid-template-columns:minmax(0,1fr) !important;
-    min-width:0 !important; width:100% !important; min-height:var(--compact-field91) !important;
-    padding:0 !important;
+    min-width:0 !important; width:100% !important; min-height:var(--compact-field91,32px) !important;
+    height:auto !important; gap:0 !important; padding:0 !important;
   }
-  html[data-ui91] body[data-flow-shell77] [data-numeric-compact91] > .numeric37-value {
-    width:100% !important; min-width:0 !important; height:var(--compact-field91) !important;
-    min-height:var(--compact-field91) !important; cursor:ew-resize; padding:0 4px !important;
+  html[data-ui91] .numeric37:not([data-numeric-expanded91]) > .numeric37-value {
+    box-sizing:border-box; inline-size:100% !important; min-inline-size:0 !important; max-inline-size:100% !important;
+    min-height:var(--compact-field91,32px) !important; margin:0 !important;
+    cursor:ew-resize; padding:0 4px !important;
     font-variant-numeric:tabular-nums; text-align:center;
   }
-  html[data-ui91] body[data-flow-shell77] [data-numeric-compact91] > :is(.numeric37-slider,.numeric37-handle) {
+  html[data-ui91] .numeric37:not([data-numeric-expanded91]) > .numeric37-value:focus {
+    cursor:text;
+  }
+  html[data-ui91] .numeric37:not([data-numeric-expanded91]) > :is(.numeric37-slider,.numeric37-handle) {
     display:none !important;
   }
   html[data-ui91] body[data-flow-shell77] .line-panel91,

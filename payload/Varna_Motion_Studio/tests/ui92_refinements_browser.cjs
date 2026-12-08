@@ -45,7 +45,7 @@ assert.equal(particle.x,0);assert.equal(particle.progress,1);
  // Default numeric controls reclaim the auxiliary grip/range space. Real canvas,
  // table row/column, curve, timeline and paired gradient handles remain available.
  await p.evaluate(()=>{const e=document.getElementById('themePreset50');e.value='original';e.dispatchEvent(new Event('change',{bubbles:true}));VarnaUI.open('motion');});
- assert.equal(await p.locator('#animIn').locator('..').getAttribute('data-numeric-compact91'),'');
+ assert.equal(await p.locator('#animIn').locator('..').getAttribute('data-numeric-expanded91'),null);
  assert.equal(await p.locator('#animIn').locator('..').locator('.numeric37-handle').isVisible(),false);
  await p.evaluate(()=>VarnaUI.reveal(document.getElementById('animIn')));const input=p.locator('#animIn');await input.fill('0.7');await input.press('Tab');assert.equal(await input.inputValue(),'0.7');
  await p.evaluate(()=>{VarnaUI.open('table');VarnaUI.tab('table','look');});

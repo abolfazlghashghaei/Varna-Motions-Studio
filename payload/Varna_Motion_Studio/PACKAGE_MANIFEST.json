@@ -37263,18 +37263,18 @@
     },
     {
       "path": "css/ui/compact91.css",
-      "bytes": 18844,
-      "sha256": "5fee034a197d8d5b354d11de83f9761a935ca099a6c63b95d83b1902f525cb91"
+      "bytes": 19115,
+      "sha256": "fde875c24a95645260e79a21489ba3ecdbb725b16f7206e7fb58e677c3a80b3f"
     },
     {
       "path": "css/ui/context90.css",
-      "bytes": 6147,
-      "sha256": "590327bafb9eb879a102b82bb7e72b62a9158b8dfc9130d345dc3b764fa21775"
+      "bytes": 6181,
+      "sha256": "d713ecd628c59e6fb8191e90d5c401dda1618063d3f325248ef60b7029661cf2"
     },
     {
       "path": "css/ui/flow77.css",
-      "bytes": 61607,
-      "sha256": "6bbecf9c43397559e8c6baf474f0dae5622dca9e41541bc46976049aec33c553"
+      "bytes": 61863,
+      "sha256": "d64e05c642239d13f33693bdd727cb8021773e146e3c557070618d0f50b0f2ba"
     },
     {
       "path": "css/ui/pilot-b69.css",
@@ -38038,8 +38038,8 @@
     },
     {
       "path": "js/compact91.js",
-      "bytes": 32366,
-      "sha256": "f91e01b6455008f2a113739bcdb107f59b4b10d179e35ef38709e2c4f206c107"
+      "bytes": 30913,
+      "sha256": "424fef98c5b950bdf80560c9f9749b0eaef8f8069a9ae5e7083013cb3a1b10e9"
     },
     {
       "path": "js/context90.js",
@@ -39507,6 +39507,11 @@
       "sha256": "0a61e369a2c71d16e6fced7bc7d827ddd173e60b43209ca759490262f4a4802e"
     },
     {
+      "path": "tests/ui91_compact_controls_browser.cjs",
+      "bytes": 8645,
+      "sha256": "3c4f58c6eb293e0b06edab35adaaf52fd3d70ee98a5fdb236ebb6afa193f95d7"
+    },
+    {
       "path": "tests/ui91_integration_browser.cjs",
       "bytes": 6392,
       "sha256": "ed6c288b2450e9ffbe2c6b6d0ecdade556b1effbf94f5c6ba64663d3e4eb9af2"
@@ -39543,8 +39548,8 @@
     },
     {
       "path": "tests/ui92_refinements_browser.cjs",
-      "bytes": 8126,
-      "sha256": "1ea977c7f9a922679b4a5f399ef9cda61bd9a125c8d51f21abfb747ee1d759a0"
+      "bytes": 8129,
+      "sha256": "e92bc186f49721e691faf0549a86277d9ab733a3a624f7c80278a97ab3f05f03"
     },
     {
       "path": "tests/user_library81_browser.cjs",

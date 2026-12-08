@@ -60,8 +60,8 @@
   html[data-ui90] body[data-flow-shell77] #tableViewport89 .table-timeline .action-inline {
     display:flex !important; flex-wrap:wrap !important; gap:5px !important;
   }
-  html[data-ui90] body[data-flow-shell77] #tableAlignment48 .numeric37 { grid-template-columns:minmax(0,1fr) 30px !important; }
-  html[data-ui90] body[data-flow-shell77] #tableAlignment48 .numeric37-slider {
+  html[data-ui90]:not([data-ui91]) body[data-flow-shell77] #tableAlignment48 .numeric37 { grid-template-columns:minmax(0,1fr) 30px !important; }
+  html[data-ui90]:not([data-ui91]) body[data-flow-shell77] #tableAlignment48 .numeric37-slider {
     display:none !important;
   }
   html[data-ui90] body[data-flow-shell77] #tableAlignment48 .context-margin90 {
