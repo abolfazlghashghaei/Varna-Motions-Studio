@@ -320,7 +320,7 @@ html[data-ui77] {
   body[data-flow-shell77] .text-library80 .caption-list-card>.card-title {display:flex !important;flex-wrap:wrap;flex:none;gap:.4rem;margin:0 !important;}
   body[data-flow-shell77] .text-library80 .caption-list-card .caption-follow-head {display:flex;flex-wrap:wrap;gap:.4rem;}
   body[data-flow-shell77] .text-library80 .caption-search {margin:0 !important;flex:none;}
-  body[data-flow-shell77] .text-library80 #captionList {flex:1;min-height:0 !important;max-height:none !important;height:auto !important;overflow:auto !important;display:flex !important;flex-direction:column;gap:.5rem;padding:.15rem;overscroll-behavior:contain;scrollbar-gutter:stable;}
+  body[data-flow-shell77] .text-library80 #captionList {flex:1;min-height:0 !important;height:auto !important;overflow:auto !important;display:flex !important;flex-direction:column;gap:.5rem;padding:.15rem;overscroll-behavior:contain;scrollbar-gutter:stable;}
   .text-editor-head80 {min-width:0;padding:.6rem;border:1px solid var(--flow-edge78,var(--ui-color-border));border-radius:var(--flow-radius77);background:var(--flow-card78,var(--ui-color-surface));display:grid;gap:.4rem;}
   .text-editor-bar80 {display:flex;align-items:center;gap:.4rem;min-width:0;}
   .text-counter80 {margin-inline-end:auto;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;min-width:0;}
@@ -566,6 +566,45 @@ html[data-ui85] .pane84[data-pane-natural85] .pane-body84 {overflow:visible;}
 html[data-ui85] .pane-fullscreen84>.pane84 .pane-body84 {overflow:auto;}
 html[data-ui85] .pane84 .pane-head84>button:not(.pane-action84) {flex:0 1 auto;padding-inline:.285714rem;}
 html[data-ui85] .pane84 .pane-head84 h2 {flex-basis:7rem;}
+
+/* The caption editor owns the remaining space inside its card. Keep this
+   limit reset with the scrollbar rules outside the presentation layer so
+   earlier non-layered CEP sizing rules cannot bring the fixed list cap back. */
+#page-text[data-text-workspace80] #captionList {
+  max-height: none !important;
+}
+#page-text[data-text-workspace80] :is(#captionList,.text-inspector80,.text-inspector-dialog80) {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+#page-text[data-text-workspace80] :is(#captionList,.text-inspector80,.text-inspector-dialog80)::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+#page-text[data-text-workspace80] :is(#captionList,.text-inspector80,.text-inspector-dialog80)::-webkit-scrollbar-track {
+  background: transparent;
+}
+#page-text[data-text-workspace80] :is(#captionList,.text-inspector80,.text-inspector-dialog80)::-webkit-scrollbar-thumb {
+  background: var(--studio-control-edge);
+  border-radius: 6px;
+}
+#page-text[data-text-workspace80] :is(#captionList,.text-inspector80,.text-inspector-dialog80)::-webkit-scrollbar-thumb:hover,
+#page-text[data-text-workspace80] :is(#captionList,.text-inspector80,.text-inspector-dialog80)::-webkit-scrollbar-thumb:active {
+  background: var(--studio-mark);
+}
+#page-text[data-text-workspace80] :is(#captionList,.text-inspector80,.text-inspector-dialog80)::-webkit-scrollbar-button {
+  display: none;
+}
+#page-text[data-text-workspace80] #captionList:focus-visible {
+  outline: 1px solid var(--studio-focus);
+  outline-offset: -1px;
+}
+@supports not selector(::-webkit-scrollbar) {
+  #page-text[data-text-workspace80] :is(#captionList,.text-inspector80,.text-inspector-dialog80) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--studio-control-edge) transparent;
+  }
+}
 
 /* Alignment is one compact tool row, not another framed card. */
 body[data-flow-shell77] .align-panel48 {gap:var(--ui-space-2);margin:.142857rem 0;padding:0;border:0;border-radius:0;background:transparent;}

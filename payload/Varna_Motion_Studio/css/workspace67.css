@@ -2,7 +2,7 @@ body.workbench66 .workspace-paged67{display:none!important}
 .workspace-pager67{display:flex;align-items:center;gap:5px;justify-content:space-between;margin:0 0 7px;position:relative;z-index:6}
 .workspace-pager67 select{flex:1;min-width:0;font-size:11px!important;height:28px!important;min-height:28px!important;padding:3px!important}
 .workspace-pager67 button{padding:3px 7px!important;min-height:28px!important;font-size:10px!important}
-body.workbench66 .page:not(#page-table) .caption-list,body.workbench66 .page:not(#page-table) #logBox{max-height:150px!important;overflow:auto}
+body.workbench66 .page:not(#page-table):not([data-text-workspace80]) .caption-list,body.workbench66 .page:not(#page-table) #logBox{max-height:150px!important;overflow:auto}
 body.workbench66 .page .scene-preview40{position:relative!important;top:auto!important}
 body.workbench66 .page .scene-stage40,body.workbench66 .page #sceneStage40{height:180px!important;min-height:100px!important}
 body.workbench66 .page #wordList,body.workbench66 .page .word-chips48{max-height:100px;overflow:auto}

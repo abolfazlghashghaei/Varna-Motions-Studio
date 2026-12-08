@@ -11,7 +11,13 @@ function label(node,fa,english){labels.push([node,fa,english]);node.textContent=
 function action(fa,english,icon,handler){const b=el('button','btn secondary text80-action');b.type='button';b.title=en()?english:fa;b.setAttribute('aria-label',b.title);b.dataset.fa80=fa;b.dataset.en80=english;const mark=el('span');mark.setAttribute('aria-hidden','true');mark.innerHTML=w.VarnaIcons30?.[icon]||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';b.append(mark);b.onclick=handler;return b;}
 const listHolder=library.closest('details.flow-section77'),editHolder=live.closest('details.flow-section77');
 const viewport=el('div','text-workbench80'),aside=el('aside','text-library80'),editor=el('section','text-editor80');
-viewport.dataset.textViewport80='true';aside.setAttribute('aria-label',en()?'Caption list':'فهرست زیرنویس‌ها');
+viewport.dataset.textViewport80='true';
+const listTitle=$('.card-title b',library);
+listTitle.id='captionListTitle80';
+aside.setAttribute('aria-labelledby',listTitle.id);
+list.tabIndex=0;
+list.setAttribute('role','group');
+list.setAttribute('aria-labelledby',listTitle.id);
 listHolder.remove();editHolder.remove();aside.append(library);listHolder.remove();editor.append(live);editHolder.remove();
 const header=el('section','text-editor-head80'),bar=el('div','text-editor-bar80'),counter=el('output','text-counter80');counter.dir='auto';
 const previous=action('کپشن قبلی','Previous caption','arrow-right',()=>$('#prevCaption').click()),next=action('کپشن بعدی','Next caption','chevron-left',()=>$('#nextCaption').click());
@@ -38,7 +44,7 @@ const remainingPage=Array.from(page.children);for(const n of remainingPage)inspe
 live.append(header,inspector,dialog);viewport.append(aside,editor);page.append(viewport);page.dataset.textWorkspace80='true';
 let mode='',queued=0,lastSelected=null,selectionFrame=0;
 function active(){return w.VarnaUI.current()==='text';}
-function localize(){for(const [n,fa,english]of labels)if(n.isConnected)n.textContent=en()?english:fa;for(const b of [previous,next,settings,close,grow83,spellShortcut83]){const value=en()?b.dataset.en80:b.dataset.fa80;b.title=value;b.setAttribute('aria-label',value);}input.setAttribute('aria-label',en()?'Edit selected caption':'ویرایش متن انتخاب‌شده');if(spell){const toggle=$('#text55-enabled')?.closest('label')?.querySelector('span');if(toggle)toggle.textContent=en()?'Offline correction':'اصلاح آفلاین';const check=$('#text55Review');if(check)check.textContent=en()?'Review words':'بررسی واژه‌ها';}const title=library.querySelector('.card-title b');if(title)title.textContent=en()?'Captions':'فهرست زیرنویس‌ها';}
+function localize(){for(const [n,fa,english]of labels)if(n.isConnected)n.textContent=en()?english:fa;for(const b of [previous,next,settings,close,grow83,spellShortcut83]){const value=en()?b.dataset.en80:b.dataset.fa80;b.title=value;b.setAttribute('aria-label',value);}input.setAttribute('aria-label',en()?'Edit selected caption':'ویرایش متن انتخاب‌شده');if(spell){const toggle=$('#text55-enabled')?.closest('label')?.querySelector('span');if(toggle)toggle.textContent=en()?'Offline correction':'اصلاح آفلاین';const check=$('#text55Review');if(check)check.textContent=en()?'Review words':'بررسی واژه‌ها';}listTitle.textContent=en()?'Captions':'فهرست زیرنویس‌ها';}
 function syncSelection(){if(!active())return;const g=S.current(),i=g?S.groupIndex(g.id):-1,value=(i+1)+' / '+S.groups.length;if(counter.textContent!==value)counter.textContent=value;previous.disabled=i<=0;next.disabled=i<0||i>=S.groups.length-1;
  if(lastSelected!==g?.id){lastSelected=g?.id;cancelAnimationFrame(selectionFrame);selectionFrame=requestAnimationFrame(()=>{const row=all('.caption-row',list).find(n=>n.dataset.id===String(lastSelected));if(!row)return;const a=list.getBoundingClientRect(),b=row.getBoundingClientRect();if(b.top<a.top)list.scrollTop-=a.top-b.top;else if(b.bottom>a.bottom)list.scrollTop+=b.bottom-a.bottom;});}
 }

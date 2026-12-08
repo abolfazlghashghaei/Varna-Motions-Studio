@@ -37273,8 +37273,8 @@
     },
     {
       "path": "css/ui/flow77.css",
-      "bytes": 59883,
-      "sha256": "bba26e9791c519a4a91f77f273dbf4fe888de42a1a6dddf653cc29bbf57f35c0"
+      "bytes": 61607,
+      "sha256": "6bbecf9c43397559e8c6baf474f0dae5622dca9e41541bc46976049aec33c553"
     },
     {
       "path": "css/ui/pilot-b69.css",
@@ -37388,8 +37388,8 @@
     },
     {
       "path": "css/workspace67.css",
-      "bytes": 9079,
-      "sha256": "54d164872686b592aa005d453f7f81058206a718b679e7edab314ca12688869d"
+      "bytes": 9108,
+      "sha256": "4b463d73b5bd1de6d4604af0b9b81d848d89e30c248b3907ffe035b95c012be3"
     },
     {
       "path": "docs/ASSET_AUDIT.json",
@@ -38403,8 +38403,8 @@
     },
     {
       "path": "js/text-workspace80.js",
-      "bytes": 9739,
-      "sha256": "91d3fb62224ef95b28fd99615f6a1105380e2f6b82073a0cfe4c9c2caab7c06a"
+      "bytes": 9829,
+      "sha256": "41b6d0ceb23c9934245722edd31257be2c34964087719d616e5bd95758b4bece"
     },
     {
       "path": "js/text55-core.js",
@@ -39500,6 +39500,11 @@
       "path": "tests/ui85_layout_browser.cjs",
       "bytes": 5294,
       "sha256": "e9bbd9e1fd5e7d5108adfe21918627c9ba515b88ca51c6ff99cf925eeb357d79"
+    },
+    {
+      "path": "tests/ui91_caption_scroll_browser.cjs",
+      "bytes": 5952,
+      "sha256": "0a61e369a2c71d16e6fced7bc7d827ddd173e60b43209ca759490262f4a4802e"
     },
     {
       "path": "tests/ui91_integration_browser.cjs",
