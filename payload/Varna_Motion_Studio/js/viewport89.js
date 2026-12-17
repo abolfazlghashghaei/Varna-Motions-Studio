@@ -1023,13 +1023,18 @@
   if(w.ResizeObserver)new ResizeObserver(classify).observe(shell);else w.addEventListener('resize',classify);
   new MutationObserver(classify).observe(shell,{attributes:true,attributeFilter:['data-dock86','data-quick87']});
   const themes=$('#uiTheme');
-  const theme=control('◐','◐',()=>{
+  const theme=node('button','vp-button89 vp-theme89');
+  theme.type='button';
+  theme.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" fill="none"/><path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor"/></svg>';
+  theme.addEventListener('click',()=>{
     themes.value=(document.body.dataset.theme==='light'||document.body.dataset.theme==='silver')?'dark':'light';
     if(!themes.value)themes.value='mid';
     themes.dispatchEvent(new Event('change',{bubbles:true}));
   });
   nameFor(theme,'جابه‌جایی تم روشن و تیره','Toggle light and dark theme');
-  theme.classList.add('vp-theme89');
+  const themeTitle=()=>{theme.title=theme.getAttribute('aria-label');};
+  themeTitle();
+  document.addEventListener('varna:language52',themeTitle);
   const headerSettings=$('#headerOptions .header-options-panel');
   function placeTheme(){
     const parent=shell.clientWidth<440?headerSettings:context;

@@ -52,7 +52,10 @@
     const muted = readable(read('--u-muted', text), [surface, field], 4.5);
     const action = read('--u-accent', light ? darkInk : lightInk);
     const onAction = readable(ratio(darkInk, action) > ratio(lightInk, action) ? darkInk : lightInk, [action], 4.5);
-    const soft = action.map((channel, i) => Math.round(channel * .12 + surface[i] * .88));
+    const mix = (a,b,t) => a.map((v,i) => Math.round(v+(b[i]-v)*t));
+    const soft = mix(surface,action,.14);
+    // Opaque chrome avoids stacking translucent layers on CEP's software renderer.
+    const raised = mix(surface,field,.54);
     const accent = readable(action, [surface, field, soft], 4.5);
     const border = surface.map((channel, i) => Math.round(channel * .65 + muted[i] * .35));
     const seed = role => read('--ui-seed-' + role + (light ? '-light' : '-dark'), light ? darkInk : lightInk);
@@ -66,6 +69,11 @@
       '--ui-color-accent': accent,
       '--ui-color-on-accent': bestInk([accent]),
       '--ui-color-soft': soft,
+      '--labs-pane': raised,
+      '--labs-rule': mix(surface,muted,.18),
+      '--labs-edge': mix(field,muted,.35),
+      '--labs-hover': mix(field,accent,.13),
+      '--labs-pressed': mix(field,accent,.22),
       '--ui-color-border': readable(border, [surface, field], 3),
       '--ui-color-focus': readable(action, [surface, field], 3),
       '--ui-color-success': readable(seed('success'), [surface, field], 4.5),
@@ -74,6 +82,7 @@
     };
     for (const [name, value] of Object.entries(values)) body.style.setProperty(name, css(value));
     body.dataset.uiColorScheme68 = light ? 'light' : 'dark';
+    body.toggleAttribute('data-labs-default', !body.style.getPropertyValue('--u-accent'));
   }
   document.addEventListener('varna:palette50', refresh);
   new MutationObserver(refresh).observe(body, {attributes: true, attributeFilter: ['data-theme']});

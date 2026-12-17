@@ -344,6 +344,20 @@ function writeCaptionText(entry,group){
   text.captionMarkup=markup;
  }
 }
+function namePlayback(play,number,english){
+ const label=(english?'Play caption ':'پخش کپشن ')+number;
+ if(play.getAttribute('aria-label')!==label){
+  play.setAttribute('aria-label',label);
+  play.title=english?'Play this range in After Effects':'پخش همین بازه در After Effects';
+ }
+}
+document.addEventListener('varna:language52',()=>{
+ const english=window.VarnaI18n52?.language()==='en';
+ for(const entry of captionList.children){
+  const play=entry.querySelector('.caption-play');
+  if(play)namePlayback(play,Number(entry.querySelector('.caption-number80').textContent),english);
+ }
+});
 function renderCaptions(changedGroup){
  const query=C.key($('#captionSearch')?.value||'');
  const editedEntry=changedGroup&&!query?captionList.querySelector('.caption-row[data-id="'+changedGroup.id+'"]')?.parentElement:null;
@@ -353,6 +367,7 @@ function renderCaptions(changedGroup){
   return;
  }
  const entries=new Map(Array.from(captionList.children,entry=>[entry.querySelector('.caption-row')?.dataset.id,entry]));
+ const english=window.VarnaI18n52?.language()==='en';
  const scrollTop=captionList.scrollTop,count=S.groups.length+' کپشن';
  if($('#captionCount').textContent!==count)$('#captionCount').textContent=count;
  let next=captionList.firstElementChild;
@@ -362,16 +377,14 @@ function renderCaptions(changedGroup){
   let entry=entries.get(id);
   if(!entry){
    entry=document.createElement('div');entry.className='caption-entry';
-   entry.innerHTML='<button type="button" class="caption-row"><b class="caption-number80"></b><span class="caption-body80" dir="auto"></span><small class="caption-time80" dir="ltr"><time></time> → <time></time></small></button><button type="button" class="caption-play">▶</button>';
+   entry.innerHTML='<button type="button" class="caption-row"><b class="caption-number80"></b><span class="caption-body80" dir="auto"></span><small class="caption-time80" dir="ltr"><time></time> → <time></time></small></button><button type="button" class="caption-play"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 3a1 1 0 0 1 1.5-.86l8 5a1 1 0 0 1 0 1.72l-8 5A1 1 0 0 1 4 13Z"/></svg></button>';
    entry.querySelector('.caption-row').dataset.id=id;
-   entry.querySelector('.caption-play').title='پخش همین بازه در After Effects';
   }
   const row=entry.querySelector('.caption-row'),times=row.querySelectorAll('time');
   row.classList.toggle('active',g.id===S.selectedId);row.classList.toggle('multi-selected',selectedGroups.has(g.id));
   const parts=[[row.querySelector('b'),String(number).padStart(3,'0')],[times[0],fmt(S.groupStart(g))],[times[1],fmt(S.groupEnd(g))]];
   for(const [element,value] of parts)if(element.textContent!==value)element.textContent=value;
-  const play=entry.querySelector('.caption-play'),playLabel='پخش کپشن '+number;
-  if(play.getAttribute('aria-label')!==playLabel)play.setAttribute('aria-label',playLabel);
+  namePlayback(entry.querySelector('.caption-play'),number,english);
   writeCaptionText(entry,g);
   if(entry!==next)captionList.insertBefore(entry,next);
   next=entry.nextElementSibling;
@@ -671,9 +684,35 @@ function previewTokens(mode){
  return '<span style="--i:0">VARNA MOTION</span>';
 }
 function motionPresetLabel(value){const raw=String(value||'none').replace(/^mirror:/,'');const b=document.querySelector('.preset[data-preset="'+raw+'"] b');return b?b.textContent:(raw==='none'?'بدون موشن':raw);}
-function refreshMotionCardSelection(){const phase=$('#motionTargetPhase')?.value||'intro',intro=$('#animIntroPreset')?.value||'none',outRaw=String($('#animOutroPreset')?.value||'none').replace(/^mirror:/,'');$$('.preset[data-preset]').forEach(x=>{const v=x.dataset.preset||'none',active=phase==='intro'?v===intro:(phase==='outro'?v===outRaw:(v===intro&&v===outRaw));x.classList.toggle('active',active);});if($('#motionTargetHint'))$('#motionTargetHint').textContent=phase==='intro'?'کارت انتخابی روی شروع متن · IN اعمال می‌شود.':phase==='outro'?'کارت انتخابی روی پایان متن · OUT اعمال می‌شود.':'همین موشن با رفتار ورود و خروج متناظر روی IN + OUT اعمال می‌شود.';if($('#motionIntroName'))$('#motionIntroName').textContent=motionPresetLabel(intro);if($('#motionOutroName'))$('#motionOutroName').textContent=motionPresetLabel(outRaw);toggleTypewriterOptions();}
+function refreshMotionCardSelection(){const phase=$('#motionTargetPhase')?.value||'intro',intro=$('#animIntroPreset')?.value||'none',outRaw=String($('#animOutroPreset')?.value||'none').replace(/^mirror:/,'');$$('.preset[data-preset]').forEach(x=>{const v=x.dataset.preset||'none',active=phase==='intro'?v===intro:(phase==='outro'?v===outRaw:(v===intro&&v===outRaw));x.classList.toggle('active',active);if(x.getAttribute('aria-pressed')!==String(active))x.setAttribute('aria-pressed',String(active));});if($('#motionTargetHint'))$('#motionTargetHint').textContent=phase==='intro'?'کارت انتخابی روی شروع متن · IN اعمال می‌شود.':phase==='outro'?'کارت انتخابی روی پایان متن · OUT اعمال می‌شود.':'همین موشن با رفتار ورود و خروج متناظر روی IN + OUT اعمال می‌شود.';if($('#motionIntroName'))$('#motionIntroName').textContent=motionPresetLabel(intro);if($('#motionOutroName'))$('#motionOutroName').textContent=motionPresetLabel(outRaw);toggleTypewriterOptions();}
+// Small static path diagrams remain legible with reduced motion and do not
+// add animation timers. The full motion preview still uses the preset engine.
+function motionSymbol(mode,preset){
+ const action=mode.split('-').pop();
+ const paths={
+  none:'M4 7H32', fade:'M4 7h1m4 0h3m4 0h5m4 0h7',
+  rise:'M4 11C19 11 12 3 32 3', drop:'M4 3C19 3 12 11 32 11',
+  left:'M4 7H32M10 2L4 7l6 5', right:'M4 7H32M26 2l6 5-6 5',
+  spread:'M3 7h30M8 3 3 7l5 4M28 3l5 4-5 4', split:'M3 10 16 4m4 0 13 6',
+  scale:'M4 7Q28 7 32 2M4 7Q28 7 32 12',
+  zoom:'M4 2Q10 7 32 7M4 12Q10 7 32 7',
+  blur:'M7 5v4m5-6v8m5-10v12m5-10v8m5-6v4',
+  focus:'M12 2H7v10h5m12-10h5v10h-5M16 7h4',
+  stagger:'M4 11h8V7h10V3h10', cascade:'M4 3h8v4h10v4h10',
+  swing:'M4 2Q18 22 32 2', wave:'M3 7Q7-3 11 7T19 7T27 7T35 7',
+  bounce:'M3 11Q10-8 17 11Q22 1 27 11Q30 6 33 11',
+  elastic:'M3 11C12 11 10-5 18 5S24 3 29 6L33 6',
+  rotate:'M4 10Q18-5 32 10M26 10h6V4',
+  flow:'M3 8Q10-3 18 7T33 6'
+ };
+ const key=preset==='microBounce'?'bounce':preset==='floatIn'?'flow':action;
+ return '<svg viewBox="0 0 36 14" aria-hidden="true"><path d="'+(paths[key]||paths.spread)+'"/></svg>';
+}
 function decorateMotionCards(){
- $$('.preset[data-preset]').forEach(btn=>{if(btn.querySelector('.motion-card-preview'))return;const preset=btn.dataset.preset||'fade',mode=motionPreviewMode(preset,false),pv=document.createElement('span');pv.className='motion-card-preview mp-'+mode;pv.innerHTML='<span class="motion-card-preview-inner">'+previewTokens(mode)+'</span>';if(btn.insertBefore)btn.insertBefore(pv,btn.firstChild);});
+ $$('.preset[data-preset]').forEach(btn=>{if(btn.querySelector('.motion-card-preview'))return;const preset=btn.dataset.preset||'fade',mode=motionPreviewMode(preset,false),pv=document.createElement('span');const symbol=btn.querySelector('i');
+ if(symbol){symbol.setAttribute('aria-hidden','true');symbol.innerHTML=motionSymbol(mode,preset);}
+ pv.setAttribute('aria-hidden','true');
+ pv.className='motion-card-preview mp-'+mode;pv.innerHTML='<span class="motion-card-preview-inner">'+previewTokens(mode)+'</span>';if(btn.insertBefore)btn.insertBefore(pv,btn.firstChild);});
 }
 function showMotionSample(btn){const stage=$('#motionShowcase .motion-showcase-stage');if(!stage||!btn)return;const mode=motionPreviewMode(btn.dataset.preset||'fade',false),preview=document.createElement('span');preview.className='motion-card-preview mp-'+mode;preview.innerHTML='<span class="motion-card-preview-inner">'+previewTokens(mode)+'</span>';stage.replaceChildren(preview);$('#motionShowcaseName').textContent=btn.querySelector('b')?.textContent||'موشن';}
 function initMotionGallery(){const cards=$$('.ghaf-motion-presets .preset[data-preset]');function filter(category){$$('.motion-category-tabs [data-motion-cat]').forEach(b=>{b.classList.toggle('active',b.dataset.motionCat===category);b.setAttribute('aria-pressed',String(b.dataset.motionCat===category));});let visible=0;cards.forEach(b=>{const group=b.dataset.motionCat||'clean',name=b.dataset.preset||'',sub=/^acWord/.test(name)?'composer-word':/^acChar/.test(name)?'composer-char':/^acLine/.test(name)?'composer-line':'';b.hidden=!(category==='all'||category===group||category===sub);if(!b.hidden)visible++;});const chosen=cards.find(x=>x.classList.contains('active')&&!x.hidden)||cards.find(x=>!x.hidden);showMotionSample(chosen);localStorage.setItem('VARNA_MOTION_CATEGORY',category);}

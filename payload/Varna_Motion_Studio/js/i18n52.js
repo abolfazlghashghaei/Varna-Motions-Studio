@@ -485,6 +485,192 @@ Seed · منفی یعنی تصادفی|Seed · negative for random
 حافظه|Memory
 حذف همه|Delete all
 بازگشت|Back
+اندازهٔ رابط کاربری|Interface size
+متناسب با فضای پنل|Fit to panel
+فاصلهٔ کنترل‌ها|Control spacing
+فشرده|Compact
+بازگشت به نمایش خودکار|Reset to auto
+تنظیم متن و بک‌گراند|Text and background
+پیش‌نمایش آماده نیست|Preview unavailable
+منبع ویدیو / صوت|Video or audio source
+منبع تشخیص گفتار|Speech source
+صدای خروجی کامپوزیشن فعال|Active comp audio
+فقط فایل لایهٔ انتخابی|Selected layer file
+محدودهٔ کامپوزیشن|Composition range
+تمام کامپوزیشن|Entire composition
+محدودهٔ Work Area|Work area
+خواندن کامپوزیشن فعال|Read active comp
+منبع را بخوان یا «شروع» را بزن.|Read the source or press Start.
+وارد کردن متن‌های Timeline|Import timeline text
+بدون Whisper|No Whisper
+محدوده Import|Import range
+همه Text Layerها|All text layers
+خروجی‌های قبلی Varna هم وارد شوند|Include earlier Varna layers
+دنبال‌کردن Playhead|Follow playhead
+ویرایش زنده|Live editing
+Preview روی Timeline|Timeline preview
+زمان‌بندی متن انتخاب‌شده|Caption timing
+پایان|End
+کوتاه|Short
+معمولی|Normal
+بلند|Long
+شروع نمایش|Show from
+زمان ورود متن|In time
+زمان خروج متن|Out time
+فقط انتخاب‌شده|Selection
+همه کپشن‌ها|All captions
+موشن‌های آماده|Presets
+تنظیمات پیشرفته AE|AE controls
+متعادل|Balanced
+سریع و تیز|Fast
+نرم و حرفه‌ای|Smooth
+دقیق / دستی|Manual
+ظریف|Subtle
+پررنگ|Strong
+اعمال موشن روی|Motion target
+شروع متن|Start
+پایان متن|End
+هر دو|Both
+بدون موشن|No motion
+ساده|Basic
+پویا|Dynamic
+خبری|News
+کلمه|Word
+حرف|Letter
+خط|Line
+مدل بک‌گراند|Background style
+بکگراند دیفالت|Default background
+شیشهٔ مایع|Liquid glass
+شفاف|Clear
+مات|Matte
+دودی|Smoked
+ترکیب با AE Glass|Combine with AE Glass
+فعال‌سازی پس‌زمینه|Enable background
+اعمال روی|Apply to
+رشد با تایپ|Grow as typed
+شفافیت مستقل از متن|Separate opacity
+پیوند موشن با متن|Link to text
+همراه متن|Follow text
+طرح‌های حرکت|Motion presets
+ورود کادر|Box in
+خروج کادر|Box out
+همگام با موشن متن|Match text motion
+مدت موشن|Duration
+تأخیر موشن|Delay
+شدت حرکت|Strength
+ساخت در After Effects|Build in After Effects
+کامپوزیشن مقصد|Destination comp
+کامپوزیشن فعال یا منبع|Active or source comp
+خواندن کامپوزیشن‌های پروژه|List project comps
+حالت خروجی|Output mode
+Text Layer جدا — ساخت از اولین کپشن|Separate layers, first to last
+Text Layer جدا — ساخت از آخرین کپشن|Separate layers, last to first
+یک Text Layer + Marker|Single text layer with markers
+روش ساخت|Build mode
+مرحله‌ای|Batched
+حفظ همهٔ تنظیمات|Keep all settings
+بررسی همه چیز|Run all checks
+به‌روزرسانی خروجی|Update output
+حفظ کپشن‌های بدون تغییر|Keep unchanged captions
+پاک کردن خروجی قبلی Varna|Remove earlier Varna output
+اعمال برند ذخیره‌شده|Apply saved brand
+SRT — خروجی / ورودی پشتیبان|SRT backup and restore
+ویرایش متن و زمان|Edit text and timing
+کلمه‌های برجسته|Highlighted words
+کلمات مهم فعال باشد|Enable keywords
+روش پیشنهاد کلمات مهم|Keyword suggestions
+بدون مدل|No model
+تکرار و قواعد|Frequency and rules
+پیشنهاد خودکار پس از ورود یا ویرایش متن|Suggest on import or edit
+کلیدواژه‌های پروژه و گزارش موتور|Project keywords and engine log
+نمایش گزارش موتور|Show engine log
+پیشنهاد بدون مدل|Suggest without model
+پیشنهاد متنوع بعدی|Next suggestion
+تنظیم مدل متن محلی|Local text model
+چیدمان‌های کاری After Effects|After Effects workspaces
+اصلاح متن|Review text
+موشن با تصویر|Motion with footage
+بررسی خطاهای Expression کامپ|Check comp expressions
+رنگ و متریال شخصی|Custom appearance
+استایل پنل|Panel style
+اصلی|Original
+انتهای گرادیان|Gradient end
+بازگشت به تم اصلی|Reset theme
+اتصال و عیب‌یابی After Effects|After Effects connection
+تست موقت متن، جدول و صدا|Test text, table and sound
+مدل‌های موسیقی و صدا|Music and audio models
+کامپوزیشن نهایی|Final composition
+استفاده از Comp فعال|Use active comp
+تحلیل تصویری فعال|Visual analysis
+بررسی آمادگی|Check readiness
+مسیر مدل‌ها|Model paths
+هماهنگی با ضرب|Beat sync
+پیشنهاد صدای محیط بر اساس تصویر|Suggest ambience from footage
+انتخاب برند|Choose brand
+ذخیره نشده|Unsaved
+محدودهٔ اعمال|Apply to
+حذف برند انتخابی|Delete selected brand
+اعمال برند و به‌روزرسانی خروجی|Apply brand and update output
+برند جدید|New brand
+اطلاعات و ذخیرهٔ ظاهر|Brand details and style
+نام برند|Brand name
+حوزهٔ فعالیت|Industry
+توضیح هویت برند|Brand description
+لوگو و فایل‌های پایهٔ پروژه|Logo and project assets
+افزودن لوگو|Add logo
+محدودیت مصرف|Resource limits
+حالت پردازش|Processing mode
+تنظیم دقیق پردازش|Processing settings
+اندازه Batch|Batch size
+حداکثر توکن پاسخ|Max response tokens
+اولویت پردازش|Process priority
+کمتر از برنامه‌های دیگر|Below normal
+RAM آزاد لازم برای شروع (GB)|Free RAM required (GB)
+استفاده Whisper از GPU|Run Whisper on GPU
+رشته‌های CPU|CPU threads
+لایه‌های مدل روی GPU|GPU layers
+هندسهٔ محدودهٔ امن|Safe area geometry
+ورود هندسه از JSON|Import geometry from JSON
+بازگشت به هندسهٔ پریست|Reset to preset
+شبکه اجتماعی / فرمت|Platform or format
+عرض دستی (px)|Width (px)
+ارتفاع دستی (px)|Height (px)
+چپ %|Left %
+راست %|Right %
+بالا %|Top %
+پایین %|Bottom %
+رنگ Overlay|Overlay color
+سریع|Fast
+ورود نرم|Ease in
+خروج نرم|Ease out
+شتاب سینمایی|Cinematic
+مکث و جهش|Hold and bounce
+پیش‌حرکت|Anticipation
+برگشت نرم|Soft return
+کشسان سریع|Quick spring
+عبور آرام|Gentle glide
+استایل و نمایش روی متن خودت|Style and preview your text
+مجموعه|Collection
+قبلی|Previous
+بعدی|Next
+مدل Translator|Translation model
+زبان مقصد|Target language
+بررسی مدل محلی|Check local model
+ساخت ترجمه برای انتخاب‌شده|Translate selection
+ساخت ترجمه برای همه|Translate all
+بازگشت ترجمه‌های تأییدشده|Revert approved translations
+پیشنهادهای ترجمه|Translation suggestions
+مقایسه و تأیید|Compare and approve
+متن اصلی|Original text
+ترجمه پیشنهادی — قابل ویرایش|Suggested translation (editable)
+تأیید همین ترجمه|Approve translation
+رد همین ترجمه|Reject translation
+پیشنهاد بر اساس کاربرد|Suggest by use
+با توضیحات من؛ بدون تحلیل ویدیو|My prompt only
+می‌خواهم توضیح خودم را هم به طرح اضافه کنم|Include my prompt
+آماده‌سازی طرح|Prepare plan
+ساخت و افزودن به پروژه|Create and add to project
+لغو|Cancel
 ساخت نمونه|Create sample
 رسانه، پیش‌نمایش و تایم‌لاین در یک محیط؛ با یک کلیک به حالت حرفه‌ای برو.|Media, monitor and timeline together. Open the full studio with one click.
 ویدیو، تصویر یا صدا را بکش اینجا؛ با دوبار کلیک به تایم‌لاین اضافه می‌شود.|Drop video, images or audio here. Double-click an asset to add it to the timeline.

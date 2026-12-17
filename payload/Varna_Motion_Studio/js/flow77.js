@@ -51,6 +51,9 @@
     node.textContent = text(fa, english); return node;
   }
   const iconPaths = {
+    'list': 'M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1',
+    'clock': 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
+    'pen': 'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4',
     'sound-effect': 'M3 9h4l5-4v14l-5-4H3z M16 9c2 1.5 2 4.5 0 6 M19 6c4 3 4 9 0 12',
     languages: 'M3 5h12 M9 3v2 M5 8c1 3 4 5 7 6 M13 5c-1 4-5 8-9 10 M14 21l4-10 4 10 M15.5 18h5',
     'easing-curve': 'M3 4v17h18 M5 17c3 0 5-1 7-5s4-6 8-6',
@@ -68,6 +71,18 @@
     node.innerHTML = path ? '<svg viewBox="0 0 24 24"><path d="' + path + '"/></svg>' :
       w.VarnaIcons30?.[name] || '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
     return node;
+  }
+  const headingIcons={
+    '☰':'list','▤':'list','◷':'clock','✎':'pen','↺':'rotate-ccw','⇧':'upload',
+    '◫':'film','◉':'audio-lines','▥':'audio-lines','♫':'music-2','✓':'check','★':'star',
+    '⚙':'sliders-horizontal','文':'languages','T':'type','Aa':'type','✦':'wand-sparkles',
+    '◇':'layers','▣':'scan','◎':'scan','✧':'wand-sparkles'
+  };
+  for(const marker of all('.card-title .card-icon')){
+    const name=headingIcons[marker.textContent.trim()];
+    if(!name)continue;
+    marker.replaceChildren(icon(name));
+    marker.setAttribute('aria-hidden','true');
   }
   function button(fa, english, glyph, handler, cls = 'flow-button77') {
     const node = element('button', cls); node.type = 'button';
@@ -216,6 +231,7 @@
   const more = $('[data-more69]', nav), logo = element('button', 'flow-logo77'); logo.type = 'button';
   logo.dataset.flowLogo77 = 'true'; logo.title = 'Varna Motion Studio'; logo.setAttribute('aria-label', 'Varna Motion Studio');
   const wordmark = element('span', 'studio-wordmark', 'VARNA');
+  wordmark.append(element('span', 'labs-suffix', 'LABS'));
   wordmark.dir = 'ltr'; logo.append(wordmark); logo.onclick = () => openWorkspace('home');
   $('.topbar').prepend(logo);
   const moreLabel79=$('.flat-nav-label69',more);moreLabel79.removeAttribute('data-label-fa69');moreLabel79.removeAttribute('data-label-en69');label(moreLabel79,'ابزارها','Tools');
@@ -444,7 +460,7 @@
   // All quick colors route through the existing palette owner. Custom colors stay editable.
   const appearance = element('section', 'flow-appearance77'), palette = element('div', 'flow-palette77');
   appearance.append(label(element('h3'), 'رنگ رابط', 'Interface color'), palette);
-  const paletteColors = {original: '#9dbdff', ocean: '#75d8ed', mint: '#8ce8bb', ember: '#ffb596', noir: '#d5e1f1', rose: '#f0aad7'};
+  const paletteColors = {original: '#869dff', ocean: '#75d8ed', mint: '#8ce8bb', ember: '#ffb596', noir: '#d5e1f1', rose: '#f0aad7'};
   const paletteNames = {original: ['اصلی', 'Original'], ocean: ['اقیانوس', 'Ocean'], mint: ['نعنا', 'Mint'], ember: ['اخگر', 'Ember'], noir: ['نوآر', 'Noir'], rose: ['رز', 'Rose']};
   for (const [name, color] of Object.entries(paletteColors)) {
     const b = button(...paletteNames[name], null, () => {
@@ -493,9 +509,13 @@
     document.body.style.setProperty('--flow-bar78',light?'rgba(240,247,251,.98)':alpha(mix(b,[0,0,0],.28),.96));
     document.body.style.setProperty('--flow-field78',light?'#f8fbfd':alpha(mix(b,e,.24),.96));
     document.body.style.setProperty('--flow-edge78',light?'rgba(38,71,93,.38)':'rgba(160,216,239,.28)');
-    document.body.style.setProperty('--flow-action78',!cfg&&!light?'#e2f57f':'var(--ui-color-action)');
-    document.body.style.setProperty('--flow-on-action78',!cfg&&!light?'#1a200b':'var(--ui-color-on-action)');
-    if(!cfg&&!light){document.body.style.setProperty('--flow-base77','#151613');document.body.style.setProperty('--flow-end77','#1e2019');document.body.style.setProperty('--v48-glyph','#b1bc71');}
+    document.body.style.setProperty('--flow-action78','var(--ui-color-action)');
+    document.body.style.setProperty('--flow-on-action78','var(--ui-color-on-action)');
+    if(!cfg){
+      document.body.style.setProperty('--flow-base77','var(--ui-color-surface)');
+      document.body.style.setProperty('--flow-end77','var(--ui-color-field)');
+      document.body.style.setProperty('--v48-glyph','var(--ui-color-accent)');
+    }
     w.VarnaLiquid48?.refresh();
     paletteState();
   }
@@ -508,7 +528,10 @@
   const quickHome = button('Quick Start', 'Quick Start', 'quick-project', () => quickProject.start(), 'studio-quick87');
   const brandArt = element('div', 'studio-brand-art87');
   brandArt.setAttribute('aria-hidden', 'true');
-  launchCopy.append(label(element('h2'), 'فضای تدوین', 'Editing workspace'), quickHome);
+  const launchTitle=element('h2');
+  launchTitle.append(label(element('span'),'فضای','Editing'),' ',
+    label(element('span','labs-title-accent'),'تدوین','workspace'));
+  launchCopy.append(launchTitle, quickHome);
   launch.append(launchCopy, brandArt);
   home.prepend(launch);
 
@@ -625,8 +648,13 @@
       const value = !feature && short && brief[name] ? text(...brief[name]) : title;
       if (proxy.textContent !== value) proxy.textContent = value; proxy.title = title;
       attr(proxy, 'aria-label', value);
-      const disabled=primary.disabled||!!feature?.disabled;if(proxy.disabled!==disabled)proxy.disabled=disabled; attr(proxy,'data-target77',primary.id);
+      const busy=primary.getAttribute('aria-busy')==='true';
+      const disabled=primary.matches(':disabled,[aria-disabled="true"]')||busy||!!feature?.disabled;
+      if(proxy.disabled!==disabled)proxy.disabled=disabled;
+      attr(proxy,'aria-busy',busy);
+      attr(proxy,'data-target77',primary.id);
     } else {
+      proxy.removeAttribute('aria-busy');
       const value = name === 'settings' ? text('تنظیم ظاهر', 'Adjust appearance') : text('جست‌وجوی ابزارها', 'Find tools');
       if(proxy.textContent!==value)proxy.textContent=value;
       attr(proxy, 'aria-label', value); proxy.title = value;
@@ -640,12 +668,32 @@
   contextBar.append(sectionLinks);
   workspace.before(contextBar);
 
+  // Keep the existing tab stops. Arrow navigation only moves focus, since
+  // activating a workspace may load a project or rebuild the preview.
+  function moveAlongBar(event) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        !['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    const bar=event.currentTarget;
+    const controls=all('button:enabled',bar).filter(b=>b.getClientRects().length);
+    const index=controls.indexOf(event.target);
+    if(index<0)return;
+    const forward=(getComputedStyle(bar).direction==='rtl')?'ArrowLeft':'ArrowRight';
+    const next=event.key==='Home'?0:event.key==='End'?controls.length-1:
+      (index+(event.key===forward?1:-1)+controls.length)%controls.length;
+    event.preventDefault();
+    event.stopPropagation();
+    controls[next].focus({preventScroll:true});
+    controls[next].scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+  nav.addEventListener('keydown',moveAlongBar);
+  sectionLinks.addEventListener('keydown',moveAlongBar);
+
   function refreshSections(route) {
     const page = $('#page-' + route);
     sectionLinks.replaceChildren();
     if (route === 'home' || !page) return;
-    if (w.VarnaContext90?.renderGroups(route, sectionLinks)) return;
     sectionLinks.setAttribute('aria-label', text('بخش‌های این صفحه', 'Page sections'));
+    if (w.VarnaContext90?.renderGroups(route, sectionLinks)) return;
     const targets = all('details.flat-section69, details.flow-advanced78, .text-library80, .text-editor-head80, .text-inspector80', page)
       .filter(node => !node.closest('[hidden], .hidden, .flow-advanced78:not([open]) > details, dialog:not([open])'));
     const titles = new Set();
@@ -1141,7 +1189,7 @@
   document.addEventListener('varna:feature83', actionState);
   // Observe only real primary actions/status. Numeric widgets and animated previews
   // mutate their own DOM; those updates must not rebuild the rail every frame.
-  for(const info of Object.values(pages))if(info[5]){const n=document.getElementById(info[5]);if(n)new MutationObserver(actionState).observe(n,{attributes:true,attributeFilter:['disabled']});}
+  for(const info of Object.values(pages))if(info[5]){const n=document.getElementById(info[5]);if(n)new MutationObserver(actionState).observe(n,{attributes:true,attributeFilter:['disabled','aria-disabled','aria-busy']});}
   for(const id of ['modelStatus','sentenceStatus66','motionDraftStatus','templateStatus38','bgEngineStatus','sfxAnalysisDetail','cueStatus50','brandSummary','localAIStatus','translateStatus','brainStatus','resourceSummary','output35Status']){const n=document.getElementById(id);if(n)new MutationObserver(actionState).observe(n,{childList:true,characterData:true,subtree:true});}
   new MutationObserver(schedule).observe(shell, {attributes:true, attributeFilter:['data-panel-short71','data-header-tight89']});
   // Keep footer progress/disabled labels synchronized without polling or rebuilding fields.

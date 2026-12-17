@@ -18,10 +18,52 @@ function find(record){return definitions.find(d=>d[4].includes(record.pack)||d[5
 function route(){return destination?'library-'+destination:null;}
 function title(){const active=H.active();if(active)return originalTitle();const d=definition(destination);return d?t(d[1],d[2]):t('قالب‌ها و افکت‌ها','Templates & effects');}
 function signal(){document.body.dataset.destination84=destination||'';w.VarnaFlow77.sync();}
-function card(d){const b=element('button','feature-card83');b.type='button';b.dataset.collection84=d[0];b.append(icon(d[3]));const text=element('span','feature-card-copy83'),h=element('b'),desc=element('span');h.textContent=t(d[1],d[2]);desc.textContent=d[0]==='hooks'?t('۱۲۵ هوک ارسالی در یک بخش؛ اول پیش‌نمایش، سپس اعمال.','125 supplied hooks together; preview before Apply.'):t('پیش‌نمایش‌ها و تنظیمات مستقل این مجموعه','This collection’s own previews and controls');text.append(h,desc);b.append(text);b.onclick=()=>open(d[0]);return b;}
+const collectionInfo={
+ hooks:['۱۲۵ عنوان و هوک آغاز ویدیو','125 titles and opening hooks'],
+ 'lower-thirds':['۱۰۰ طرح نام و سمت','100 name and role captions'],
+ social:['۱۰۰ المان رابط اینستاگرام','100 Instagram elements'],
+ backgrounds:['گرادیان‌های افقی و عمودی','Landscape and portrait gradients'],
+ transitions:['نشت نور و سوختن کاغذ','Light leaks and paper burns'],
+ effects:['فویل، نئون و هایلایت متن','Foil, neon and text highlights'],
+ amanow:['پنل اصلی ATools 2.106','Original ATools 2.106 panel']
+};
+function card(d){
+ const b=element('button','feature-card83');
+ b.type='button'; b.dataset.collection84=d[0]; b.append(icon(d[3]));
+ const text=element('span','feature-card-copy83'),h=element('b'),desc=element('span');
+ h.textContent=t(d[1],d[2]); desc.textContent=t(...collectionInfo[d[0]]);
+ text.append(h,desc); b.append(text); b.onclick=()=>open(d[0]);
+ return b;
+}
+function collectionPicker(){
+ const grid=element('div','feature-deck83'),search=element('input','feature-search83');
+ const empty=element('p','hint');
+ empty.textContent=t('مجموعه‌ای پیدا نشد.','No matching collections.');
+ empty.setAttribute('role','status'); empty.hidden=true;
+ search.type='search';
+ search.placeholder=t('جست‌وجو در مجموعه‌ها…','Find a collection…');
+ search.setAttribute('aria-label',search.placeholder);
+ const normalize=value=>value.normalize('NFKC').toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c-\u200d-]/g,'');
+ const choices=definitions.map(d=>({
+   button:card(d), query:normalize([d[0],d[1],d[2],...collectionInfo[d[0]],...d[4]].join(' '))
+ }));
+ grid.append(...choices.map(c=>c.button));
+ search.oninput=()=>{
+   const q=normalize(search.value);
+   for(const c of choices)c.button.hidden=!c.query.includes(q);
+   empty.hidden=choices.some(c=>!c.button.hidden);
+ };
+ search.onkeydown=e=>{
+   if(e.key==='Enter'&&!e.isComposing){
+     const visible=choices.filter(c=>!c.button.hidden);
+     if(visible.length===1){e.preventDefault();visible[0].button.click();}
+   }
+ };
+ root.append(search,grid,empty);
+}
 async function catalog(key=destination){destination=definition(key)?key:null;const token=++renderEpoch;originalCatalog({internal84:true});$('.feature-hub83').hidden=true;root.hidden=false;root.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();});root.replaceChildren();
 const head=element('header','feature-head83'),h=element('h2');h.textContent=title();head.append(h);if(destination){const back=element('button','btn secondary');back.textContent=t('همهٔ مجموعه‌ها','All collections');back.onclick=()=>catalog(null);head.append(back);}root.append(head);
-if(!destination){const grid=element('div','feature-deck83');grid.append(...definitions.map(card));root.append(grid);signal();return;}
+if(!destination){collectionPicker();signal();return;}
 const d=definition(destination),search=element('input','feature-search83');search.type='search';search.placeholder=t('جست‌وجو در همین مجموعه…','Search this collection…');search.setAttribute('aria-label',search.placeholder);root.append(search);const grid=element('div','asset-grid84');root.append(grid);signal();await P.ready;if(token!==renderEpoch)return;
 let limit=12;const more=element('button','btn secondary');more.textContent=t('نمایش طرح‌های بیشتر','Show more designs');more.onclick=()=>{limit+=12;draw();};root.append(more);
 function draw(){grid.replaceChildren();const q=search.value.trim().toLowerCase(),items=P.items().filter(x=>d[4].includes(x.pack)&&(!q||[x.composition,x.pack,...x.folders||[]].join(' ').toLowerCase().includes(q)));
@@ -31,7 +73,7 @@ for(const pack of d[4]){if(P.items().some(x=>x.pack===pack))continue;const r=rec
 search.oninput=()=>{limit=12;draw();};draw();}
 function open(key){if(UI.current()!=='tools')originalOpen('tools');catalog(key);}
 UI.open=function(name){if(name.startsWith('library-')&&definition(name.slice(8))){open(name.slice(8));return;}if(name!=='tools'){destination=null;root.hidden=true;}originalOpen(name);};
-const previousPrimary=H.primary;H.primary=()=>{if(H.active())return previousPrimary();const target=root.querySelector('input,button');target?.focus();};H.title=title;
+const previousPrimary=H.primary;H.primary=()=>{if(H.active())return previousPrimary();const target=root.querySelector('.feature-search83');target?.focus();target?.select();};H.title=title;
 document.addEventListener('varna:feature83',()=>{const key=H.active();if(key){const d=find(records.find(r=>r.key===key)||{});if(d)destination=d[0];root.hidden=true;document.body.dataset.destination84=destination||'';}});
 document.addEventListener('varna:page',e=>{if(e.detail.name!=='tools'){root.querySelectorAll('video').forEach(v=>v.pause());root.hidden=true;}});
 const captureBack=e=>{if(UI.current()!=='tools'||document.querySelector('dialog[open]'))return;if(H.active()){e.preventDefault();e.stopImmediatePropagation();catalog();}else if(destination){e.preventDefault();e.stopImmediatePropagation();catalog(null);}};$('#workspaceBack').addEventListener('click',captureBack,true);

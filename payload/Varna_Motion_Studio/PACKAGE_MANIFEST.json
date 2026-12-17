@@ -37297,6 +37297,11 @@
       "sha256": "33516ef783152a5f5d71d2a92c1d68af03766c2ba5f0bf4dcf3c760675021f1d"
     },
     {
+      "path": "css/ui/varna-labs.css",
+      "bytes": 21750,
+      "sha256": "883caccedb37c3b73d3344570bdf19c8825419982280ab554f88c040c929e0bb"
+    },
+    {
       "path": "css/ui/vendor/inter-LICENSE.txt",
       "bytes": 4477,
       "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
@@ -37883,8 +37888,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 199988,
-      "sha256": "7f2a1ecfa69058dee69bdfd8fc5f62bfcf8d1a652c795204f493d3add05b710a"
+      "bytes": 200044,
+      "sha256": "fc132c7c5d500348c26c4d0440274be6c2362ad7d6e55b88d3ae0c4df307a51f"
     },
     {
       "path": "integrations/INSTALL_CROSS_HOST_WINDOWS.ps1",
@@ -37958,8 +37963,8 @@
     },
     {
       "path": "js/app.js",
-      "bytes": 302718,
-      "sha256": "1ca83a6ea13248131f0680030dbc1037957f23c38903971d9b72c4db83135087"
+      "bytes": 304759,
+      "sha256": "828281fb111bc4384044f3a7b5af6977a09eaeaebe4bf03e53ee3016597d0454"
     },
     {
       "path": "js/appearance-state.js",
@@ -38103,8 +38108,8 @@
     },
     {
       "path": "js/flow77.js",
-      "bytes": 79888,
-      "sha256": "844aebffd1bc8c5ceeb49f28687b0b7e261793fa7e2e2975a3f88accf8e87fe8"
+      "bytes": 82130,
+      "sha256": "9ddd4da199e24c5d55ad8ca06955987703312b286dd9dd520ebdd77cefb73fe6"
     },
     {
       "path": "js/fonts29.js",
@@ -38133,8 +38138,8 @@
     },
     {
       "path": "js/i18n52.js",
-      "bytes": 37511,
-      "sha256": "ad1822f620a4f1e44497241852f4983eac304b775cbd9f76467f7554972ce841"
+      "bytes": 45539,
+      "sha256": "334c50b0a86cedf91930ef4fee85d63f807855891b779d1791b71dbc5592ec45"
     },
     {
       "path": "js/icons30.js",
@@ -38158,8 +38163,8 @@
     },
     {
       "path": "js/library-destinations84.js",
-      "bytes": 8197,
-      "sha256": "5436909810d16506e4324bc425bcd5300ffa3ea77593b27acc3568ef6504ad2b"
+      "bytes": 9721,
+      "sha256": "77af4388b4b1db4f736a37aa2d5541790aab9381e06f6cd1cc0bcc5375f65cf2"
     },
     {
       "path": "js/library-preview84-node.js",
@@ -38458,8 +38463,8 @@
     },
     {
       "path": "js/ui-tokens68.js",
-      "bytes": 4539,
-      "sha256": "eb1f9da5e6a64cd9b2a30892ef7ac24f84a098362ff894418c7f56c7ea06e6a5"
+      "bytes": 4986,
+      "sha256": "bb973784d1bd87170d6b307316090d04d5dc97fe6cd90db465f7d458c1244f7c"
     },
     {
       "path": "js/upgrades27.js",
@@ -38498,8 +38503,8 @@
     },
     {
       "path": "js/viewport89.js",
-      "bytes": 57023,
-      "sha256": "d7b0b4cf97a631f8a6ceae05c675acc52df8c4dc04001aab496162c663a42955"
+      "bytes": 57401,
+      "sha256": "e7c5c9e4b37e0ec609d21cfbe11dee104f52148a0043dac2f826934b76327813"
     },
     {
       "path": "js/word-motion39.js",
@@ -39515,6 +39520,11 @@
       "path": "tests/ui91_integration_browser.cjs",
       "bytes": 6392,
       "sha256": "ed6c288b2450e9ffbe2c6b6d0ecdade556b1effbf94f5c6ba64663d3e4eb9af2"
+    },
+    {
+      "path": "tests/ui91_labs_browser.cjs",
+      "bytes": 6323,
+      "sha256": "41495f0f2814cb6483e16bb8bed2039c5ffd6c9dc0f56546099678f785523b48"
     },
     {
       "path": "tests/ui91_motion_stress_browser.cjs",
